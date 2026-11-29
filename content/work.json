@@ -1,16 +1,5 @@
 [
   {
-    "slug": "family-shop",
-    "title": "[A family extracts business]",
-    "kind": "Small business website",
-    "blurb": "A family business's online home: the products, the story behind them, and an easy way to get in touch.",
-    "url": "",
-    "address": "[address pending]",
-    "image": "",
-    "pending": "Name and pictures wait for her permission.",
-    "alt": ""
-  },
-  {
     "slug": "nugget",
     "title": "Nugget",
     "kind": "App with accounts and payments",
@@ -31,6 +20,17 @@
     "image": "/work/violytic.webp",
     "pending": "",
     "alt": "Violytic's health calendar for November, each day colour-coded by how the person felt, beside one day's scores, meals and medication (made-up demo data)."
+  },
+  {
+    "slug": "family-shop",
+    "title": "[A family extracts business]",
+    "kind": "Small business website",
+    "blurb": "A family business's online home: the products, the story behind them, and an easy way to get in touch.",
+    "url": "",
+    "address": "[address pending]",
+    "image": "",
+    "pending": "Name and pictures wait for her permission.",
+    "alt": ""
   },
   {
     "slug": "arcade",

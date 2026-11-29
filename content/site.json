@@ -32,8 +32,12 @@
     "heading": "Tell me about your project",
     "body": "A couple of lines is plenty. I'll get back to you, and we'll work out what it takes.",
     "callLabel": "Or book a call",
-    "callUrl": "https://calendly.com/steve-d-pennington"
+    "callUrl": "https://calendly.com/steve-d-pennington",
+    "callShort": "Book a call"
   },
-  "heroKicker": "Steven Pennington · websites, apps and AI help",
+  "heroKicker": {
+    "name": "Steven Pennington",
+    "role": "websites, apps and AI help"
+  },
   "stackGreeting": "Hi! I'm Stack."
 }

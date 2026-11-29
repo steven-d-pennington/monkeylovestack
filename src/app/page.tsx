@@ -3,7 +3,6 @@ import { Mark } from "@/components/brand/Mark";
 import { ServiceIcon } from "@/components/brand/ServiceIcon";
 import { Stack3D } from "@/components/brand/Stack3D";
 import { DraftNotice } from "@/components/DraftNotice";
-import { Placeholder } from "@/components/Placeholder";
 import { ProjectFormPreview } from "@/components/ProjectFormPreview";
 import { WorkFocus } from "@/components/WorkFocus";
 import { WorkShot } from "@/components/WorkShot";
@@ -47,11 +46,17 @@ export default function Home() {
             <div className="hero-blob hero-blob-a" />
             <div className="hero-blob hero-blob-b" />
           </div>
-          <div className="mx-auto grid w-full max-w-6xl items-center gap-6 px-5 pb-16 pt-8 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] md:pb-24 md:pt-14">
+          <div className="mx-auto grid w-full max-w-6xl items-center gap-4 px-5 pb-16 pt-4 md:gap-6 md:pt-14 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] md:pb-24">
             <div className="hero-copy min-w-0">
               <p className="intro-in inline-flex items-center gap-2 rounded-full bg-surface px-4 py-2 font-display text-base text-muted shadow-soft">
                 <Heart className="h-5 w-auto" />
-                {site.heroKicker}
+                <span>
+                  {site.heroKicker.name}
+                  <span className="hidden sm:inline">
+                    {" "}
+                    · {site.heroKicker.role}
+                  </span>
+                </span>
               </p>
               <h1 className="intro-in intro-delay-1 mt-6 font-display text-[2.6rem] font-semibold leading-[1.08] text-balance text-navy sm:text-6xl lg:text-[3.5rem] xl:text-[3.75rem]">
                 <Tagline />
@@ -60,16 +65,22 @@ export default function Home() {
                 {site.intro}
               </p>
               <div className="intro-in intro-delay-3 mt-8 flex flex-wrap items-center gap-3">
-                <a href="#contact" className="btn btn-primary btn-lg w-full sm:w-auto">
+                <a
+                  href="#contact"
+                  className="btn btn-primary btn-lg w-full sm:w-auto"
+                >
                   {site.contact.heading}
                 </a>
-                <a href="#work" className="btn btn-quiet btn-lg w-full sm:w-auto">
+                <a
+                  href="#work"
+                  className="btn btn-quiet btn-lg w-full sm:w-auto"
+                >
                   See the work
                 </a>
               </div>
             </div>
 
-            <div className="hero-stack relative mx-auto w-full max-w-[17rem] min-w-0 sm:max-w-sm md:max-w-md">
+            <div className="hero-stack relative order-first mx-auto w-full max-w-[9.5rem] min-w-0 sm:max-w-xs md:order-none md:max-w-md">
               <div className="stack-glow" aria-hidden="true" />
               <div className="stack-shadow" aria-hidden="true" />
               <p className="speech" aria-hidden="true">
@@ -81,19 +92,27 @@ export default function Home() {
         </section>
 
         {/* Statement */}
-        <section aria-label="Range" className="px-5 py-16 sm:py-24">
-          <p className="statement reveal mx-auto max-w-4xl text-center font-display text-3xl font-semibold leading-snug text-navy sm:text-5xl">
+        <section aria-label="Range" className="px-5 py-12 sm:py-16">
+          <p className="statement reveal mx-auto max-w-4xl text-center font-display text-3xl font-semibold leading-snug text-navy sm:text-4xl">
             <Range />
           </p>
         </section>
 
         {/* Work */}
-        <section id="work" aria-labelledby="work-heading" className="work" style={{ "--count": work.length } as React.CSSProperties}>
+        <section
+          id="work"
+          aria-labelledby="work-heading"
+          className="work"
+          style={{ "--count": work.length } as React.CSSProperties}
+        >
           <WorkFocus sectionId="work" />
           <div className="work-pin">
             <div className="mx-auto w-full max-w-6xl px-5">
               <p className="eyebrow reveal">Recent work</p>
-              <h2 id="work-heading" className="reveal mt-2 font-display text-4xl font-semibold text-navy sm:text-5xl">
+              <h2
+                id="work-heading"
+                className="reveal mt-2 font-display text-4xl font-semibold text-navy sm:text-5xl"
+              >
                 Things I&apos;ve built
               </h2>
               <p className="reveal mt-3 max-w-xl text-lg text-muted">
@@ -105,15 +124,23 @@ export default function Home() {
                 <li key={item.slug} className="work-card reveal">
                   <WorkShot item={item} priority={index === 0} />
                   <div className="flex items-baseline justify-between gap-3">
-                    <p className="mt-5 text-sm font-bold uppercase tracking-wide text-accent">{item.kind}</p>
-                    <p className="font-display text-sm text-muted" aria-hidden="true">
-                      {String(index + 1).padStart(2, "0")} / {String(work.length).padStart(2, "0")}
+                    <p className="mt-5 text-sm font-bold uppercase tracking-wide text-accent">
+                      {item.kind}
+                    </p>
+                    <p
+                      className="shrink-0 whitespace-nowrap font-display text-sm text-muted"
+                      aria-hidden="true"
+                    >
+                      {String(index + 1).padStart(2, "0")} /{" "}
+                      {String(work.length).padStart(2, "0")}
                     </p>
                   </div>
                   <h3 className="mt-1 font-display text-2xl font-semibold text-navy break-words sm:text-3xl">
                     {item.title}
                   </h3>
-                  <p className="mt-2 leading-relaxed text-muted">{item.blurb}</p>
+                  <p className="mt-2 leading-relaxed text-muted">
+                    {item.blurb}
+                  </p>
                   {item.url ? (
                     <a href={item.url} className="link-arrow mt-2">
                       Visit {item.address}
@@ -126,10 +153,17 @@ export default function Home() {
         </section>
 
         {/* Services */}
-        <section id="services" aria-labelledby="services-heading" className="bg-sand py-20 sm:py-28">
+        <section
+          id="services"
+          aria-labelledby="services-heading"
+          className="bg-sand py-20 sm:py-28"
+        >
           <div className="mx-auto w-full max-w-6xl px-5">
             <p className="eyebrow reveal">Services</p>
-            <h2 id="services-heading" className="reveal mt-2 font-display text-4xl font-semibold text-navy sm:text-5xl">
+            <h2
+              id="services-heading"
+              className="reveal mt-2 font-display text-4xl font-semibold text-navy sm:text-5xl"
+            >
               What I can do for you
             </h2>
             <ul className="mt-10 grid gap-5 md:grid-cols-3">
@@ -139,11 +173,18 @@ export default function Home() {
                   className="service-card reveal min-w-0"
                   style={{ "--i": index } as React.CSSProperties}
                 >
-                  <span className="service-heart">
-                    <ServiceIcon kind={SERVICE_ICONS[index] ?? "web"} className="h-14 w-auto" />
+                  <span className="service-tile">
+                    <ServiceIcon
+                      kind={SERVICE_ICONS[index] ?? "web"}
+                      className="h-10 w-10"
+                    />
                   </span>
-                  <h3 className="mt-4 font-display text-2xl font-semibold text-navy">{offer.title}</h3>
-                  <p className="mt-2 leading-relaxed text-muted">{offer.body}</p>
+                  <h3 className="mt-4 font-display text-2xl font-semibold text-navy">
+                    {offer.title}
+                  </h3>
+                  <p className="mt-2 leading-relaxed text-muted">
+                    {offer.body}
+                  </p>
                 </li>
               ))}
             </ul>
@@ -152,40 +193,65 @@ export default function Home() {
 
         {/* About and contact */}
         <section className="mx-auto grid w-full max-w-6xl gap-12 px-5 py-20 sm:py-28 md:grid-cols-2">
-          <div id="about" className="reveal min-w-0">
-            <p className="eyebrow">About</p>
-            <h2 className="mt-2 font-display text-4xl font-semibold text-navy sm:text-5xl">{site.about.heading}</h2>
-            <p className="mt-5 text-lg leading-relaxed text-muted">{site.about.body}</p>
-            <div className="about-photo mt-8 max-w-sm">
-              <Placeholder label="[Photo of Steven: Steven to supply]" ratio="4 / 3" />
+          <div id="about" className="min-w-0">
+            <div className="reveal">
+              <p className="eyebrow">About</p>
+              <div className="mt-3 flex items-center gap-5">
+                <div
+                  data-placeholder
+                  role="img"
+                  aria-label="Placeholder: [Photo of Steven: Steven to supply]"
+                  className="about-photo flex size-28 shrink-0 items-center justify-center rounded-full p-3 text-center text-xs leading-tight text-muted sm:size-32"
+                >
+                  [Photo of Steven]
+                </div>
+                <h2 className="font-display text-4xl font-semibold text-navy sm:text-5xl">
+                  {site.about.heading}
+                </h2>
+              </div>
+              <p className="mt-6 text-lg leading-relaxed text-muted">
+                {site.about.body}
+              </p>
             </div>
           </div>
-          <div id="contact" className="contact-card reveal min-w-0">
-            <h2 className="font-display text-3xl font-semibold text-navy sm:text-4xl">{site.contact.heading}</h2>
-            <p className="mt-2 text-muted">{site.contact.body}</p>
-            <div className="mt-6">
-              <ProjectFormPreview idPrefix="home" />
+          <div id="contact" className="min-w-0">
+            <div className="contact-card reveal">
+              <h2 className="font-display text-3xl font-semibold text-navy sm:text-4xl">
+                {site.contact.heading}
+              </h2>
+              <p className="mt-2 text-muted">{site.contact.body}</p>
+              <div className="mt-6">
+                <ProjectFormPreview idPrefix="home" />
+              </div>
             </div>
           </div>
         </section>
       </main>
 
-      <footer className="border-t border-line bg-surface py-12">
-        <div className="mx-auto grid w-full max-w-6xl items-center gap-8 px-5 text-center md:grid-cols-3 md:text-left">
-          <div className="flex justify-center md:justify-start">
-            <Mark layout="stacked" drawHeart className="text-4xl" />
-          </div>
-          <nav aria-label="Footer" className="flex flex-wrap justify-center gap-1">
-            <a href="#work" className="nav-link inline-flex">Work</a>
-            <a href="#services" className="nav-link inline-flex">Services</a>
-            <a href="#about" className="nav-link inline-flex">About</a>
+      <footer className="site-footer bg-navy py-10">
+        <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-6 px-5 md:flex-row md:justify-between">
+          <Mark onDark drawHeart className="text-3xl" />
+          <nav
+            aria-label="Footer"
+            className="flex flex-wrap items-center justify-center gap-1"
+          >
+            <a href="#work" className="footer-link">
+              Work
+            </a>
+            <a href="#services" className="footer-link">
+              Services
+            </a>
+            <a href="#about" className="footer-link">
+              About
+            </a>
+            <a href={site.contact.callUrl} className="footer-link">
+              {site.contact.callShort}
+            </a>
           </nav>
-          <div className="flex flex-col items-center gap-2 md:items-end">
-            <a href="#contact" className="btn btn-primary">Say hello</a>
-            <a href={site.contact.callUrl} className="link-arrow text-sm">{site.contact.callLabel}</a>
-          </div>
-          <p className="text-sm text-muted md:col-span-3 md:text-center">Websites and apps by Steven Pennington.</p>
         </div>
+        <p className="mx-auto mt-6 w-full max-w-6xl px-5 text-center text-sm text-on-navy-muted md:text-left">
+          Websites and apps by Steven Pennington.
+        </p>
       </footer>
     </div>
   );
@@ -212,12 +278,17 @@ function Tagline() {
 /** The range line, with its marked phrases highlighted as the line scrolls in. */
 function Range() {
   const { text, marks } = site.range;
-  const pattern = new RegExp(`(${marks.map((mark) => mark.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`);
+  const pattern = new RegExp(
+    `(${marks.map((mark) => mark.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`,
+  );
   return (
     <>
       {text.split(pattern).map((part, index) =>
         marks.includes(part) ? (
-          <mark key={index} className={`marker marker-${marks.indexOf(part) + 1}`}>
+          <mark
+            key={index}
+            className={`marker marker-${marks.indexOf(part) + 1}`}
+          >
             {part}
           </mark>
         ) : (

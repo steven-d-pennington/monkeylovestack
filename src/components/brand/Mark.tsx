@@ -38,7 +38,7 @@ export function Mark({
       className={`inline-flex items-center gap-[0.18em] font-mark font-semibold leading-none ${tone} ${className}`}
     >
       <span className="mark-word-solid text-navy">Monkey</span>
-      <Heart className="h-[1.05em] w-auto" />
+      <Heart draw={drawHeart} className="h-[1.05em] w-auto" />
       <span className="mark-word-outline">Stack</span>
     </span>
   );

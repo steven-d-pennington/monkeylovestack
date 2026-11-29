@@ -24,13 +24,14 @@
   --t-ink: #0f2a4a;
   --t-muted: #4b5d75;
   --t-line: #f0dfc4;
-  --t-field-border: #8f7b5e;
+  --t-field-border: #6b7f9c;
   --t-accent: #2459c9;
   --t-accent-strong: #1b47a6;
   --t-on-accent: #ffffff;
   --t-warm: #ff8a5b;
   --t-marker: #ffd7b8;
   --t-glow: #4f8fe8;
+  --t-on-navy-muted: #b5c4dc;
   --t-shadow: rgb(15 42 74 / 0.12);
   --t-shadow-strong: rgb(15 42 74 / 0.22);
   --t-header: rgb(255 248 236 / 0.82);
