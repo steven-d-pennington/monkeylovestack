@@ -7,7 +7,10 @@ import { Placeholder } from "@/components/Placeholder";
 import { ProjectFormPreview } from "@/components/ProjectFormPreview";
 import { WorkFocus } from "@/components/WorkFocus";
 import { WorkShot } from "@/components/WorkShot";
+import { pageMetadata } from "@/lib/seo";
 import { prelaunchOnly, site, work } from "@/lib/site";
+
+export const metadata = pageMetadata({ path: "/" });
 
 const SERVICE_ICONS = ["web", "app", "ai"] as const;
 

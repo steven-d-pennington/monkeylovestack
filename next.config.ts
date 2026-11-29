@@ -7,8 +7,10 @@ const securityHeaders = [
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
 ];
 
-// Until factory.json says the site is launched, every response tells search engines to stay away.
-const prelaunchHeaders = factory.launched
+// Until launch, and on every non-production Vercel deployment after it (previews, the review address),
+// every response tells search engines to stay away. Same rule as isIndexable() in src/lib/seo.ts.
+const indexable = factory.launched && (!process.env.VERCEL_ENV || process.env.VERCEL_ENV === "production");
+const prelaunchHeaders = indexable
   ? []
   : [{ key: "X-Robots-Tag", value: "noindex, nofollow" }];
 
