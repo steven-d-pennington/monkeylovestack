@@ -74,7 +74,7 @@
   {
     "id": "F-008",
     "title": "Search basics",
-    "status": "todo",
+    "status": "passing",
     "acceptance": [
       "Every page has its own title and description.",
       "`/sitemap.xml` lists every published page.",
@@ -82,7 +82,8 @@
       "The canonical address is `https://www.monkeylovestack.com`.",
       "`/workflows` redirects permanently to `/`.",
       "Before launch, the review address is `noindex`."
-    ]
+    ],
+    "e2e": "e2e/seo.spec.ts"
   },
   {
     "id": "F-009",

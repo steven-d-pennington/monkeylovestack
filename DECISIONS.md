@@ -12,6 +12,11 @@ Newest first. Who decided, when, in whose words, what changed, and what was deli
 - **Decided by:** Claude, on the advice of two independent design reviews; Steven to confirm. (D-006 is taken by the SEO pull request.)
 - **Decision:** Brief decision 9 put Grandma Cat's shop first. While her entry is a placeholder it goes third (Nugget, Violytic, family shop, Arcade), because opening the work with an empty frame tells a visitor "nothing here yet". When she says yes and her screenshot exists, move her back to first in `content/work.json`.
 
+### D-006: Search setup: Organization schema, noindex everywhere but launched production (2026-11-29)
+- **Decided by:** Claude, after an independent review; inside brief F-008. Plan doc for Steven: https://claude.ai/artifact/9qfhXjbSvR7Yo7jBVBQpjj. Rules for agents: `docs/seo.md`.
+- **Decision:** One rule, `src/lib/indexable.ts`: indexable only when `launched` and on the production Vercel deployment; previews and the review address stay noindex after launch, and production `*.vercel.app` addresses redirect to www. Structured data is Organization + Person + WebSite, not ProfessionalService, because Google requires an address for LocalBusiness types and we have none. The share image font (Fredoka, OFL) and the Stack still are bundled in `src/assets/` so builds need no network.
+- **Not done:** no address, phone, ratings or `sameAs` links until Steven supplies them; no Google Business Profile or Search Console (Steven's accounts, at launch). Open: whether Steven wants local search (STATUS.md).
+
 ### D-005: Clubhouse is the look; Gate 2 passed (2026-11-29)
 - **Decided by:** Steven, after round 1: "I think let's go with the first look, the Clubhouse. Let's work on that. Kind of I kind of like that color scheme. I'm cool with the way you spelled out monkey and then love Stack there. Even though I did want them like stacked on top of each other, but that works okay for now."
 - **Changes he asked for:** Stack must not stand with an arm straight out ("kind of looks like a Heil Hitler thing"); add "nice like advanced effects, like scroll effects... something that makes it really look like I do modern work, but it's professional, not like sloppy."

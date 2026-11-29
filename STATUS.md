@@ -31,6 +31,7 @@ The one place that says where this project stands. Update the handoff block at t
 | Confirm the showcase order (D-007): Grandma Cat third until her permission lands | Brief decision 9 had her first | 2026-11-29 |
 | A photo of Steven for the About section | Round placeholder in the About section | 2026-11-29 |
 | Years of experience for the About copy | `[years: Steven to supply]` in `content/site.json` | 2026-11-29 |
+| Local search: name a city or region you serve, or stay remote-only (default) | A named area plus a Google Business Profile is the biggest lever for "near me" searches (D-006, `docs/seo.md`) | 2026-11-29 |
 | | |
 
 ## Backlog
