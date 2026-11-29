@@ -4,11 +4,27 @@ import { useId } from "react";
  * Service glyphs drawn in the heart family's style: thick navy outline,
  * the heart's blue gradient inside, light circuit-blue details.
  */
-export function ServiceIcon({ kind, className = "" }: { kind: "web" | "app" | "ai"; className?: string }) {
+export function ServiceIcon({
+  kind,
+  className = "",
+}: {
+  kind: "web" | "app" | "ai";
+  className?: string;
+}) {
   const id = useId();
   const fill = `${id}-fill`;
-  const stroke = { stroke: "var(--t-brand-navy)", strokeWidth: 6, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
-  const detail = { fill: "none", stroke: "var(--t-heart-line)", strokeWidth: 4, strokeLinecap: "round" as const };
+  const stroke = {
+    stroke: "var(--t-brand-navy)",
+    strokeWidth: 6,
+    strokeLinejoin: "round" as const,
+    strokeLinecap: "round" as const,
+  };
+  const detail = {
+    fill: "none",
+    stroke: "var(--t-heart-line)",
+    strokeWidth: 4,
+    strokeLinecap: "round" as const,
+  };
   return (
     <svg viewBox="0 0 96 96" className={className} aria-hidden="true">
       <defs>
@@ -19,19 +35,49 @@ export function ServiceIcon({ kind, className = "" }: { kind: "web" | "app" | "a
       </defs>
       {kind === "web" ? (
         <>
-          <rect x="8" y="16" width="80" height="64" rx="12" fill={`url(#${fill})`} {...stroke} />
+          <rect
+            x="8"
+            y="16"
+            width="80"
+            height="64"
+            rx="12"
+            fill={`url(#${fill})`}
+            {...stroke}
+          />
           <path d="M8 34 H 88" {...stroke} />
           <circle cx="20" cy="25" r="3" fill="var(--t-heart-line)" />
           <circle cx="30" cy="25" r="3" fill="var(--t-heart-line)" />
           <path d="M22 50 H 58 M22 62 H 46" {...detail} />
-          <rect x="62" y="46" width="14" height="20" rx="4" fill="var(--t-heart-line)" />
+          <rect
+            x="62"
+            y="46"
+            width="14"
+            height="20"
+            rx="4"
+            fill="var(--t-heart-line)"
+          />
         </>
       ) : null}
       {kind === "app" ? (
         <>
-          <rect x="26" y="6" width="44" height="84" rx="12" fill={`url(#${fill})`} {...stroke} />
+          <rect
+            x="26"
+            y="6"
+            width="44"
+            height="84"
+            rx="12"
+            fill={`url(#${fill})`}
+            {...stroke}
+          />
           <path d="M40 16 H 56" {...detail} />
-          <rect x="35" y="28" width="26" height="14" rx="4" fill="var(--t-heart-line)" />
+          <rect
+            x="35"
+            y="28"
+            width="26"
+            height="14"
+            rx="4"
+            fill="var(--t-heart-line)"
+          />
           <path d="M36 54 H 60 M36 64 H 52" {...detail} />
           <circle cx="48" cy="78" r="3.5" fill="var(--t-heart-line)" />
         </>

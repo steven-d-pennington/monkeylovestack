@@ -19,7 +19,11 @@ export function Stack3D({ className = "" }: { className?: string }) {
     if (!element) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     // Respect data-saver: the still render is plenty.
-    if ((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) return;
+    if (
+      (navigator as Navigator & { connection?: { saveData?: boolean } })
+        .connection?.saveData
+    )
+      return;
     const probe = document.createElement("canvas");
     const probeGl = probe.getContext("webgl2") ?? probe.getContext("webgl");
     if (!probeGl) return;
@@ -43,7 +47,8 @@ export function Stack3D({ className = "" }: { className?: string }) {
         if (!entry.isIntersecting) return;
         near.disconnect();
         const start = () => void load();
-        if ("requestIdleCallback" in window) idle = window.requestIdleCallback(start, { timeout: 2500 });
+        if ("requestIdleCallback" in window)
+          idle = window.requestIdleCallback(start, { timeout: 2500 });
         else idle = globalThis.setTimeout(start, 600) as unknown as number;
       },
       { rootMargin: "200px" },
@@ -60,29 +65,37 @@ export function Stack3D({ className = "" }: { className?: string }) {
 
     const build = async () => {
       const THREE = await import("three");
-      const { GLTFLoader } = await import("three/examples/jsm/loaders/GLTFLoader.js");
-      const { MeshoptDecoder } = await import("three/examples/jsm/libs/meshopt_decoder.module.js");
+      const { GLTFLoader } =
+        await import("three/examples/jsm/loaders/GLTFLoader.js");
+      const { MeshoptDecoder } =
+        await import("three/examples/jsm/libs/meshopt_decoder.module.js");
       if (stopped) return;
 
-      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      const renderer = new THREE.WebGLRenderer({
+        antialias: true,
+        alpha: true,
+      });
       renderer.setClearColor(0x000000, 0);
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
       renderer.domElement.setAttribute("aria-hidden", "true");
-      renderer.domElement.className = "absolute inset-0 h-full w-full opacity-0 transition-opacity duration-500";
+      renderer.domElement.className =
+        "absolute inset-0 h-full w-full opacity-0 transition-opacity duration-500";
 
       const scene = new THREE.Scene();
-      scene.add(new THREE.HemisphereLight(0xffffff, 0x8899aa, 2.2));
-      const key = new THREE.DirectionalLight(0xffffff, 2.4);
+      scene.add(new THREE.HemisphereLight(0xffffff, 0x8899aa, 2.6));
+      const key = new THREE.DirectionalLight(0xffffff, 2.0);
       key.position.set(1.5, 3, 4);
       scene.add(key);
       // A cool rim light lifts his navy fur off the cream background.
-      const rim = new THREE.DirectionalLight(0x8ccaff, 1.6);
+      const rim = new THREE.DirectionalLight(0x8ccaff, 0.5);
       rim.position.set(-2, 2, -3);
       scene.add(rim);
       const camera = new THREE.PerspectiveCamera(28, 1, 0.01, 100);
 
-      const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync("/brand/stack.glb");
+      const gltf = await new GLTFLoader()
+        .setMeshoptDecoder(MeshoptDecoder)
+        .loadAsync("/brand/stack.glb");
       if (stopped) {
         renderer.dispose();
         return;
@@ -91,7 +104,8 @@ export function Stack3D({ className = "" }: { className?: string }) {
       scene.add(model);
       const bones: Record<string, import("three").Bone> = {};
       model.traverse((node) => {
-        if ((node as import("three").Bone).isBone) bones[node.name] = node as import("three").Bone;
+        if ((node as import("three").Bone).isBone)
+          bones[node.name] = node as import("three").Bone;
       });
       const { head, armL, armR, tail } = bones;
       // Arms relaxed at his sides, matching the still render.
@@ -119,12 +133,15 @@ export function Stack3D({ className = "" }: { className?: string }) {
         camera.aspect = width / height;
         // Fit his full height with a little headroom, whatever the box shape.
         // Matches the still render, which fills the box top to bottom.
-        const fitHeight = size.y * 1.04;
+        const fitHeight = size.y * 1.2;
         const fitWidth = (size.x * 1.1) / camera.aspect;
         const span = Math.max(fitHeight, fitWidth);
-        const distance = span / 2 / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-        camera.position.set(center.x, center.y, center.z + distance);
-        camera.lookAt(center);
+        const distance =
+          span / 2 / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+        // Aim a little low so his feet never touch the frame edge (same as the still render).
+        const aimY = center.y - size.y * 0.015;
+        camera.position.set(center.x, aimY, center.z + distance);
+        camera.lookAt(center.x, aimY, center.z);
         camera.updateProjectionMatrix();
       }
       frame();
@@ -156,7 +173,10 @@ export function Stack3D({ className = "" }: { className?: string }) {
         look.x += (pointer.x - look.x) * 0.06;
         look.y += (pointer.y - look.y) * 0.06;
         const rect = element!.getBoundingClientRect();
-        const scrolled = Math.min(Math.max(-rect.top / Math.max(rect.height, 1), 0), 1);
+        const scrolled = Math.min(
+          Math.max(-rect.top / Math.max(rect.height, 1), 0),
+          1,
+        );
 
         model.rotation.y = baseYaw + look.x * 0.35 + scrolled * 0.9;
         model.position.y = baseY + Math.sin(t * 1.6) * size.y * 0.012;
@@ -213,12 +233,12 @@ export function Stack3D({ className = "" }: { className?: string }) {
   return (
     <div ref={host} className={`relative ${className}`}>
       <Image
-        src="/brand/stack-open.webp"
+        src="/brand/stack-poster.webp"
         alt="Stack the monkey, smiling with his arms open"
-        width={515}
-        height={800}
+        width={800}
+        height={1000}
         priority
-        className={`absolute inset-0 m-auto h-full w-auto object-contain transition-opacity duration-500 ${live ? "opacity-0" : "opacity-100"}`}
+        className={`absolute inset-0 h-full w-full object-contain transition-opacity delay-500 duration-300 ${live ? "opacity-0" : "opacity-100"}`}
       />
     </div>
   );

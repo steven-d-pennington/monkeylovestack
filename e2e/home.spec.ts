@@ -10,6 +10,8 @@ test.describe("home page", () => {
   for (const width of [390, 1440]) {
     test(`first screen at ${width}px shows the mark, the statement and the button to the form`, async ({ page }) => {
       await page.setViewportSize({ width, height: width === 390 ? 844 : 900 });
+      // Smooth scrolling is a nicety; this test checks where the button goes, not how fast it glides.
+      await page.emulateMedia({ reducedMotion: "reduce" });
       await page.goto("/");
       const viewport = page.viewportSize()!;
       const inFirstScreen = async (locator: ReturnType<typeof page.locator>) => {
@@ -23,6 +25,7 @@ test.describe("home page", () => {
       const toForm = page.getByRole("link", { name: site.contact.heading });
       await inFirstScreen(toForm);
       await toForm.click();
+      await expect(page).toHaveURL(/#contact$/);
       await expect(page.locator("#contact")).toBeInViewport();
     });
   }

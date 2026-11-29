@@ -28,6 +28,8 @@ The one place that says where this project stands. Update the handoff block at t
 | What | Why | Since |
 |---|---|---|
 | Ask Grandma Cat if her site can be shown, and how | Her showcase entry stays a placeholder until then | 2026-11-29 |
+| Confirm the showcase order (D-007): Grandma Cat third until her permission lands | Brief decision 9 had her first | 2026-11-29 |
+| A photo of Steven for the About section | Round placeholder in the About section | 2026-11-29 |
 | Years of experience for the About copy | `[years: Steven to supply]` in `content/site.json` | 2026-11-29 |
 | Local search: name a city or region you serve, or stay remote-only (default) | A named area plus a Google Business Profile is the biggest lever for "near me" searches (D-006, `docs/seo.md`) | 2026-11-29 |
 | | |
@@ -40,5 +42,6 @@ Ideas that are not in the brief. They stay here until Steven prices them as a ch
 
 Newest first. One or two lines per session: what changed, the pull request, what was verified. When this passes about 150 lines, move the oldest entries word for word to `docs/status-archive/<first-date>_<last-date>.md` and leave a pointer.
 
+- 2026-11-29: Overnight polish with independent judge reviews (design, motion, art director, QA): matched 3D poster, service glyphs, navy footer, real Nugget and Violytic shots, anchor and short-screen fixes. 22 browser tests pass.
 - 2026-11-29: Gate 2: Steven picked Clubhouse. Rebuilt as `/` with scroll effects and a live three.js Stack; other looks, `/review` and picks code removed.
 - 2026-11-29: Existing repo adopted into the factory on `redesign`: factory template 0.2.0 replaces the old two-page app (still live on `main`). Mockup round 1 built. Verified: gate and browser tests pass locally; pages looked at 390 and 1440 wide.

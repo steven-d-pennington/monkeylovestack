@@ -8,6 +8,10 @@ Newest first. Who decided, when, in whose words, what changed, and what was deli
 
 ## Closed
 
+### D-007: Showcase order while Grandma Cat's permission is pending (2026-11-29)
+- **Decided by:** Claude, on the advice of two independent design reviews; Steven to confirm. (D-006 is taken by the SEO pull request.)
+- **Decision:** Brief decision 9 put Grandma Cat's shop first. While her entry is a placeholder it goes third (Nugget, Violytic, family shop, Arcade), because opening the work with an empty frame tells a visitor "nothing here yet". When she says yes and her screenshot exists, move her back to first in `content/work.json`.
+
 ### D-006: Search setup: Organization schema, noindex everywhere but launched production (2026-11-29)
 - **Decided by:** Claude, after an independent review; inside brief F-008. Plan doc for Steven: https://claude.ai/artifact/9qfhXjbSvR7Yo7jBVBQpjj. Rules for agents: `docs/seo.md`.
 - **Decision:** One rule, `src/lib/indexable.ts`: indexable only when `launched` and on the production Vercel deployment; previews and the review address stay noindex after launch, and production `*.vercel.app` addresses redirect to www. Structured data is Organization + Person + WebSite, not ProfessionalService, because Google requires an address for LocalBusiness types and we have none. The share image font (Fredoka, OFL) and the Stack still are bundled in `src/assets/` so builds need no network.

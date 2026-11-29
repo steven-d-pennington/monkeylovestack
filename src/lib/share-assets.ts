@@ -12,7 +12,7 @@ export async function loadFredoka(): Promise<ArrayBuffer> {
 
 /**
  * Stack with relaxed arms (never an arm straight out), as a data URL for generated images.
- * PNG copy of public/brand/stack-open.webp, 360x560: the image renderer cannot read webp.
+ * PNG copy of the arms-relaxed Stack render (formerly public/brand/stack-open.webp), 360x560: the image renderer cannot read webp.
  */
 export async function loadStackPng(): Promise<string> {
   "use cache";
