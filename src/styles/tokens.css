@@ -1,0 +1,43 @@
+/*
+ * Design tokens. This is the only file in src/ that may contain literal colors
+ * (tests/policy/tokens.test.ts enforces it). Components use the Tailwind names
+ * mapped in src/app/globals.css: bg-canvas, text-ink, text-muted, border-line,
+ * bg-accent, text-on-accent, bg-surface, font-display, font-body.
+ *
+ * The look is "Clubhouse", picked by Steven on 2026-11-29 (D-005): warm cream,
+ * rounded shapes, the blue circuit heart and Stack.
+ */
+
+:root {
+  /* Brand: the Monkey heart family. */
+  --t-brand-navy: #0f2a4a;
+  --t-brand-blue: #4f9bf5;
+  --t-heart-top: #8ccaff;
+  --t-heart-bottom: #2b68e0;
+  --t-heart-line: #eaf4ff;
+  --t-heart-shine: #ffffff;
+
+  /* Clubhouse. */
+  --t-canvas: #fff8ec;
+  --t-surface: #ffffff;
+  --t-sand: #fbeedb;
+  --t-ink: #0f2a4a;
+  --t-muted: #4b5d75;
+  --t-line: #f0dfc4;
+  --t-field-border: #6b7f9c;
+  --t-accent: #2459c9;
+  --t-accent-strong: #1b47a6;
+  --t-on-accent: #ffffff;
+  --t-warm: #ff8a5b;
+  --t-marker: #ffd7b8;
+  --t-glow: #4f8fe8;
+  --t-on-navy-muted: #b5c4dc;
+  --t-shadow: rgb(15 42 74 / 0.12);
+  --t-shadow-strong: rgb(15 42 74 / 0.22);
+  --t-header: rgb(255 248 236 / 0.82);
+  --t-clear: rgb(255 248 236 / 0);
+  --t-radius: 1.5rem;
+  --t-font-display: var(--font-fredoka), ui-rounded, ui-sans-serif, system-ui, sans-serif;
+  --t-font-body: var(--font-nunito), ui-rounded, ui-sans-serif, system-ui, sans-serif;
+  --t-font-mark: var(--font-fredoka), ui-rounded, ui-sans-serif, system-ui, sans-serif;
+}

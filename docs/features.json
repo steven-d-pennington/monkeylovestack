@@ -1,0 +1,95 @@
+[
+  {
+    "id": "F-001",
+    "title": "Home page",
+    "status": "passing",
+    "acceptance": [
+      "At 390 and 1440 wide, the first screen shows the mark, one plain statement of what Steven does and one button to the form.",
+      "No sideways scroll.",
+      "The page names the three services and links to every showcase project."
+    ],
+    "e2e": "e2e/home.spec.ts"
+  },
+  {
+    "id": "F-002",
+    "title": "Showcase",
+    "status": "todo",
+    "acceptance": [
+      "`/work` lists every project from `content/work/`.",
+      "Each project has its own page at `/work/<slug>` with a title, what it is, what Steven did, a screenshot or a labeled placeholder, and a link to the live site.",
+      "Adding a file to `content/work/` adds a project with no code change.",
+      "A project marked `published: false` does not appear."
+    ]
+  },
+  {
+    "id": "F-003",
+    "title": "Project form",
+    "status": "todo",
+    "acceptance": [
+      "The form asks for a name, a way to reach them (email or phone) and a short description.",
+      "Sending with a missing field shows which one.",
+      "A sent form shows a confirmation only after the email service confirms.",
+      "A test message arrives in Steven's inbox (checked by Steven).",
+      "Spam protection is on."
+    ]
+  },
+  {
+    "id": "F-004",
+    "title": "Optional call",
+    "status": "todo",
+    "acceptance": [
+      "After the form is sent, the confirmation offers a link to book a call.",
+      "The link opens Steven's Calendly page."
+    ]
+  },
+  {
+    "id": "F-005",
+    "title": "Brand",
+    "status": "todo",
+    "acceptance": [
+      "The header shows the Monkey heart mark at every width.",
+      "The favicon is the circuit heart.",
+      "Sharing any page shows a share image with the mark.",
+      "No violet from the old theme remains (a token test checks the palette)."
+    ]
+  },
+  {
+    "id": "F-006",
+    "title": "Services",
+    "status": "todo",
+    "acceptance": [
+      "One section per service (websites, apps, AI help), each a short paragraph in Steven's voice and a link to a matching showcase project where one exists.",
+      "No prices."
+    ]
+  },
+  {
+    "id": "F-007",
+    "title": "Notes",
+    "status": "todo",
+    "acceptance": [
+      "`/notes` lists posts from `content/notes/`, newest first, each at `/notes/<slug>`.",
+      "With no published posts, `/notes` returns 404 and no link to it appears."
+    ]
+  },
+  {
+    "id": "F-008",
+    "title": "Search basics",
+    "status": "todo",
+    "acceptance": [
+      "Every page has its own title and description.",
+      "`/sitemap.xml` lists every published page.",
+      "`/robots.txt` exists.",
+      "The canonical address is `https://www.monkeylovestack.com`.",
+      "`/workflows` redirects permanently to `/`.",
+      "Before launch, the review address is `noindex`."
+    ]
+  },
+  {
+    "id": "F-009",
+    "title": "About",
+    "status": "todo",
+    "acceptance": [
+      "A short section in Steven's voice: who he is, how he works, that he quotes every job after a chat, and that he is open to a trade for the right project (wording for his approval)."
+    ]
+  }
+]

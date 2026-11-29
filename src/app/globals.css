@@ -1,0 +1,585 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+@theme inline {
+  --color-canvas: var(--t-canvas);
+  --color-surface: var(--t-surface);
+  --color-sand: var(--t-sand);
+  --color-ink: var(--t-ink);
+  --color-muted: var(--t-muted);
+  --color-line: var(--t-line);
+  --color-accent: var(--t-accent);
+  --color-on-accent: var(--t-on-accent);
+  --color-navy: var(--t-brand-navy);
+  --color-brand: var(--t-brand-blue);
+  --color-heart-line: var(--t-heart-line);
+  --color-on-navy-muted: var(--t-on-navy-muted);
+  --color-warm: var(--t-warm);
+  --color-glow: var(--t-glow);
+  --radius-token: var(--t-radius);
+  --font-display: var(--t-font-display);
+  --font-body: var(--t-font-body);
+  --font-mark: var(--t-font-mark);
+}
+
+html {
+  background: var(--t-canvas);
+  color: var(--t-ink);
+  font-family: var(--t-font-body);
+  scroll-padding-top: 5rem;
+}
+
+/* "Stack" in the mark: brand blue with a navy outline, like the logo sheet. */
+.mark-word-outline {
+  color: var(--t-brand-blue);
+  -webkit-text-stroke: 0.09em var(--t-brand-navy);
+  paint-order: stroke fill;
+}
+
+/* On dark backgrounds the navy parts of the mark turn light. */
+.mark-on-dark .mark-word-solid {
+  color: var(--t-heart-line);
+}
+.mark-on-dark .mark-word-outline {
+  -webkit-text-stroke-color: var(--t-heart-line);
+}
+
+:focus-visible {
+  outline: 3px solid var(--t-accent);
+  outline-offset: 3px;
+  border-radius: 0.5rem;
+}
+
+/* ---------- Pieces ---------- */
+
+.site-header {
+  background-color: var(--t-header);
+  box-shadow: 0 10px 30px -20px var(--t-shadow-strong);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+}
+
+.shadow-soft {
+  box-shadow: 0 1px 2px var(--t-shadow), 0 8px 24px -12px var(--t-shadow);
+}
+
+.btn {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 0 1.25rem;
+  font-family: var(--t-font-display);
+  font-weight: 600;
+  transition:
+    transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 200ms ease,
+    background-color 200ms ease;
+}
+.btn-lg {
+  min-height: 3.25rem;
+  padding: 0 1.75rem;
+  font-size: 1.125rem;
+}
+.btn-primary {
+  background: var(--t-accent);
+  color: var(--t-on-accent);
+  box-shadow: 0 6px 16px -8px var(--t-accent);
+}
+.btn-primary:hover {
+  background: var(--t-accent-strong);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -10px var(--t-accent);
+}
+.btn-quiet {
+  background: var(--t-surface);
+  color: var(--t-brand-navy);
+  box-shadow: inset 0 0 0 2px var(--t-line);
+}
+.btn-quiet:hover {
+  transform: translateY(-2px);
+  box-shadow: inset 0 0 0 2px var(--t-brand-blue);
+}
+
+.nav-link {
+  min-height: 2.75rem;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0 0.9rem;
+  font-weight: 700;
+  color: var(--t-brand-navy);
+  transition: background-color 200ms ease;
+}
+.nav-link:hover {
+  background: var(--t-sand);
+}
+
+.link-arrow {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 700;
+  color: var(--t-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.link-arrow::after {
+  content: "→";
+  transition: transform 200ms ease;
+}
+.link-arrow:hover::after {
+  transform: translateX(4px);
+}
+
+.eyebrow {
+  font-family: var(--t-font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--t-accent);
+}
+
+/* Hand-drawn stroke under the tagline's key words. */
+.scribble {
+  position: relative;
+  white-space: nowrap;
+}
+.scribble svg {
+  position: absolute;
+  left: -2%;
+  bottom: -0.12em;
+  width: 104%;
+  height: 0.32em;
+  overflow: visible;
+}
+.scribble path {
+  fill: none;
+  stroke: var(--t-warm);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 320;
+  stroke-dashoffset: 0;
+}
+
+/* Highlighter marks in the range line. */
+.marker {
+  background: linear-gradient(var(--t-marker), var(--t-marker)) no-repeat 0 88% / 100% 0.45em;
+  color: inherit;
+  padding: 0 0.08em;
+  border-radius: 0.2em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Hero decoration: soft color washes that fade out before the hero ends. */
+.hero-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 12%, black 70%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, black 12%, black 70%, transparent);
+}
+.hero-blob {
+  position: absolute;
+  border-radius: 50%;
+}
+.hero-blob-a {
+  width: 46rem;
+  height: 46rem;
+  right: -16rem;
+  top: -14rem;
+  background: radial-gradient(closest-side, var(--t-heart-top), transparent);
+  opacity: 0.4;
+}
+.hero-blob-b {
+  width: 36rem;
+  height: 36rem;
+  left: -16rem;
+  bottom: -10rem;
+  background: radial-gradient(closest-side, var(--t-marker), transparent);
+  opacity: 0.7;
+}
+.stack-glow {
+  position: absolute;
+  inset: 4% -6% 8%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--t-heart-top), transparent);
+  opacity: 0.45;
+}
+.stack-shadow {
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  bottom: 1.5%;
+  height: 7%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--t-shadow-strong), transparent);
+}
+.speech {
+  transform-origin: 0% 100%;
+  position: absolute;
+  z-index: 2;
+  top: 6%;
+  right: -2%;
+  border-radius: 1.25rem 1.25rem 1.25rem 0.35rem;
+  background: var(--t-surface);
+  padding: 0.55rem 1rem;
+  font-family: var(--t-font-display);
+  font-weight: 600;
+  color: var(--t-brand-navy);
+  box-shadow: 0 12px 28px -14px var(--t-shadow-strong);
+}
+/* On phones Stack is small, so the bubble sits beside him rather than over his head. */
+@media (max-width: 767px) {
+  .speech {
+    top: 12%;
+    right: auto;
+    left: 82%;
+    white-space: nowrap;
+    font-size: 0.9rem;
+  }
+}
+
+/* Work */
+.work {
+  padding: 5rem 0;
+}
+.work-track {
+  display: grid;
+  gap: 3.5rem;
+  margin: 2.5rem auto 0;
+  max-width: 72rem;
+  padding: 0 1.25rem;
+}
+.work-card {
+  min-width: 0;
+}
+@media (min-width: 768px) {
+  .work-track {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3rem 2.5rem;
+  }
+}
+.work-card figure {
+  box-shadow: 0 24px 48px -28px var(--t-shadow-strong);
+  transition: transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.work-card:hover figure {
+  transform: translateY(-4px) rotate(-0.4deg);
+}
+
+.placeholder-tile {
+  background-color: var(--t-sand);
+  background-image:
+    linear-gradient(var(--t-line) 2px, transparent 2px),
+    linear-gradient(90deg, var(--t-line) 2px, transparent 2px);
+  background-size: 2.5rem 2.5rem;
+  background-position: center;
+}
+
+.field {
+  border-radius: 1rem;
+  border: 2px solid var(--t-field-border);
+  background: var(--t-surface);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+.field:focus {
+  outline: none;
+  border-color: var(--t-accent);
+  box-shadow: 0 0 0 4px var(--t-heart-line);
+}
+
+/* Services */
+.service-card {
+  border-radius: var(--t-radius);
+  background: var(--t-surface);
+  padding: 1.75rem;
+  box-shadow: 0 1px 2px var(--t-shadow), 0 18px 40px -28px var(--t-shadow-strong);
+  transition: transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.service-card:hover {
+  transform: translateY(-6px);
+}
+.service-tile {
+  display: inline-flex;
+  width: 4rem;
+  height: 4rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 1.1rem;
+  background: var(--t-heart-line);
+  transition: transform 300ms cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.service-card:hover .service-tile {
+  transform: scale(1.08) rotate(-4deg);
+}
+
+.about-photo {
+  background: var(--t-sand);
+  box-shadow: inset 0 0 0 2px var(--t-line);
+}
+
+.footer-link {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0 0.9rem;
+  font-weight: 700;
+  color: var(--t-heart-line);
+  transition: background-color 200ms ease;
+}
+.footer-link:hover {
+  background: var(--t-shadow-strong);
+}
+
+.contact-card {
+  border-radius: var(--t-radius);
+  background: var(--t-surface);
+  padding: 2rem 2rem 1.25rem;
+  box-shadow: 0 1px 2px var(--t-shadow), 0 30px 60px -36px var(--t-shadow-strong);
+}
+
+/* ---------- Motion ---------- */
+/* Everything below is an enhancement. Without it the page is complete and still. */
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Page-load entrance for the hero. */
+  .intro-in {
+    animation: intro 800ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+  .intro-delay-1 {
+    animation-delay: 90ms;
+  }
+  .intro-delay-2 {
+    animation-delay: 180ms;
+  }
+  .intro-delay-3 {
+    animation-delay: 270ms;
+  }
+  .scribble path {
+    stroke-dashoffset: 320;
+    animation: draw 900ms 700ms cubic-bezier(0.6, 0, 0.2, 1) forwards;
+  }
+  .speech {
+    animation:
+      pop 600ms 900ms cubic-bezier(0.3, 1.6, 0.5, 1) both,
+      bob 5s 1.5s ease-in-out infinite;
+  }
+  .hero-blob-a {
+    animation: drift 18s ease-in-out infinite alternate;
+  }
+  .hero-blob-b {
+    animation: drift 22s ease-in-out -6s infinite alternate-reverse;
+  }
+
+  /* A wipe-up instead of a fade: text never sits half-transparent, so contrast holds throughout. */
+  @keyframes intro {
+    from {
+      translate: 0 18px;
+      clip-path: inset(-10% -10% 100% -10%);
+    }
+    to {
+      clip-path: inset(-50%);
+    }
+  }
+  @keyframes draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes pop {
+    from {
+      transform: scale(0) translateY(10px);
+    }
+  }
+  @keyframes bob {
+    50% {
+      translate: 0 -8px;
+    }
+  }
+  @keyframes drift {
+    to {
+      transform: translate(-3rem, 2rem) scale(1.08);
+    }
+  }
+}
+
+/* Scroll-driven motion, where the browser supports it. */
+.scroll-progress {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-progress {
+      display: block;
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: 4px;
+      z-index: 60;
+      transform-origin: 0 50%;
+      background: linear-gradient(90deg, var(--t-heart-top), var(--t-heart-bottom));
+      animation: grow linear both;
+      animation-timeline: scroll(root);
+    }
+
+    .site-header {
+      animation: header-clear linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 140px;
+    }
+
+    /* The hero copy drifts up and Stack sinks back as you leave the top. */
+    .hero-copy {
+      animation: hero-leave linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+    .hero-stack {
+      animation: stack-leave linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+
+    /* Things rise into place as they come into view. Opacity stays at 1 so text keeps its contrast. */
+    .reveal {
+      animation: rise cubic-bezier(0.25, 0.6, 0.35, 1) both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+    .service-card.reveal {
+      animation-range: entry calc(var(--i, 0) * 6%) cover calc(30% + var(--i, 0) * 6%);
+    }
+
+    /* The highlighter sweeps across the marked phrases. */
+    .statement {
+      view-timeline-name: --statement;
+    }
+    .marker {
+      background-size: 0% 0.45em;
+      animation: sweep linear both;
+      animation-timeline: --statement;
+      animation-range: cover 15% cover 32%;
+    }
+    .marker-2 {
+      animation-range: cover 22% cover 40%;
+    }
+
+
+    @keyframes grow {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+    /* Clear at the very top, solid once you scroll. */
+    @keyframes header-clear {
+      from {
+        background-color: var(--t-clear);
+        box-shadow: 0 0 0 transparent;
+        backdrop-filter: none;
+      }
+    }
+    @keyframes hero-leave {
+      to {
+        transform: translateY(-12%);
+      }
+    }
+    @keyframes stack-leave {
+      to {
+        transform: translateY(10%) scale(0.92);
+      }
+    }
+    @keyframes rise {
+      from {
+        translate: 0 2.5rem;
+      }
+    }
+    @keyframes sweep {
+      to {
+        background-size: 100% 0.45em;
+      }
+    }
+
+    /* The footer heart's circuit lines draw themselves in. */
+    .heart-circuit-draw path {
+      stroke-dasharray: 1;
+      animation: circuit ease-out both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 90%;
+    }
+    .heart-nodes-draw circle {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: node ease-out both;
+      animation-timeline: view();
+      animation-range: entry 70% entry 100%;
+    }
+    @keyframes circuit {
+      from {
+        stroke-dashoffset: 1;
+      }
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+    @keyframes node {
+      from {
+        transform: scale(0);
+      }
+    }
+
+    /* On wide screens the work gallery pins and slides sideways as you scroll down. */
+    @media (min-width: 1024px) and (min-height: 720px) {
+      .work {
+        height: calc(var(--count) * 60vh);
+        padding: 0;
+        view-timeline-name: --work;
+        view-timeline-inset: 0;
+      }
+      .work-pin {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding-top: 4.5rem;
+        overflow: clip;
+      }
+      .work-pin .reveal {
+        animation: none;
+      }
+      .work-track {
+        display: flex;
+        gap: 3rem;
+        width: max-content;
+        max-width: none;
+        margin: 2.5rem 0 0;
+        padding: 0 max(1.25rem, calc((100vw - 72rem) / 2 + 1.25rem));
+        animation: slide linear both;
+        animation-timeline: --work;
+        animation-range: contain 5% contain 95%;
+      }
+      .work-card {
+        width: min(38rem, 46vw, calc((100vh - 30rem) * 1.6));
+        animation: none;
+      }
+      @keyframes slide {
+        to {
+          transform: translateX(calc(-100% + 100vw));
+        }
+      }
+    }
+  }
+}
