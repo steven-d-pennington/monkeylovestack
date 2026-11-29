@@ -1,13 +1,14 @@
 [
   {
     "slug": "family-shop",
-    "title": "[A family extracts business: name pending Cat's OK]",
+    "title": "[A family extracts business]",
     "kind": "Small business website",
     "blurb": "A family business's online home: the products, the story behind them, and an easy way to get in touch.",
     "url": "",
     "address": "[address pending]",
     "image": "",
-    "pending": "Waiting for permission to show this one."
+    "pending": "Name and pictures wait for her permission.",
+    "alt": ""
   },
   {
     "slug": "nugget",
@@ -16,8 +17,9 @@
     "blurb": "Talk, and it keeps the good ideas. A voice-capture app people sign up for and pay for.",
     "url": "https://nuggetminer.com",
     "address": "nuggetminer.com",
-    "image": "",
-    "pending": ""
+    "image": "/work/nugget.webp",
+    "pending": "",
+    "alt": "Nugget's capture screen: the headline \"What's on your mind?\", a glowing gold Record button, and an example ramble turned into two ideas and a next step."
   },
   {
     "slug": "violytic",
@@ -26,8 +28,9 @@
     "blurb": "A private health tracker that works offline, on the web and on phones.",
     "url": "https://www.violytic.app",
     "address": "violytic.app",
-    "image": "",
-    "pending": ""
+    "image": "/work/violytic.webp",
+    "pending": "",
+    "alt": "Violytic's health calendar for November, each day colour-coded by how the person felt, beside one day's scores, meals and medication (made-up demo data)."
   },
   {
     "slug": "arcade",
@@ -37,6 +40,7 @@
     "url": "https://arcade.monkeylovestack.com",
     "address": "arcade.monkeylovestack.com",
     "image": "/work/arcade-monkey-lovestack.webp",
-    "pending": ""
+    "pending": "",
+    "alt": "A Monkey Arcade game: Stack and the troop beside a tower of stacked fruit crates in a sunny jungle clearing."
   }
 ]

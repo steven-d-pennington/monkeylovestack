@@ -5,7 +5,7 @@ import { useId } from "react";
  * shape, a thick navy outline, a blue fill and the circuit lines inside.
  * Redrawn as SVG from the mockup sheet; final artwork is still open.
  */
-export function Heart({ className = "", title }: { className?: string; title?: string }) {
+export function Heart({ className = "", title, draw = false }: { className?: string; title?: string; draw?: boolean }) {
   const id = useId();
   const fill = `${id}-fill`;
   return (
@@ -37,12 +37,19 @@ export function Heart({ className = "", title }: { className?: string; title?: s
         strokeLinecap="round"
         opacity="0.85"
       />
-      <g fill="none" stroke="var(--t-heart-line)" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M30 44 H 48 L 60 56 V 80" />
-        <path d="M60 56 L 74 42 H 90" />
-        <path d="M36 62 H 50 L 60 72" />
+      <g
+        className={draw ? "heart-circuit-draw" : undefined}
+        fill="none"
+        stroke="var(--t-heart-line)"
+        strokeWidth="3.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path pathLength={1} d="M30 44 H 48 L 60 56 V 80" />
+        <path pathLength={1} d="M60 56 L 74 42 H 90" />
+        <path pathLength={1} d="M36 62 H 50 L 60 72" />
       </g>
-      <g fill="var(--t-heart-bottom)" stroke="var(--t-heart-line)" strokeWidth="3.2">
+      <g className={draw ? "heart-nodes-draw" : undefined} fill="var(--t-heart-bottom)" stroke="var(--t-heart-line)" strokeWidth="3.2">
         <circle cx="27" cy="44" r="4.4" />
         <circle cx="93" cy="42" r="4.4" />
         <circle cx="33" cy="62" r="4.4" />

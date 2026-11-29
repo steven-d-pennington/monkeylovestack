@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { Work } from "@/lib/site";
+import { Heart } from "./brand/Heart";
 
 /**
  * A project picture in a simple browser frame. Until a real screenshot exists
@@ -18,7 +19,7 @@ export function WorkShot({ item, priority = false }: { item: Work; priority?: bo
         {item.image ? (
           <Image
             src={item.image}
-            alt={`${item.title}: ${item.kind}`}
+            alt={item.alt || `${item.title}: ${item.kind}`}
             fill
             sizes="(min-width: 768px) 50vw, 100vw"
             className="object-cover"
@@ -29,10 +30,13 @@ export function WorkShot({ item, priority = false }: { item: Work; priority?: bo
             data-placeholder
             role="img"
             aria-label={`Placeholder: screenshot of ${item.address}`}
-            className="flex h-full w-full items-center justify-center p-4 text-center text-sm text-muted"
+            className="placeholder-tile flex h-full w-full flex-col items-center justify-center gap-3 p-6 text-center text-sm text-muted"
           >
+            <Heart className="h-12 w-auto" />
             <span>
-              <span className="block font-semibold uppercase tracking-wide">Placeholder</span>
+              <span className="block font-display text-base font-semibold uppercase tracking-wide text-navy">
+                Placeholder
+              </span>
               {item.pending || `Screenshot of ${item.address}, taken during the build`}
             </span>
           </div>

@@ -1,10 +1,6 @@
 import factory from "../../factory.json";
 import siteContent from "../../content/site.json";
-import directionList from "../../content/directions.json";
-import reviewContent from "../../content/review.json";
 import workList from "../../content/work.json";
-
-export type Direction = { id: string; name: string; idea: string };
 
 /** One showcase project. `pending` is set while permission to show it is outstanding. */
 export type Work = {
@@ -15,6 +11,8 @@ export type Work = {
   url: string;
   address: string;
   image: string;
+  /** What the screenshot shows, for people who cannot see it. */
+  alt: string;
   pending: string;
 };
 
@@ -23,9 +21,7 @@ export const launched: boolean = factory.launched;
 
 export const client = factory.client;
 export const site = siteContent;
-export const directions: Direction[] = directionList;
-export const review = reviewContent;
 export const work: Work[] = workList;
 
-/** Pre-launch pages (the review page and mockup directions) disappear at launch. */
+/** Pre-launch notices (the draft banner) disappear at launch. */
 export const prelaunchOnly = !launched;

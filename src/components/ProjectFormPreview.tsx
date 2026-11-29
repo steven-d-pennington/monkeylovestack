@@ -9,7 +9,7 @@ import { site } from "@/lib/site";
  */
 export function ProjectFormPreview({ idPrefix }: { idPrefix: string }) {
   const [notice, setNotice] = useState("");
-  const field = "mt-1 w-full rounded-token border border-line bg-surface px-3 py-3 text-ink";
+  const field = "field mt-1 w-full px-4 py-3 text-ink";
   return (
     <form
       className="grid gap-4"
@@ -37,13 +37,10 @@ export function ProjectFormPreview({ idPrefix }: { idPrefix: string }) {
         <textarea id={`${idPrefix}-idea`} name="idea" rows={3} className={field} />
       </div>
       <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-        <button
-          type="submit"
-          className="inline-flex min-h-11 items-center rounded-token bg-accent px-6 font-semibold text-on-accent"
-        >
+        <button type="submit" className="btn btn-primary btn-lg w-full sm:w-auto">
           Send
         </button>
-        <a href={site.contact.callUrl} className="inline-flex min-h-11 items-center font-semibold underline">
+        <a href={site.contact.callUrl} className="link-arrow">
           {site.contact.callLabel}
         </a>
       </div>

@@ -17,7 +17,7 @@ Things that are true for this client and override general habits. Keep this shor
 - **Voice:** first person, plain and short, the way Steven answers questions. Agents draft, he edits.
 - **Constraints:** no prices (quoted after a chat; he also does barter). No "enterprise" (D-004). Grandma Cat stays a placeholder until Steven confirms her permission. Violytic screenshots use made-up data only. No stock or generated photos of people.
 - **Brand:** the Monkey heart family: "Monkey", the blue circuit heart, "Stack" (`src/components/brand/`). Stack the monkey is the mascot, rendered from `steven-game-arcade/projects/monkey-motor-club/assets/stack.glb`. The old dark violet theme is gone.
-- **Taste notes:** 2026-11-29, Steven: the dark violet techie look should go; he wants it to "feel nice".
+- **Taste notes:** 2026-11-29, Steven: the dark violet techie look should go; he wants it to "feel nice". He picked Clubhouse (D-005): warm cream, rounded, Fredoka and Nunito. He wants modern effects that stay "professional, not like sloppy". Never show Stack with an arm straight out (it read as a salute).
 
 ## Commands
 

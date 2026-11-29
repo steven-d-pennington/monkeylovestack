@@ -1,7 +1,15 @@
 {
   "name": "Monkey LoveStack",
   "tagline": "I build websites and apps for small businesses.",
-  "intro": "From a family shop's first website to a full app with accounts and payments. I've built for small businesses and for some very large companies, and I can help yours put AI to work too.",
+  "taglineHighlight": "websites and apps",
+  "intro": "From a family shop's first website to an app with accounts and payments. I can help you put AI to work, too.",
+  "range": {
+    "text": "From the corner shop to really large companies, I build things that work and feel good to use.",
+    "marks": [
+      "corner shop",
+      "really large companies"
+    ]
+  },
   "offers": [
     {
       "title": "Websites",
@@ -25,5 +33,7 @@
     "body": "A couple of lines is plenty. I'll get back to you, and we'll work out what it takes.",
     "callLabel": "Or book a call",
     "callUrl": "https://calendly.com/steve-d-pennington"
-  }
+  },
+  "heroKicker": "Steven Pennington · websites, apps and AI help",
+  "stackGreeting": "Hi! I'm Stack."
 }

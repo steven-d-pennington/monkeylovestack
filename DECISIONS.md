@@ -8,6 +8,13 @@ Newest first. Who decided, when, in whose words, what changed, and what was deli
 
 ## Closed
 
+### D-005: Clubhouse is the look; Gate 2 passed (2026-11-29)
+- **Decided by:** Steven, after round 1: "I think let's go with the first look, the Clubhouse. Let's work on that. Kind of I kind of like that color scheme. I'm cool with the way you spelled out monkey and then love Stack there. Even though I did want them like stacked on top of each other, but that works okay for now."
+- **Changes he asked for:** Stack must not stand with an arm straight out ("kind of looks like a Heil Hitler thing"); add "nice like advanced effects, like scroll effects... something that makes it really look like I do modern work, but it's professional, not like sloppy."
+- **Decision:** Clubhouse is rebuilt as the real home page at `/`, its tokens moved to `:root`; Workshop, Blueprint, `/review` and the picks code are deleted. Stack appears only with relaxed arms (the live 3D model in the hero, the still render elsewhere). The inline mark stays in the header; the stacked layout appears in the footer.
+- **Liked vs approved:** he approved the direction, not final copy or the effects; those come back to him on the review address.
+- **Overnight autonomy (same night):** Steven asked for independent agent judges to review and refine the site and looks while he slept, "use your best judgment".
+
 ### D-004: No "enterprise" in the copy (2026-11-29)
 - **Decided by:** Steven: "Let's leave enterprise out for now, just because I can't really say, you know, for now. But large companies for sure, like really large companies."
 - **Decision:** The word is banned in `content/copy-rules.json` (a test enforces it). The copy may say he has built for very large companies, unnamed.

@@ -41,6 +41,11 @@ const nextConfig: NextConfig = {
         source: "/:path*",
         headers: [...securityHeaders, ...prelaunchHeaders],
       },
+      // Stack's 3D model rarely changes; let browsers keep it for a day.
+      {
+        source: "/brand/stack.glb",
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],
+      },
     ];
   },
 };

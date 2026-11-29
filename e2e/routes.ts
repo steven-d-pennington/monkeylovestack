@@ -6,8 +6,8 @@ const directions: { id: string }[] = JSON.parse(readFileSync("content/directions
 export const launched: boolean = factory.launched;
 export const clientName: string = factory.client.name;
 
-/** Pages that exist only before launch: the review page and the mockup directions. */
-export const prelaunchRoutes = ["/review", ...directions.map((direction) => `/directions/${direction.id}`)];
+/** Pages that exist only before launch: mockup directions, while a review round is open. */
+export const prelaunchRoutes = [...directions.map((direction) => `/directions/${direction.id}`)];
 
 /** Add every real page here as it is built. Each one gets the layout and accessibility checks for free. */
 export const siteRoutes = ["/"];

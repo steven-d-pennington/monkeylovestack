@@ -8,10 +8,13 @@ import { Heart } from "./Heart";
 export function Mark({
   layout = "inline",
   onDark = false,
+  drawHeart = false,
   className = "",
 }: {
   layout?: "inline" | "stacked";
   onDark?: boolean;
+  /** Draw the heart's circuit lines in as the mark scrolls into view. */
+  drawHeart?: boolean;
   className?: string;
 }) {
   const tone = onDark ? "mark-on-dark" : "";
@@ -23,7 +26,7 @@ export function Mark({
         className={`inline-flex flex-col items-center font-mark font-semibold leading-none ${tone} ${className}`}
       >
         <span className="mark-word-solid text-[1em] text-navy">Monkey</span>
-        <Heart className="my-[0.12em] h-[1.15em] w-auto" />
+        <Heart draw={drawHeart} className="my-[0.12em] h-[1.15em] w-auto" />
         <span className="mark-word-outline text-[0.82em]">Stack</span>
       </span>
     );
