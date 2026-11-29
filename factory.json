@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "templateVersion": "0.2.0",
+  "client": {
+    "slug": "monkeylovestack",
+    "name": "Monkey LoveStack",
+    "tier": "S"
+  },
+  "launched": false,
+  "checks": {
+    "gate": "npm run check",
+    "e2e": "npm run test:e2e"
+  },
+  "review": {
+    "reviewer": "claude-session"
+  },
+  "deploy": {
+    "host": "vercel",
+    "production": "https://www.monkeylovestack.com",
+    "review": "https://monkeylovestack.spennington.dev"
+  },
+  "merge": {
+    "mode": "steven-merges"
+  },
+  "notes": "Existing repo adopted 2026-11-29. main serves the old site until launch; the redesign lives on the redesign branch (DECISIONS.md D-002)."
+}

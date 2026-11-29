@@ -1,41 +1,32 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
 # dependencies
 /node_modules
-/.pnp
-.pnp.*
-.yarn/*
-!.yarn/patches
-!.yarn/plugins
-!.yarn/releases
-!.yarn/versions
-
-# testing
-/coverage
 
 # next.js
 /.next/
 /out/
+next-env.d.ts
+*.tsbuildinfo
 
-# production
-/build
+# generated on every build by scripts/factory/write-version.mjs
+/public/version.json
 
-# misc
-.DS_Store
-*.pem
+# tests
+/coverage
+/playwright-report/
+/test-results/
 
-# debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-.pnpm-debug.log*
-
-# env files (can opt-in for committing if needed)
-.env*
+# env files: only .env.example is committed
+.env
+.env.*
+!.env.example
 
 # vercel
 .vercel
 
-# typescript
-*.tsbuildinfo
-next-env.d.ts
+# client media stays out of git: keep it in Drive, private R2 or this ignored folder
+/work/
+
+# misc
+.DS_Store
+*.pem
+npm-debug.log*

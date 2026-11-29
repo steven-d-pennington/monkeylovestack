@@ -1,0 +1,42 @@
+[
+  {
+    "slug": "family-shop",
+    "title": "[A family extracts business: name pending Cat's OK]",
+    "kind": "Small business website",
+    "blurb": "A family business's online home: the products, the story behind them, and an easy way to get in touch.",
+    "url": "",
+    "address": "[address pending]",
+    "image": "",
+    "pending": "Waiting for permission to show this one."
+  },
+  {
+    "slug": "nugget",
+    "title": "Nugget",
+    "kind": "App with accounts and payments",
+    "blurb": "Talk, and it keeps the good ideas. A voice-capture app people sign up for and pay for.",
+    "url": "https://nuggetminer.com",
+    "address": "nuggetminer.com",
+    "image": "",
+    "pending": ""
+  },
+  {
+    "slug": "violytic",
+    "title": "Violytic",
+    "kind": "Health app, web and phone",
+    "blurb": "A private health tracker that works offline, on the web and on phones.",
+    "url": "https://www.violytic.app",
+    "address": "violytic.app",
+    "image": "",
+    "pending": ""
+  },
+  {
+    "slug": "arcade",
+    "title": "Monkey Arcade",
+    "kind": "Browser games",
+    "blurb": "My own arcade of browser games, starring Stack and the troop.",
+    "url": "https://arcade.monkeylovestack.com",
+    "address": "arcade.monkeylovestack.com",
+    "image": "/work/arcade-monkey-lovestack.webp",
+    "pending": ""
+  }
+]
