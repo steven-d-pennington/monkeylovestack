@@ -50,7 +50,7 @@ test("structured data names the studio and Steven", async ({ page }) => {
   const raw = await page.locator('script[type="application/ld+json"]').first().textContent();
   const data = JSON.parse(raw ?? "{}");
   const types = (data["@graph"] ?? []).map((node: { "@type": string }) => node["@type"]);
-  expect(types).toEqual(expect.arrayContaining(["ProfessionalService", "Person", "WebSite"]));
+  expect(types).toEqual(expect.arrayContaining(["Organization", "Person", "WebSite"]));
 });
 
 test("the browser tab shows the circuit heart icon", async ({ page, request }) => {

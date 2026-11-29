@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import factory from "./factory.json";
+import { isIndexable } from "./src/lib/indexable";
 
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
@@ -8,8 +9,8 @@ const securityHeaders = [
 ];
 
 // Until launch, and on every non-production Vercel deployment after it (previews, the review address),
-// every response tells search engines to stay away. Same rule as isIndexable() in src/lib/seo.ts.
-const indexable = factory.launched && (!process.env.VERCEL_ENV || process.env.VERCEL_ENV === "production");
+// every response tells search engines to stay away (src/lib/indexable.ts).
+const indexable = isIndexable(factory.launched, process.env.VERCEL_ENV);
 const prelaunchHeaders = indexable
   ? []
   : [{ key: "X-Robots-Tag", value: "noindex, nofollow" }];
@@ -34,6 +35,17 @@ const nextConfig: NextConfig = {
         destination: "https://www.monkeylovestack.com/:path*",
         permanent: true,
       },
+      // After launch, production *.vercel.app addresses send visitors and crawlers to the real domain.
+      ...(indexable
+        ? [
+            {
+              source: "/:path*",
+              has: [{ type: "host" as const, value: "(?<sub>.*)\\.vercel\\.app" }],
+              destination: "https://www.monkeylovestack.com/:path*",
+              permanent: true,
+            },
+          ]
+        : []),
       { source: "/workflows", destination: "/", permanent: true },
     ];
   },

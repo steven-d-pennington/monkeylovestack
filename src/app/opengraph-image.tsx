@@ -17,7 +17,6 @@ export default async function OpengraphImage() {
   const blue = rootToken("brand-blue");
   const warm = rootToken("warm");
   const fredoka = await loadFredoka();
-  const font = fredoka ? "Fredoka" : undefined;
 
   return new ImageResponse(
     (
@@ -31,7 +30,7 @@ export default async function OpengraphImage() {
           padding: "72px 80px",
           background: canvas,
           color: ink,
-          fontFamily: font,
+          fontFamily: "Fredoka",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 18, fontSize: 64, fontWeight: 600 }}>
@@ -53,7 +52,7 @@ export default async function OpengraphImage() {
     ),
     {
       ...size,
-      fonts: fredoka ? [{ name: "Fredoka", data: fredoka, weight: 600, style: "normal" }] : undefined,
+      fonts: [{ name: "Fredoka", data: fredoka, weight: 600, style: "normal" }],
     },
   );
 }

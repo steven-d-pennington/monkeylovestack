@@ -4,6 +4,8 @@ import { absoluteUrl, brandName, defaultDescription, ownerName, siteUrl } from "
  * Structured data for search engines: who the studio is, who runs it, and what
  * it offers. Only facts Steven has confirmed go here: no address, ratings or
  * reviews until he supplies real ones (brief: never invent a client or number).
+ * Organization, not ProfessionalService: Google requires an address for
+ * LocalBusiness types. Switch if Steven names a service area (docs/seo.md).
  */
 export function siteStructuredData() {
   const org = `${siteUrl}/#studio`;
@@ -12,7 +14,7 @@ export function siteStructuredData() {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "ProfessionalService",
+        "@type": "Organization",
         "@id": org,
         name: brandName,
         url: absoluteUrl("/"),
@@ -20,7 +22,6 @@ export function siteStructuredData() {
         image: absoluteUrl("/opengraph-image"),
         logo: absoluteUrl("/apple-icon"),
         founder: { "@id": person },
-        priceRange: "Quoted per project",
         knowsAbout: ["Website design", "Web development", "App development", "AI automation for small businesses"],
         hasOfferCatalog: {
           "@type": "OfferCatalog",

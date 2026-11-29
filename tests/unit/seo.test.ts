@@ -30,6 +30,9 @@ test("each page gets its own canonical and share fields", () => {
   expect(meta.openGraph.url).toBe("/work/nugget");
   expect(meta.openGraph.siteName).toBe("Monkey LoveStack");
   expect(meta.openGraph.title).toBe("Nugget | Monkey LoveStack");
+  // Next does not merge openGraph/twitter into the layout's, so the share image must be repeated.
+  expect(meta.openGraph.images[0].url).toBe("/opengraph-image");
+  expect(meta.twitter.images[0].url).toBe("/opengraph-image");
 });
 
 test("sitemap pages are unique and never pre-launch pages", () => {
@@ -41,6 +44,8 @@ test("sitemap pages are unique and never pre-launch pages", () => {
 test("structured data invents nothing: no address, ratings or reviews", () => {
   const json = JSON.stringify(siteStructuredData());
   for (const key of ["address", "aggregateRating", "review", "telephone"]) expect(json).not.toContain(`"${key}"`);
+  // LocalBusiness types (ProfessionalService) need an address Google can check; we have none.
+  expect(json).not.toContain("ProfessionalService");
 });
 
 test("share image colors come from the token file", () => {
