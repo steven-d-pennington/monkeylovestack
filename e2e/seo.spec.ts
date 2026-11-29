@@ -59,3 +59,9 @@ test("the browser tab shows the circuit heart icon", async ({ page, request }) =
   expect(href).toBeTruthy();
   expect((await request.get(href!)).status()).toBe(200);
 });
+
+test("the retired /workflows page redirects permanently to the home page", async ({ request }) => {
+  const response = await request.get("/workflows", { maxRedirects: 0 });
+  expect([301, 308]).toContain(response.status());
+  expect(new URL(response.headers()["location"], "http://x").pathname).toBe("/");
+});
