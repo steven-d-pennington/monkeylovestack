@@ -1,0 +1,468 @@
+/*
+ * Design system v1 components. Every rule reads semantic tokens from
+ * src/styles/tokens.css, so the same markup works in all four themes.
+ * Classes start with "ds-" so they never collide with the Clubhouse page.
+ */
+
+@layer components {
+
+[data-theme] {
+  background: var(--t-canvas);
+  color: var(--t-ink);
+  font-family: var(--t-font-body);
+}
+
+.ds-container {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 72rem;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 768px) {
+  .ds-container {
+    padding-inline: 2rem;
+  }
+}
+
+/* ---------- Type ---------- */
+.ds-display {
+  font-family: var(--t-font-display);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  font-size: clamp(2.5rem, 6.2vw, 4.75rem);
+  text-wrap: balance;
+}
+.ds-h2 {
+  font-family: var(--t-font-display);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  font-size: clamp(1.875rem, 3.6vw, 2.75rem);
+  text-wrap: balance;
+}
+.ds-h3 {
+  font-family: var(--t-font-display);
+  font-weight: 700;
+  line-height: 1.2;
+  font-size: 1.25rem;
+}
+.ds-lead {
+  font-size: clamp(1.125rem, 1.6vw, 1.3rem);
+  line-height: 1.6;
+  color: var(--t-muted);
+  text-wrap: pretty;
+}
+.ds-body {
+  line-height: 1.65;
+  color: var(--t-muted);
+}
+.ds-eyebrow {
+  font-family: var(--t-font-display);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--t-accent);
+}
+[data-theme="porch"] .ds-display,
+[data-theme="porch"] .ds-h2 {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+[data-theme="porch"] .ds-eyebrow {
+  font-family: var(--t-font-body);
+}
+
+/* ---------- Buttons ---------- */
+.ds-btn {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  padding: 0 1.5rem;
+  font-family: var(--t-font-display);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  transition:
+    transform var(--t-dur) var(--t-ease),
+    box-shadow var(--t-dur) var(--t-ease),
+    background-color var(--t-dur) ease;
+}
+.ds-btn-sm {
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  font-size: 1rem;
+}
+.ds-btn-primary {
+  background: var(--t-accent);
+  color: var(--t-on-accent);
+}
+.ds-btn-primary:hover {
+  background: var(--t-accent-strong);
+  transform: translateY(-2px);
+}
+.ds-btn-secondary {
+  background: var(--t-surface);
+  color: var(--t-ink);
+  box-shadow: inset 0 0 0 var(--t-border) var(--t-outline);
+}
+.ds-btn-secondary:hover {
+  transform: translateY(-2px);
+  box-shadow: inset 0 0 0 var(--t-border) var(--t-accent);
+}
+.ds-on-hero .ds-btn-secondary {
+  background: transparent;
+  color: var(--t-hero-ink);
+  box-shadow: inset 0 0 0 var(--t-border) var(--t-hero-ink);
+}
+/* Poster: a hard offset shadow, like a printed sticker. */
+[data-theme="poster"] .ds-btn,
+[data-theme="poster"] .ds-card {
+  box-shadow: 4px 4px 0 var(--t-outline);
+}
+[data-theme="poster"] .ds-btn-secondary {
+  box-shadow: inset 0 0 0 var(--t-border) var(--t-outline), 4px 4px 0 var(--t-outline);
+}
+[data-theme="poster"] .ds-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--t-outline);
+}
+[data-theme="poster"] .ds-btn-secondary:hover {
+  box-shadow: inset 0 0 0 var(--t-border) var(--t-outline), 6px 6px 0 var(--t-outline);
+}
+/* Porch: gold button on the green hero. */
+[data-theme="porch"] .ds-on-hero .ds-btn-primary {
+  background: var(--b-gold);
+  color: var(--b-forest);
+}
+[data-theme="porch"] .ds-on-hero .ds-btn-primary:hover {
+  background: var(--b-cream);
+}
+
+.ds-link {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 700;
+  color: var(--t-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.22em;
+}
+.ds-link::after {
+  content: "→";
+  transition: transform var(--t-dur) var(--t-ease);
+}
+.ds-link:hover::after {
+  transform: translateX(4px);
+}
+
+/* ---------- Surfaces ---------- */
+.ds-card {
+  border-radius: var(--t-radius-card);
+  background: var(--t-surface);
+  border: var(--t-border) solid var(--t-line);
+  transition:
+    transform var(--t-dur) var(--t-ease),
+    box-shadow var(--t-dur) var(--t-ease);
+}
+[data-theme="card"] .ds-card {
+  border-color: var(--t-outline);
+}
+[data-theme="sky"] .ds-card,
+[data-theme="porch"] .ds-card {
+  box-shadow: 0 1px 2px var(--t-shadow), 0 16px 36px -28px var(--t-shadow-strong);
+}
+.ds-card-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 2px 4px var(--t-shadow), 0 24px 48px -28px var(--t-shadow-strong);
+}
+[data-theme="poster"] .ds-card-lift:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 7px 7px 0 var(--t-outline);
+}
+.ds-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  background: var(--t-chip);
+  color: var(--t-chip-ink);
+  padding: 0.4rem 0.9rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+[data-theme="poster"] .ds-chip {
+  border: var(--t-border) solid var(--t-outline);
+}
+.ds-icon-tile {
+  display: inline-flex;
+  width: 3rem;
+  height: 3rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--t-radius-sm);
+  background: var(--t-sand);
+  color: var(--t-accent);
+}
+.ds-num {
+  display: inline-flex;
+  width: 2.5rem;
+  height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--t-accent);
+  color: var(--t-on-accent);
+  font-family: var(--t-font-display);
+  font-weight: 700;
+}
+
+/* ---------- Header and footer ---------- */
+.ds-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--t-header);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  border-bottom: 1px solid var(--t-line);
+}
+[data-theme="card"] .ds-header,
+[data-theme="poster"] .ds-header {
+  border-bottom: var(--t-border) solid var(--t-outline);
+}
+.ds-nav-link {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0 0.9rem;
+  font-weight: 700;
+  color: var(--t-ink);
+}
+.ds-nav-link:hover {
+  background: var(--t-sand);
+}
+.ds-footer {
+  background: var(--t-footer-bg);
+  color: var(--t-footer-ink);
+}
+.ds-footer-muted {
+  color: var(--t-footer-muted);
+}
+.ds-footer a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* ---------- Wordmark ---------- */
+.ds-wordmark {
+  display: inline-flex;
+  flex-direction: column;
+  font-family: var(--t-font-mark);
+  font-weight: 600;
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+}
+.ds-wordmark-top {
+  color: var(--b-navy);
+}
+.ds-wordmark-bottom {
+  color: var(--t-wordmark-blue);
+}
+.ds-wordmark-light .ds-wordmark-top {
+  color: var(--b-white);
+}
+.ds-wordmark-light .ds-wordmark-bottom {
+  color: var(--b-cloud-light);
+}
+[data-theme="porch"] .ds-wordmark-top {
+  color: var(--b-forest);
+}
+[data-theme="porch"] .ds-wordmark-light .ds-wordmark-top {
+  color: var(--b-cream);
+}
+[data-theme="porch"] .ds-wordmark-light .ds-wordmark-bottom {
+  color: var(--b-gold);
+}
+
+/* ---------- Hero pieces ---------- */
+.ds-hero {
+  background: var(--t-hero-bg);
+  color: var(--t-hero-ink);
+}
+.ds-hero .ds-lead {
+  color: var(--t-hero-muted);
+}
+.ds-speech {
+  position: relative;
+  border-radius: 1.25rem;
+  background: var(--b-white);
+  color: var(--b-navy);
+  padding: 0.9rem 1.2rem;
+  font-family: var(--t-font-display);
+  font-weight: 700;
+  line-height: 1.25;
+  box-shadow: 0 10px 30px -18px var(--t-shadow-strong);
+}
+.ds-speech::after {
+  content: "";
+  position: absolute;
+  right: 2.25rem;
+  bottom: -10px;
+  border: 10px solid transparent;
+  border-top-color: var(--b-white);
+  border-bottom: 0;
+}
+.ds-cloud {
+  position: absolute;
+  border-radius: 999px;
+  background: var(--b-white);
+  opacity: 0.9;
+}
+.ds-cloud::before,
+.ds-cloud::after {
+  content: "";
+  position: absolute;
+  border-radius: 999px;
+  background: inherit;
+}
+.ds-cloud::before {
+  width: 55%;
+  height: 160%;
+  left: 14%;
+  bottom: 20%;
+}
+.ds-cloud::after {
+  width: 40%;
+  height: 130%;
+  right: 12%;
+  bottom: 25%;
+}
+
+/* A plain browser frame for examples and screenshots. */
+.ds-browser {
+  overflow: hidden;
+  border-radius: var(--t-radius-card);
+  background: var(--t-surface);
+  border: var(--t-border) solid var(--t-line);
+}
+.ds-browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-bottom: 1px solid var(--t-line);
+  padding: 0.55rem 0.75rem;
+}
+.ds-browser-dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 999px;
+  background: var(--t-line);
+}
+.ds-block {
+  border-radius: 0.4rem;
+  background: var(--t-sand);
+}
+.ds-block-accent {
+  background: var(--t-accent);
+}
+.ds-block-warm {
+  background: var(--t-warm);
+}
+
+/* ---------- Motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .ds-rise {
+    animation: ds-rise 700ms var(--t-ease) both;
+  }
+  .ds-rise-2 {
+    animation-delay: 90ms;
+  }
+  .ds-rise-3 {
+    animation-delay: 180ms;
+  }
+  .ds-float {
+    animation: ds-float 7s ease-in-out infinite;
+  }
+  .ds-drift {
+    animation: ds-drift 40s linear infinite alternate;
+  }
+  @supports (animation-timeline: view()) {
+    .ds-reveal {
+      animation: ds-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+/* Transform only: text stays fully opaque, so contrast holds mid-animation. */
+@keyframes ds-rise {
+  from {
+    transform: translateY(18px);
+  }
+}
+@keyframes ds-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+@keyframes ds-float {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+@keyframes ds-drift {
+  to {
+    transform: translateX(60px);
+  }
+}
+
+/* ---------- Direction extras ---------- */
+.ds-ticker {
+  padding-left: 2.5rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ds-ticker {
+    animation: ds-ticker 32s linear infinite;
+  }
+}
+@keyframes ds-ticker {
+  to {
+    transform: translateX(-33.333%);
+  }
+}
+.ds-porch-glow {
+  position: absolute;
+  inset: auto -10% -40% auto;
+  width: 38rem;
+  height: 38rem;
+  border-radius: 999px;
+  background: radial-gradient(closest-side, var(--b-forest-soft), transparent);
+}
+.ds-porch-badge {
+  background: var(--b-cream);
+  box-shadow:
+    0 0 0 6px var(--b-forest),
+    0 0 0 9px var(--b-gold),
+    0 30px 60px -30px var(--b-navy-deep);
+}
+.ds-logo-tile {
+  display: inline-flex;
+  border-radius: var(--t-radius-card);
+  background: var(--b-white);
+  padding: 0.35rem 0.45rem;
+}
+[data-theme="porch"] .ds-logo-tile {
+  background: var(--b-cream);
+}
+}

@@ -8,6 +8,11 @@ Newest first. Who decided, when, in whose words, what changed, and what was deli
 
 ## Closed
 
+### D-008: Round 3 home page mockups on design system v1 (2026-12-23)
+- **Decided by:** Steven asked for it (the giant Stack is too big; go back towards the original logo; aim at websites and storefronts; 3 or 4 mockups; a real design system). Choices below by Claude.
+- **Decision:** Four looks, each carrying one Grandma Cat newsletter banner onto the site: Hello Stack (D), Poster (C), Calling card (E, Steven's newsletter pick), Front porch (A). All four use one token-based design system (`docs/design/design-system.md`). The logo is Steven's original art file (Stack hugging the circuit cloud) beside a stacked "Monkey / LoveStack" name; Stack appears at most once per screen at a modest size. The 3D Stack stays on the Clubhouse `/` until Steven picks.
+- **Waiting on Steven:** which look becomes `/`.
+
 ### D-007: Showcase order while Grandma Cat's permission is pending (2026-11-29)
 - **Decided by:** Claude, on the advice of two independent design reviews; Steven to confirm. (D-006 is taken by the SEO pull request.)
 - **Decision:** Brief decision 9 put Grandma Cat's shop first. While her entry is a placeholder it goes third (Nugget, Violytic, family shop, Arcade), because opening the work with an empty frame tells a visitor "nothing here yet". When she says yes and her screenshot exists, move her back to first in `content/work.json`.

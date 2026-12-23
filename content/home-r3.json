@@ -1,0 +1,91 @@
+{
+  "note": "Draft copy for the round 3 home page mockups (2026-12-23). Steven's first-person voice; he edits.",
+  "tagline": "Engineering better stacks, from the ground to the clouds.",
+  "kicker": "Steven Pennington · websites and online stores",
+  "heroes": {
+    "sky": {
+      "bubble": "Hi, I'm Stack. My human builds websites.",
+      "title": "Websites and online stores that feel like you.",
+      "lead": "I build sites that look like you, work on every phone and make it easy for people to buy, book or get in touch."
+    },
+    "poster": {
+      "title": "Built with love. Built to sell.",
+      "lead": "Websites and online stores for small businesses. Fast, friendly, easy to update, and ready for customers on day one."
+    },
+    "porch": {
+      "title": "Good websites for good businesses.",
+      "lead": "Family shops, makers and local services: I build the website or online store that tells your story and brings customers in."
+    },
+    "card": {
+      "title": "Modern websites and online stores, built with care.",
+      "lead": "I'm Steven Pennington. With my team of AI helpers, I build websites, online stores and web apps for small businesses and large companies alike."
+    }
+  },
+  "primaryCta": "Tell me about your project",
+  "secondaryCta": "See my work",
+  "services": [
+    {
+      "icon": "site",
+      "title": "Websites",
+      "body": "A home online that looks like you: your story, your photos, your hours, and a clear way to reach you."
+    },
+    {
+      "icon": "store",
+      "title": "Online stores",
+      "body": "Sell your products with a checkout that just works. Shopify or custom, set up so you can add products yourself."
+    },
+    {
+      "icon": "calendar",
+      "title": "Bookings and forms",
+      "body": "Appointments, orders, quotes and sign-ups that land in your inbox instead of a phone tag."
+    },
+    {
+      "icon": "app",
+      "title": "Web apps and AI help",
+      "body": "When a website isn't enough: accounts, payments, dashboards, and practical AI set up for you."
+    }
+  ],
+  "promises": [
+    {
+      "icon": "phone",
+      "text": "Works beautifully on every phone"
+    },
+    {
+      "icon": "search",
+      "text": "Built to be found on Google"
+    },
+    {
+      "icon": "pencil",
+      "text": "Easy for you to update"
+    },
+    {
+      "icon": "key",
+      "text": "Your domain stays yours"
+    }
+  ],
+  "process": [
+    {
+      "title": "We chat",
+      "body": "Tell me about your business and what you need. A few lines in the form or a short call is plenty."
+    },
+    {
+      "title": "You try the mockups",
+      "body": "Before anything is built, you get a private link with a few designs. Click around on your phone and pick the one that feels right."
+    },
+    {
+      "title": "I build and launch",
+      "body": "I build it, test it on phones and computers, and put it live on your domain."
+    },
+    {
+      "title": "I keep it fresh",
+      "body": "I stay on to keep it fast, safe and up to date. Small changes are a message away."
+    }
+  ],
+  "workHeading": "Things I've built",
+  "workLead": "From a family business's first website to apps people pay for.",
+  "processHeading": "How it works",
+  "servicesHeading": "What I build",
+  "servicesLead": "Pick one, or mix and match. Every project is quoted after a chat, and I'm open to a trade for the right one.",
+  "aboutHeading": "Hi, I'm Steven",
+  "aboutBody": "I've been building software for [years: Steven to supply] years, for family businesses and for some very large companies. These days I work with a small crew of AI helpers, so a small business gets the kind of care a big company pays for. Stack is my mascot. He doesn't write code, but he keeps morale up."
+}
