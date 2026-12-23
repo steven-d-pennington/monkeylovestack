@@ -3,7 +3,9 @@ import { WorkShot } from "@/components/WorkShot";
 import { prelaunchOnly, site, work } from "@/lib/site";
 import copy from "../../../content/home.json";
 import Image from "next/image";
+import type { CSSProperties } from "react";
 import { Icon } from "./Icon";
+import { Spotlight } from "./Spotlight";
 import { Logo } from "./Logo";
 
 /**
@@ -18,6 +20,7 @@ export function Header() {
   return (
     <>
       {prelaunchOnly ? <DraftNotice /> : null}
+      <div className="ds-progress" aria-hidden="true" />
       <header className="ds-header">
         <div className="ds-container flex items-center justify-between gap-4 py-2.5">
           <a href="#top" className="inline-flex min-h-11 items-center">
@@ -81,9 +84,9 @@ export function Services({ layout = "grid" }: { layout?: "grid" | "rows" }) {
           <p className="ds-lead mt-4">{copy.servicesLead}</p>
         </div>
         {layout === "grid" ? (
-          <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <Spotlight className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {site.offers.map((service) => (
-              <li key={service.title} className="ds-card ds-card-lift ds-reveal p-6">
+              <li key={service.title} className="ds-card ds-card-lift ds-spot ds-reveal p-6">
                 <span className="ds-icon-tile">
                   <Icon name={service.icon} />
                 </span>
@@ -91,7 +94,7 @@ export function Services({ layout = "grid" }: { layout?: "grid" | "rows" }) {
                 <p className="ds-body mt-2">{service.body}</p>
               </li>
             ))}
-          </ul>
+          </Spotlight>
         ) : (
           <ul className="mt-12 grid border-t-2 border-line">
             {site.offers.map((service, index) => (
@@ -117,9 +120,10 @@ export function Process({ tone = "sand" }: { tone?: "sand" | "plain" }) {
       <div className="ds-container">
         <p className="ds-eyebrow">The process</p>
         <h2 className="ds-h2 mt-3">{copy.processHeading}</h2>
-        <ol className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+        <ol className="ds-steps relative mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+          <span className="ds-steps-line hidden lg:block" aria-hidden="true" />
           {copy.process.map((step, index) => (
-            <li key={step.title} className="ds-card ds-reveal p-6">
+            <li key={step.title} className="ds-card ds-reveal relative p-6">
               <span className="ds-num">{index + 1}</span>
               <h3 className="ds-h3 mt-5">{step.title}</h3>
               <p className="ds-body mt-2">{step.body}</p>
@@ -144,7 +148,7 @@ export function Work() {
         </div>
         <ul className="mt-12 grid gap-8 md:grid-cols-2">
           {work.map((item) => (
-            <li key={item.slug} className="ds-reveal">
+            <li key={item.slug} className="ds-clip">
               <WorkShot item={item} />
               <div className="mt-4">
                 <p className="text-sm font-bold uppercase tracking-wide text-muted">{item.kind}</p>
@@ -208,7 +212,7 @@ export function Contact() {
 
 export function Footer() {
   return (
-    <footer className="ds-footer">
+    <footer className="ds-footer overflow-clip">
       <div className="ds-container flex flex-wrap items-center justify-between gap-6 py-12">
         <div>
           <Logo light />
@@ -219,6 +223,64 @@ export function Footer() {
           <a href="https://arcade.monkeylovestack.com">Monkey Arcade</a>
         </div>
       </div>
+      <p className="ds-giant -mb-[0.12em] px-4" aria-hidden="true">
+        Monkey LoveStack
+      </p>
     </footer>
+  );
+}
+
+/** A band of the kinds of work, scrolling sideways. Decorative: the services section says the same in full. */
+export function Ticker() {
+  const words = [...copy.ticker, ...copy.ticker, ...copy.ticker];
+  return (
+    <div className="ds-band overflow-clip py-5" aria-hidden="true">
+      <div className="ds-ticker flex w-max gap-10 font-display text-2xl font-bold md:text-3xl">
+        {words.map((word, index) => (
+          <span key={index} className="flex items-center gap-10">
+            {word}
+            <span className="ds-band-heart">♥</span>
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** One big sentence whose words fill in as it crosses the screen, then three numbers that count up. */
+export function Statement() {
+  const words = copy.statement.split(" ");
+  const span = 70 / words.length;
+  return (
+    <section className="py-24 md:py-36">
+      <div className="ds-container">
+        <div className="ds-statement-wrap">
+          <p className="ds-statement max-w-5xl">
+            {words.map((word, index) => (
+              <span
+                key={index}
+                className="ds-word"
+                style={{ animationRange: `cover ${10 + index * span}% cover ${10 + (index + 1) * span + 6}%` }}
+              >
+                {word}{" "}
+              </span>
+            ))}
+          </p>
+        </div>
+        <ul className="mt-16 grid gap-10 border-t-2 border-[var(--t-outline)] pt-10 md:grid-cols-3">
+          {copy.stats.map((stat) => (
+            <li key={stat.label}>
+              <span
+                className={`ds-count block ${stat.value >= 10 ? "ds-count-up" : ""}`}
+                style={{ "--to": stat.value } as CSSProperties}
+                aria-hidden="true"
+              />
+              <span className="sr-only">{stat.value} </span>
+              <span className="mt-3 block text-lg font-bold">{stat.label}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   );
 }

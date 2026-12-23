@@ -410,10 +410,11 @@
     transform: translateY(18px);
   }
 }
+/* `translate`, not `transform`, so a card's hover lift still works after it has revealed. */
 @keyframes ds-reveal {
   from {
     opacity: 0;
-    transform: translateY(28px);
+    translate: 0 28px;
   }
 }
 @keyframes ds-float {

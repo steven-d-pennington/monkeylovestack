@@ -7,13 +7,13 @@ Tick an item only when it is done and you can point to the evidence. Items for S
 
 - [x] No placeholder images and no `[bracketed]` draft text remain. Evidence: `npm run check:launch` content checks; Grandma Cat is named with Steven's OK (2026-12-23), the About photo is left out, and the years line no longer needs a number.
 - [ ] Steven: approve the final words on the launch preview (they are agent drafts in his voice).
-- [x] Every photo and graphic has permission to publish: Steven's own logo art, the Stack wave cutout from the Grandma Cat newsletter work, screenshots of his own products (Violytic uses made-up data) and of Grandma Cat's Canna Second page, which he built for her (named with his OK, 2026-12-23).
+- [x] Every photo and graphic has permission to publish: Steven's own logo art, the Stack wave cutout from the Grandma Cat newsletter work, screenshots of his own products (Violytic uses made-up data) and of Grandma Cat's CannaSecond page, which he built for her (named with his OK, 2026-12-23).
 - [x] No prices, no "enterprise" (policy test), Calendly link is the one already in `content/site.json`.
 
 ## Pages and behavior
 
 - [ ] Steven: OK to launch with F-002 to F-007 and F-009 after launch (one page; no project form yet, contact is "Book a call" through Calendly).
-- [x] Every page is listed in `e2e/routes.ts` and the browser tests pass (34 passed, 2 skipped: the pre-launch draft notice).
+- [x] Every page is listed in `e2e/routes.ts` and the browser tests pass (40 passed, 2 skipped: the pre-launch draft notice).
 - [x] Looked at the page at 390 and 1440 wide (screenshots in the launch pull request).
 - [x] No form on the page, so nothing to send. The project form (F-003) needs a Resend account, a sending domain and Turnstile: a later pull request.
 - [x] The 404 page works, `/workflows` redirects to `/` (browser test), the apex redirects to www (`next.config.ts`).

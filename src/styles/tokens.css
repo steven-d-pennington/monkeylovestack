@@ -160,6 +160,15 @@
   --t-outline: var(--b-navy);
   --t-footer-bg: var(--b-navy);
   --t-chip: #eef5fb;
+  /* Motion layer: faint ink for words not yet "filled" (3:1 on white, large text only),
+   * the cursor spotlight, and the hero's background grid and glow. */
+  --t-faint: #7a90a6;
+  --t-spot: rgb(18 112 182 / 0.14);
+  --t-grid-line: rgb(0 45 83 / 0.06);
+  --t-glow-a: rgb(89 180 245 / 0.35);
+  --t-glow-b: rgb(247 197 159 / 0.4);
+  --t-footer-giant: rgb(255 255 255 / 0.16);
+  --t-float-shadow: rgb(0 45 83 / 0.18);
 }
 
 /* 4. Front Porch: banner A. Forest green, warm cream, gold, a storybook serif. */

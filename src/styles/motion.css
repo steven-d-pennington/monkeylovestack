@@ -1,0 +1,350 @@
+/*
+ * The motion layer for the live home page (Calling card). Steven, 2026-12-23:
+ * "really make it pop ... show what we can do", and earlier: effects that stay
+ * "professional, not like sloppy". Rules:
+ *   - Scroll-driven where the browser supports it; everything is fully visible without it.
+ *   - Nothing moves for people who ask for less motion.
+ *   - Text never fades below AA contrast; only decoration and whole cards fade in.
+ */
+
+@layer components {
+  /* ---------- Hero backdrop: a soft blueprint grid and two slow glows ---------- */
+  .ds-hero-backdrop {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(var(--t-grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--t-grid-line) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse 70% 60% at 70% 40%, black 30%, transparent 75%);
+  }
+  .ds-glow {
+    position: absolute;
+    border-radius: 999px;
+    filter: blur(60px);
+    pointer-events: none;
+  }
+  .ds-glow-a {
+    width: 28rem;
+    height: 28rem;
+    right: -6rem;
+    top: -6rem;
+    background: var(--t-glow-a);
+  }
+  .ds-glow-b {
+    width: 22rem;
+    height: 22rem;
+    right: 18%;
+    bottom: -10rem;
+    background: var(--t-glow-b);
+  }
+
+  /* ---------- Example store details ---------- */
+  .ds-shadow-float {
+    box-shadow: 0 30px 60px -30px var(--t-float-shadow), 0 12px 24px -16px var(--t-float-shadow);
+  }
+  .ds-banner {
+    background: linear-gradient(120deg, var(--b-sky), var(--b-sky-soft) 60%, var(--b-peach));
+  }
+  .ds-tile-0 {
+    background: linear-gradient(160deg, var(--b-cloud-light), var(--b-cloud-deep));
+  }
+  .ds-tile-1 {
+    background: linear-gradient(160deg, var(--b-peach), var(--b-orange));
+  }
+  .ds-tile-2 {
+    background: linear-gradient(160deg, var(--b-sky), var(--b-cloud));
+  }
+  .ds-badge {
+    position: absolute;
+    right: -0.35rem;
+    top: -0.35rem;
+    width: 0.9rem;
+    height: 0.9rem;
+    border-radius: 999px;
+    background: var(--b-orange);
+    border: 2px solid var(--b-white);
+  }
+
+  /* ---------- Scroll progress ---------- */
+  .ds-progress {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 60;
+    height: 3px;
+    background: var(--t-accent);
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+    display: none;
+  }
+
+  /* ---------- Tilted hero showcase ---------- */
+  .ds-tilt-stage {
+    perspective: 1400px;
+  }
+  .ds-tilt {
+    transform-style: preserve-3d;
+  }
+
+  /* ---------- Ticker band ---------- */
+  .ds-band {
+    background: var(--b-navy);
+    color: var(--b-white);
+  }
+  .ds-band-heart {
+    color: var(--b-cloud-light);
+  }
+
+  /* ---------- Statement ---------- */
+  .ds-statement {
+    font-family: var(--t-font-display);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    font-size: clamp(1.9rem, 4.4vw, 3.6rem);
+    text-wrap: balance;
+    color: var(--t-ink);
+  }
+
+  /* ---------- Count-up numbers ---------- */
+  .ds-count {
+    font-family: var(--t-font-display);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    font-size: clamp(3.5rem, 8vw, 6rem);
+    color: var(--t-accent);
+    --num: var(--to);
+    counter-reset: n var(--num);
+  }
+  .ds-count::before {
+    content: counter(n);
+  }
+
+  /* ---------- How it works: the line between the steps ---------- */
+  .ds-steps-line {
+    position: absolute;
+    left: 1.25rem;
+    right: 1.25rem;
+    top: 2.75rem;
+    height: 2px;
+    background: var(--t-line);
+    overflow: hidden;
+  }
+  .ds-steps-line::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--t-accent);
+    transform-origin: 0 50%;
+  }
+
+  /* ---------- Spotlight cards ---------- */
+  .ds-spot {
+    position: relative;
+    isolation: isolate;
+  }
+  .ds-spot::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: radial-gradient(18rem circle at var(--mx, 50%) var(--my, -30%), var(--t-spot), transparent 60%);
+    opacity: 0;
+    transition: opacity var(--t-dur) ease;
+  }
+  .ds-spot:hover::before {
+    opacity: 1;
+  }
+
+  /* ---------- Footer giant wordmark ---------- */
+  .ds-giant {
+    font-family: var(--t-font-mark);
+    font-weight: 600;
+    line-height: 0.8;
+    letter-spacing: -0.04em;
+    font-size: clamp(3rem, 11.5vw, 11rem);
+    color: var(--t-footer-giant);
+    white-space: nowrap;
+    user-select: none;
+  }
+}
+
+@property --num {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The example store assembles itself on load, block by block. */
+  .ds-build {
+    animation: ds-build 600ms var(--t-ease) both;
+    animation-delay: calc(400ms + var(--i, 0) * 90ms);
+  }
+  .ds-pulse {
+    animation:
+      ds-build 600ms var(--t-ease) both calc(400ms + var(--i, 0) * 90ms),
+      ds-pulse 2.4s ease-in-out 2s infinite;
+  }
+  .ds-glow-a {
+    animation: ds-glow-drift 18s ease-in-out infinite alternate;
+  }
+  .ds-glow-b {
+    animation: ds-glow-drift 22s ease-in-out -6s infinite alternate-reverse;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .ds-progress {
+      display: block;
+      animation: ds-scale-x linear both;
+      animation-timeline: scroll(root);
+    }
+    .ds-header {
+      animation: ds-header-lift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 120px;
+    }
+    /* The showcase starts tilted back like a product shot and settles flat as you scroll. */
+    .ds-tilt {
+      animation: ds-untilt linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 70vh;
+    }
+    .ds-tilt-float {
+      animation: ds-float-up linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 70vh;
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    /* Words fill from faint to full ink as the statement crosses the screen. */
+    .ds-word {
+      animation: ds-word-fill linear both;
+      animation-timeline: --statement;
+    }
+    .ds-statement-wrap {
+      view-timeline-name: --statement;
+    }
+    /* Only numbers worth counting count (30 does; 1 counting up from 0 just looks broken). */
+    .ds-count-up {
+      animation: ds-count-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+    .ds-steps-line::after {
+      animation: ds-scale-x linear both;
+      animation-timeline: --steps;
+      animation-range: entry 40% cover 60%;
+    }
+    .ds-steps {
+      view-timeline-name: --steps;
+    }
+    /* Work shots open up from a smaller window, and the picture drifts inside its frame. */
+    .ds-clip figure {
+      animation: ds-clip-open linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+    .ds-clip figure img {
+      animation: ds-parallax linear both;
+      animation-timeline: view();
+    }
+    .ds-giant {
+      animation: ds-giant-slide linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 0%;
+    }
+  }
+}
+
+@keyframes ds-build {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.92);
+  }
+}
+@keyframes ds-pulse {
+  50% {
+    box-shadow: 0 0 0 4px var(--t-spot);
+  }
+}
+@keyframes ds-glow-drift {
+  to {
+    transform: translate(-3rem, 2rem) scale(1.1);
+  }
+}
+@keyframes ds-scale-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes ds-header-lift {
+  to {
+    box-shadow: 0 10px 30px -18px var(--t-shadow-strong);
+  }
+}
+@keyframes ds-untilt {
+  from {
+    transform: rotateX(16deg) rotateY(-14deg) rotateZ(2deg) translateZ(-40px);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes ds-float-up {
+  from {
+    transform: translate(1.5rem, 2.5rem);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes ds-word-fill {
+  from {
+    color: var(--t-faint);
+  }
+  to {
+    color: var(--t-ink);
+  }
+}
+@keyframes ds-count-up {
+  from {
+    --num: 0;
+  }
+  to {
+    --num: var(--to);
+  }
+}
+@keyframes ds-clip-open {
+  from {
+    clip-path: inset(10% 10% 10% 10% round 14px);
+    transform: translateY(30px);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 14px);
+    transform: none;
+  }
+}
+@keyframes ds-parallax {
+  from {
+    transform: translateY(-5%) scale(1.12);
+  }
+  to {
+    transform: translateY(5%) scale(1.12);
+  }
+}
+@keyframes ds-giant-slide {
+  from {
+    transform: translateX(8%);
+  }
+  to {
+    transform: translateX(-4%);
+  }
+}

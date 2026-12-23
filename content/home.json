@@ -43,5 +43,32 @@
   ],
   "workHeading": "Things I've built",
   "workLead": "From a family business's first website to apps people pay for.",
-  "footerLine": "Engineering better stacks, from the ground to the clouds."
+  "footerLine": "Engineering better stacks, from the ground to the clouds.",
+  "statement": "Thirty years of building software, now aimed at one thing: websites that feel like you, built with a crew of AI helpers and one person you can actually call.",
+  "ticker": [
+    "Websites",
+    "Online stores",
+    "Booking pages",
+    "Menus",
+    "Landing pages",
+    "Web apps",
+    "AI help"
+  ],
+  "stats": [
+    {
+      "value": 30,
+      "suffix": "",
+      "label": "years building software"
+    },
+    {
+      "value": 4,
+      "suffix": "",
+      "label": "kinds of projects, from shop windows to web apps"
+    },
+    {
+      "value": 1,
+      "suffix": "",
+      "label": "person you talk to, start to finish"
+    }
+  ]
 }
