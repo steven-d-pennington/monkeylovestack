@@ -7,6 +7,7 @@ import type { CSSProperties } from "react";
 import { Icon } from "./Icon";
 import { Spotlight } from "./Spotlight";
 import { StoryScreen } from "./ExampleLayouts";
+import { ContactForm } from "./ContactForm";
 import { Logo } from "./Logo";
 
 /**
@@ -215,18 +216,13 @@ export function Contact() {
   return (
     <section id="contact" className="py-14 md:py-20">
       <div className="ds-container">
-        <div className="ds-card grid items-center gap-8 p-6 md:grid-cols-[minmax(0,1.4fr)_auto] md:p-12">
+        <div className="ds-card grid gap-10 p-6 md:p-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
           <div>
             <p className="ds-eyebrow">Contact</p>
             <h2 className="ds-h2 mt-3">{site.contact.heading}</h2>
-            <p className="ds-lead mt-4 max-w-2xl">{site.contact.body}</p>
+            <p className="ds-lead mt-4 max-w-xl">{site.contact.body}</p>
           </div>
-          <a
-            href={site.contact.callUrl}
-            className="ds-btn ds-btn-primary w-full md:w-auto"
-          >
-            {site.contact.callLabel}
-          </a>
+          <ContactForm />
         </div>
       </div>
     </section>
@@ -242,7 +238,7 @@ export function Footer() {
           <p className="ds-footer-muted mt-3">{copy.footerLine}</p>
         </div>
         <div className="flex flex-wrap gap-x-6">
-          <a href={site.contact.callUrl}>{site.contact.callShort}</a>
+          <a href="#contact">Contact</a>
           <a href="https://arcade.monkeylovestack.com">Monkey Arcade</a>
         </div>
       </div>

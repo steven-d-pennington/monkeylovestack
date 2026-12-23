@@ -2,7 +2,7 @@
 
 Every session adds a row before it finishes. Dates in Pacific time. Mark estimates with `~`. This is what the next quote is estimated from.
 
-**Totals so far:** Steven ~0:20, agents ~9:50
+**Totals so far:** Steven ~0:20, agents ~10:35
 
 | Date | Who | Steven | Agent | What got done | Links |
 |---|---|---|---|---|---|
@@ -15,3 +15,4 @@ Every session adds a row before it finishes. Dates in Pacific time. Mark estimat
 | 2026-12-23 | Claude (Opus 5.5) | 0:00 | ~1:15 | Motion layer, then round 4: five versions of the Calling card home page with mouse-reactive backgrounds and scroll styles, sourced copy | branch `claude/launch-calling-card` |
 | 2026-12-23 | Claude (Opus 5.5) | 0:00 | ~0:30 | Launch page from Steven's round 4 pick (particle cloud with Floating cards), other versions removed, day job wording per Steven | branch `claude/launch-calling-card` |
 | 2026-12-23 | Claude (Opus 5.5) | 0:00 | ~0:20 | Agents callout "Thirty years of experience, multiplied" with an orchestration diagram; repeated copy trimmed | branch `claude/launch-calling-card` |
+| 2026-12-23 | Claude (Opus 5.5) | 0:00 | ~0:45 | Contact form through Resend replaces Calendly; unit and browser tests with a Resend stand-in | branch `claude/contact-form` |

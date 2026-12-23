@@ -95,6 +95,8 @@
   --t-hero-muted: var(--t-muted);
   --t-outline: var(--t-line);
   --t-footer-bg: var(--b-navy);
+  --t-error: #b42318;
+  --t-focus-ring: rgb(20 116 189 / 0.25);
   --t-footer-ink: var(--b-white);
   --t-footer-muted: #b9c9dc;
   --t-chip: var(--t-sand);

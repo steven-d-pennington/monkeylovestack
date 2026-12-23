@@ -8,6 +8,11 @@ Newest first. Who decided, when, in whose words, what changed, and what was deli
 
 ## Closed
 
+### D-014: A contact form that emails Steven replaces Calendly (2026-12-23)
+- **Asked by:** Steven, after launch: "I really want to take off that Calendly invite thing. It's outdated. Can we just put a contact me form up there that sends to my Gmail account?" He asked for the kind of project, a brief description if they want, and contact information.
+- **Decision (Claude):** Calendly is gone from the site, and F-004 (optional call) is cut. The form is a Next.js server action that sends through Resend's API with `fetch`, no new dependency. It uses Resend's shared sender `onboarding@resend.dev`, which may only send to the account owner's address. That's exactly this use, and it needs no DNS change. Steven's address and the key live in Vercel (`CONTACT_TO`, `RESEND_API_KEY`), never in the public repo. Spam protection is a hidden field plus a minimum fill time. Bots get a fake "sent" and nothing is emailed. Turnstile can come later if spam gets through.
+- **Tests:** browser tests send to a local stand-in for Resend (`e2e/mock-resend.mjs`), never to the real service, and skip sending when pointed at a deployed address.
+
 ### D-013: Gate 3, launch sign-off (2026-12-23)
 - **Decided by:** Steven, on the card "Is this version ready to go live today?": "Yes, set it up to go live". This covers the preview at commit 2dadfe9, including the agents callout wording (D-012).
 - **Decision:** Open the launch pull request from `claude/launch-calling-card` into `main`, squash-merged by Steven.

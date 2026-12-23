@@ -10,10 +10,10 @@ For Steven, who is the client for his own site. Plain steps; no code needed.
 
 ## What the site does today
 
-- One page, www.monkeylovestack.com. Contact is the "Book a call" button, which opens your Calendly.
-- No form, no email sending and no stored data, so nothing to look after there.
+- One page, www.monkeylovestack.com. The contact form at the bottom emails you through Resend. Hit Reply to answer the person directly, when they gave an email.
+- Nothing is stored on the site. If messages stop arriving, check the Resend dashboard (Emails and Logs).
 - Vercel Analytics shows visits in the Vercel dashboard.
 
 ## Coming next (after launch)
 
-- The project form that emails you (needs a Resend account and a sending domain), pages for each project, and notes. See `docs/features.json`.
+- Pages for each project and notes. See `docs/features.json`. Verifying monkeylovestack.com in Resend would let messages come from your own domain.

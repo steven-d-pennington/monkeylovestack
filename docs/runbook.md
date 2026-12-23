@@ -14,5 +14,6 @@
 
 - Hosting: Vercel project `monkeylovestack` (team steven-penningtons-projects). Production deploys from `main`; every other branch gets a preview that needs a Vercel login.
 - Domains: www.monkeylovestack.com and monkeylovestack.com are on the Vercel project. DNS was already pointing at Vercel before launch.
-- Secrets: none. `.env.example` lists names only.
+- Secrets: `RESEND_API_KEY` and `CONTACT_TO` in Vercel (Production and Preview) for the contact form. `.env.example` lists names only.
+- Contact form not arriving: check Vercel runtime logs for `contact form:` lines, then the Resend dashboard. The site answers "Sorry, that didn't send" whenever Resend refuses or a variable is missing.
 - Arcade: a separate Vercel project at arcade.monkeylovestack.com.
