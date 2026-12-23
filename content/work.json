@@ -1,0 +1,46 @@
+[
+  {
+    "slug": "grandma-cat",
+    "title": "Grandma Cat's Extracts and CannaSecond",
+    "kind": "Family business website and show",
+    "blurb": "Grandma Cat's online home: her extracts, her story, a science library she curates, and CannaSecond, her cannabis news show and newsletter.",
+    "url": "https://www.grandmacatextracts.com/canna-second/",
+    "address": "grandmacatextracts.com",
+    "image": "/work/canna-second.webp",
+    "pending": "",
+    "alt": "The CannaSecond opening screen: a clock face with Grandma Cat's drop logo, the show's title with Grandma Cat, \"Quick cannabis information in a rapidly changing world\" and a Step inside button."
+  },
+  {
+    "slug": "nugget",
+    "title": "Nugget",
+    "kind": "App with accounts and payments",
+    "blurb": "Talk, and it keeps the good ideas. A voice-capture app people sign up for and pay for.",
+    "url": "https://nuggetminer.com",
+    "address": "nuggetminer.com",
+    "image": "/work/nugget.webp",
+    "pending": "",
+    "alt": "Nugget's capture screen: the headline \"What's on your mind?\", a glowing gold Record button, and an example ramble turned into two ideas and a next step."
+  },
+  {
+    "slug": "violytic",
+    "title": "Violytic",
+    "kind": "Health app, web and phone",
+    "blurb": "A private health tracker that works offline, on the web and on phones.",
+    "url": "https://www.violytic.app",
+    "address": "violytic.app",
+    "image": "/work/violytic.webp",
+    "pending": "",
+    "alt": "Violytic's health calendar for November, each day colour-coded by how the person felt, beside one day's scores, meals and medication (made-up demo data)."
+  },
+  {
+    "slug": "arcade",
+    "title": "Monkey Arcade",
+    "kind": "Browser games",
+    "blurb": "My own arcade of browser games starring Stack and the troop, including Monkey LoveSwing, Monkey LoveFly, Monkey LoveDrift and Angry Curds.",
+    "url": "https://arcade.monkeylovestack.com",
+    "address": "arcade.monkeylovestack.com",
+    "image": "/work/arcade-collage.webp",
+    "pending": "",
+    "alt": "Four Monkey Arcade games: Stack swinging through a jungle with the troop hanging on, Stack in a squirrel suit diving toward a ring above a river, a hover racer speeding through a neon city, and a cheese hero loaded in a slingshot beside a lake."
+  }
+]

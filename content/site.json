@@ -1,0 +1,38 @@
+{
+  "name": "Monkey LoveStack",
+  "tagline": "Modern websites and online stores, built with care.",
+  "intro": "I'm Steven Pennington. With my team of AI helpers, I build websites, online stores and web apps for small businesses and large companies alike.",
+  "offers": [
+    {
+      "icon": "site",
+      "title": "Websites",
+      "body": "A home online that looks like you: your story, your photos, your hours, and a clear way to reach you."
+    },
+    {
+      "icon": "store",
+      "title": "Online stores",
+      "body": "Sell your products with a checkout that just works, set up so you can add products and change prices yourself."
+    },
+    {
+      "icon": "calendar",
+      "title": "Bookings and forms",
+      "body": "Appointments, orders, quotes and sign-ups that land in your inbox instead of a phone tag."
+    },
+    {
+      "icon": "app",
+      "title": "Web apps, AI and automations",
+      "body": "When a website isn't enough: accounts, payments and dashboards, plus AI helpers and automations that take the busywork off your plate."
+    }
+  ],
+  "about": {
+    "heading": "Hi, I'm Steven",
+    "body": "I'm an AWS cloud architect and senior software engineer, and I've been building software for 30 years. In my day job I look after the infrastructure and code for a SaaS company that's number two in its field, handling millions and millions of requests every day. I bring that same care to small businesses. You get big-company habits at a small-business size: a working demo before anything is built, tests on every change, and someone who stays to keep it running. Stack is my mascot. He doesn't write code, but he keeps morale up."
+  },
+  "contact": {
+    "heading": "Tell me about your project",
+    "body": "The quickest way to start is a short call. Tell me about your business and what you have in mind, and we'll work out what it takes. Every project is quoted after a chat, and I'm open to a trade for the right one.",
+    "callLabel": "Book a call",
+    "callUrl": "https://calendly.com/steve-d-pennington",
+    "callShort": "Book a call"
+  }
+}
