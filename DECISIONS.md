@@ -8,6 +8,10 @@ Newest first. Who decided, when, in whose words, what changed, and what was deli
 
 ## Closed
 
+### D-013: Gate 3, launch sign-off (2026-12-23)
+- **Decided by:** Steven, on the card "Is this version ready to go live today?": "Yes, set it up to go live". This covers the preview at commit 2dadfe9, including the agents callout wording (D-012).
+- **Decision:** Open the launch pull request from `claude/launch-calling-card` into `main`, squash-merged by Steven.
+
 ### D-012: "Thirty years of experience, multiplied" callout (2026-12-23)
 - **Asked by:** Steven: he wants to call out how he builds with agents, "I've trained all my agents on all of my knowledge over the last 30 years of my career, and they work just like I do", while making clear he is always in the loop "guiding and orchestrating everything".
 - **Decision:** A navy section between Work and How it works, with a small diagram (him on top, plan/build/test/review agents, then the project). Wording drafted by Claude and not yet approved by Steven. The statement, About and principles no longer repeat the crew-of-agents line.

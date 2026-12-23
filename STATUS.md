@@ -4,11 +4,11 @@ The one place that says where this project stands. Update the handoff block at t
 
 ## Handoff
 
-- **Stage:** 08 Launch (Gate 3). Steven picked the launch page from round 4 (D-011): Floating cards with the particle cloud. Waiting on his sign-off to open the launch PR into `main`.
-- **Current state:** Branch `claude/launch-calling-card` (contains PR 1 and the SEO branch; `main` is its ancestor). `/` is the final page, `launched: true`, the round 4 versions are deleted. Contact is Calendly only.
-- **Last successful command:** typecheck, lint, vitest (12) and `npx playwright test` (40 passed, 2 skipped) on `claude/launch-calling-card`. `check:factory` fails only on the open sign-off items in `docs/launch-checklist.md`, by design.
-- **Next safe action:** After Steven approves, tick his items in `docs/launch-checklist.md`, commit, run `npm run evidence`, open the PR into `main`. After he merges, run `npm run verify:deploy` and the browser tests against www, then tick the after-merge items.
-- **Blockers:** Steven's launch sign-off.
+- **Stage:** 08 Launch (Gate 3). Steven signed off on 2026-12-23 (D-013). The launch pull request from `claude/launch-calling-card` into `main` waits on his merge.
+- **Current state:** `/` is the Calling card page with the particle cloud, floating cards, sticky services story and the agents callout. `launched: true`. Contact is Calendly only.
+- **Last successful command:** typecheck, lint, vitest (12) and `npx playwright test` (40 passed, 2 skipped). `check:factory` fails only on the four after-merge items in `docs/launch-checklist.md`, which cannot be ticked before the merge.
+- **Next safe action:** After Steven merges: `npm run verify:deploy`, browser tests against www, signed-out checks, tag `v1.0.0`, tick the after-merge items in a follow-up pull request. Then F-003 (project form with Resend and Turnstile).
+- **Blockers:** Steven's merge.
 
 ## Addresses
 
@@ -28,7 +28,7 @@ The one place that says where this project stands. Update the handoff block at t
 | What | Why | Since |
 |---|---|---|
 | A photo of Steven for the About section | Round placeholder in the About section | 2026-11-29 |
-| Launch sign-off on the final preview | Gate 3; `check:launch` stays red until then | 2026-12-23 |
+| Merge the launch pull request | Production deploys from `main` | 2026-12-23 |
 | Local search: name a city or region you serve, or stay remote-only (default) | A named area plus a Google Business Profile is the biggest lever for "near me" searches (D-006, `docs/seo.md`) | 2026-11-29 |
 | | |
 
