@@ -6,6 +6,7 @@ import Image from "next/image";
 import type { CSSProperties } from "react";
 import { Icon } from "./Icon";
 import { Spotlight } from "./Spotlight";
+import { StoryScreen } from "./ExampleLayouts";
 import { Logo } from "./Logo";
 
 /**
@@ -74,9 +75,12 @@ export function Promises({ className = "" }: { className?: string }) {
   );
 }
 
-export function Services({ layout = "grid" }: { layout?: "grid" | "rows" }) {
+const STORY_SCREENS = ["site", "store", "calendar", "flow"];
+
+export function Services({ layout = "grid" }: { layout?: "grid" | "rows" | "story" }) {
+  if (layout === "story") return <ServicesStory />;
   return (
-    <section id="services" className="py-20 md:py-28">
+    <section id="services" className="py-14 md:py-20">
       <div className="ds-container">
         <div className="max-w-2xl">
           <p className="ds-eyebrow">Services</p>
@@ -84,7 +88,7 @@ export function Services({ layout = "grid" }: { layout?: "grid" | "rows" }) {
           <p className="ds-lead mt-4">{copy.servicesLead}</p>
         </div>
         {layout === "grid" ? (
-          <Spotlight className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <Spotlight className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {site.offers.map((service) => (
               <li key={service.title} className="ds-card ds-card-lift ds-spot ds-reveal p-6">
                 <span className="ds-icon-tile">
@@ -96,7 +100,7 @@ export function Services({ layout = "grid" }: { layout?: "grid" | "rows" }) {
             ))}
           </Spotlight>
         ) : (
-          <ul className="mt-12 grid border-t-2 border-line">
+          <ul className="mt-8 grid border-t-2 border-line">
             {site.offers.map((service, index) => (
               <li
                 key={service.title}
@@ -116,11 +120,11 @@ export function Services({ layout = "grid" }: { layout?: "grid" | "rows" }) {
 
 export function Process({ tone = "sand" }: { tone?: "sand" | "plain" }) {
   return (
-    <section id="how" className={`py-20 md:py-28 ${tone === "sand" ? "bg-sand" : ""}`}>
+    <section id="how" className={`py-14 md:py-20 ${tone === "sand" ? "bg-sand" : ""}`}>
       <div className="ds-container">
         <p className="ds-eyebrow">The process</p>
         <h2 className="ds-h2 mt-3">{copy.processHeading}</h2>
-        <ol className="ds-steps relative mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+        <ol className="ds-steps relative mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
           <span className="ds-steps-line hidden lg:block" aria-hidden="true" />
           {copy.process.map((step, index) => (
             <li key={step.title} className="ds-card ds-reveal relative p-6">
@@ -137,7 +141,7 @@ export function Process({ tone = "sand" }: { tone?: "sand" | "plain" }) {
 
 export function Work() {
   return (
-    <section id="work" className="py-20 md:py-28">
+    <section id="work" className="py-14 md:py-20">
       <div className="ds-container">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-2xl">
@@ -146,7 +150,7 @@ export function Work() {
             <p className="ds-lead mt-4">{copy.workLead}</p>
           </div>
         </div>
-        <ul className="mt-12 grid gap-8 md:grid-cols-2">
+        <ul className="mt-8 grid gap-8 md:grid-cols-2">
           {work.map((item) => (
             <li key={item.slug} className="ds-clip">
               <WorkShot item={item} />
@@ -171,7 +175,7 @@ export function Work() {
 
 export function About() {
   return (
-    <section id="about" className="py-20 md:py-28">
+    <section id="about" className="py-14 md:py-20">
       <div className="ds-container grid items-center gap-10 md:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)]">
         <div>
           <p className="ds-eyebrow">About</p>
@@ -193,7 +197,7 @@ export function About() {
 
 export function Contact() {
   return (
-    <section id="contact" className="py-20 md:py-28">
+    <section id="contact" className="py-14 md:py-20">
       <div className="ds-container">
         <div className="ds-card grid items-center gap-8 p-6 md:grid-cols-[minmax(0,1.4fr)_auto] md:p-12">
           <div>
@@ -230,29 +234,12 @@ export function Footer() {
   );
 }
 
-/** A band of the kinds of work, scrolling sideways. Decorative: the services section says the same in full. */
-export function Ticker() {
-  const words = [...copy.ticker, ...copy.ticker, ...copy.ticker];
-  return (
-    <div className="ds-band overflow-clip py-5" aria-hidden="true">
-      <div className="ds-ticker flex w-max gap-10 font-display text-2xl font-bold md:text-3xl">
-        {words.map((word, index) => (
-          <span key={index} className="flex items-center gap-10">
-            {word}
-            <span className="ds-band-heart">♥</span>
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 /** One big sentence whose words fill in as it crosses the screen, then three numbers that count up. */
 export function Statement() {
   const words = copy.statement.split(" ");
   const span = 70 / words.length;
   return (
-    <section className="py-24 md:py-36">
+    <section className="py-14 md:py-20">
       <div className="ds-container">
         <div className="ds-statement-wrap">
           <p className="ds-statement max-w-5xl">
@@ -267,16 +254,131 @@ export function Statement() {
             ))}
           </p>
         </div>
-        <ul className="mt-16 grid gap-10 border-t-2 border-[var(--t-outline)] pt-10 md:grid-cols-3">
+        <ul className="mt-10 grid gap-8 border-t-2 border-[var(--t-outline)] pt-10 md:grid-cols-3">
           {copy.stats.map((stat) => (
             <li key={stat.label}>
-              <span
-                className={`ds-count block ${stat.value >= 10 ? "ds-count-up" : ""}`}
-                style={{ "--to": stat.value } as CSSProperties}
-                aria-hidden="true"
-              />
-              <span className="sr-only">{stat.value} </span>
-              <span className="mt-3 block text-lg font-bold">{stat.label}</span>
+              {"value" in stat && stat.value ? (
+                <>
+                  <span className="ds-count ds-count-up block" style={{ "--to": stat.value } as CSSProperties} aria-hidden="true" />
+                  <span className="sr-only">{stat.value} </span>
+                </>
+              ) : (
+                <span className="ds-callout block">{stat.title}</span>
+              )}
+              <span className="ds-body mt-3 block text-lg">{stat.label}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+/** Services as a sticky story: the list scrolls, the screen beside it changes with each service. */
+function ServicesStory() {
+  return (
+    <section id="services" className="ds-story py-14 md:py-20">
+      <div className="ds-container">
+        <div className="max-w-2xl">
+          <p className="ds-eyebrow">Services</p>
+          <h2 className="ds-h2 mt-3">{copy.servicesHeading}</h2>
+          <p className="ds-lead mt-4">{copy.servicesLead}</p>
+        </div>
+        <div className="mt-8 grid gap-10 lg:grid-cols-2">
+          <ol className="grid gap-5 lg:gap-0">
+            {site.offers.map((service, index) => (
+              <li key={service.title} className={`ds-story-step ds-story-step-${index} ds-card p-6 lg:border-0 lg:!bg-transparent lg:!shadow-none`}>
+                <span className="ds-icon-tile">
+                  <Icon name={service.icon} />
+                </span>
+                <h3 className="ds-h2 mt-4 !text-3xl">{service.title}</h3>
+                <p className="ds-lead mt-3">{service.body}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="hidden lg:block">
+            <div className="ds-story-device ds-browser ds-card ds-shadow-float" aria-hidden="true">
+              <div className="ds-browser-bar">
+                <span className="ds-browser-dot" />
+                <span className="ds-browser-dot" />
+                <span className="ds-browser-dot" />
+                <span className="ml-2 rounded-full bg-sand px-3 py-0.5 text-xs font-bold text-muted">yourbusiness.com</span>
+              </div>
+              <div className="relative h-[22rem]">
+                {STORY_SCREENS.map((kind, index) => (
+                  <div key={kind} className={`ds-story-screen ds-story-screen-${index} absolute inset-0`}>
+                    <StoryScreen kind={kind} />
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Steven's working principles, from his own profile. */
+export function Principles() {
+  return (
+    <section className="py-14 md:py-20">
+      <div className="ds-container">
+        <p className="ds-eyebrow">Principles</p>
+        <h2 className="ds-h2 mt-3">{copy.principlesHeading}</h2>
+        <ul className="mt-8 grid gap-5 md:grid-cols-2">
+          {copy.principles.map((item) => (
+            <li key={item.title} className="ds-card ds-reveal flex gap-4 p-6">
+              <span className="ds-icon-tile shrink-0">
+                <Icon name="check" />
+              </span>
+              <span>
+                <span className="ds-h3 block">{item.title}</span>
+                <span className="ds-body mt-1 block">{item.body}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-10 border-t-2 border-[var(--t-outline)] pt-8">
+          <h3 className="ds-h3">{copy.toolsHeading}</h3>
+          <ul className="mt-4 flex flex-wrap gap-2.5">
+            {copy.tools.map((tool) => (
+              <li key={tool} className="ds-chip ds-tool">
+                {tool}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** The work as a pinned gallery: the section holds still while the projects slide past sideways. */
+export function WorkPinned() {
+  return (
+    <section id="work" className="ds-pinned">
+      <div className="ds-pinned-sticky">
+        <div className="ds-container pt-14 md:pt-20">
+          <p className="ds-eyebrow">Work</p>
+          <h2 className="ds-h2 mt-3">{copy.workHeading}</h2>
+          <p className="ds-lead mt-4 max-w-2xl">{copy.workLead}</p>
+        </div>
+        <ul className="ds-pinned-track mt-8">
+          {work.map((item) => (
+            <li key={item.slug} className="ds-pinned-card">
+              <WorkShot item={item} />
+              <div className="mt-4">
+                <p className="text-sm font-bold uppercase tracking-wide text-muted">{item.kind}</p>
+                <h3 className="ds-h3 mt-1">{item.title}</h3>
+                <p className="ds-body mt-1">{item.blurb}</p>
+                {item.url ? (
+                  <a href={item.url} className="ds-link">
+                    Visit {item.address}
+                    <span className="sr-only"> ({item.title})</span>
+                  </a>
+                ) : null}
+              </div>
             </li>
           ))}
         </ul>

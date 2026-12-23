@@ -44,31 +44,54 @@
   "workHeading": "Things I've built",
   "workLead": "From a family business's first website to apps people pay for.",
   "footerLine": "Engineering better stacks, from the ground to the clouds.",
-  "statement": "Thirty years of building software, now aimed at one thing: websites that feel like you, built with a crew of AI helpers and one person you can actually call.",
-  "ticker": [
-    "Websites",
-    "Online stores",
-    "Booking pages",
-    "Menus",
-    "Landing pages",
-    "Web apps",
-    "AI help"
-  ],
+  "statement": "Thirty years of building software that has to keep running, now aimed at small businesses: websites, stores and automations, built with a crew of AI agents and one person you can actually call.",
   "stats": [
     {
       "value": 30,
-      "suffix": "",
-      "label": "years building software"
+      "label": "years building software, from family shops to very large companies"
     },
     {
-      "value": 4,
-      "suffix": "",
-      "label": "kinds of projects, from shop windows to web apps"
+      "title": "Cloud architect",
+      "label": "AWS and Azure, disaster recovery, and healthcare software that has to stay up"
     },
     {
-      "value": 1,
-      "suffix": "",
-      "label": "person you talk to, start to finish"
+      "title": "Demo first",
+      "label": "You click a working version of your site before anything is built"
     }
+  ],
+  "principlesHeading": "How I work",
+  "principles": [
+    {
+      "title": "Real use beats pretty diagrams",
+      "body": "I build the smallest thing that works, put it in front of you, and learn from how it's used."
+    },
+    {
+      "title": "AI makes it fast. Judgment keeps it right.",
+      "body": "My AI agents write, test and check the work. I make the calls, and I review everything before it ships."
+    },
+    {
+      "title": "Old systems deserve respect",
+      "body": "Already have a site, a spreadsheet or an old app? I improve it step by step while your business keeps running."
+    },
+    {
+      "title": "Built to keep running",
+      "body": "Backups, updates and monitoring are part of the job, not an extra. The exciting part is the launch; the important part is after."
+    }
+  ],
+  "toolsHeading": "What I build with",
+  "tools": [
+    "Next.js",
+    "React",
+    "TypeScript",
+    "Tailwind CSS",
+    "Node.js",
+    "Supabase",
+    "PostgreSQL",
+    "SQL Server",
+    "AWS",
+    "Azure",
+    "Cloudflare",
+    "Vercel",
+    "AI agents"
   ]
 }

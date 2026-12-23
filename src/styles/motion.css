@@ -107,6 +107,17 @@
     color: var(--t-ink);
   }
 
+  /* ---------- Callouts beside the count ---------- */
+  .ds-callout {
+    font-family: var(--t-font-display);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+    color: var(--t-ink);
+    min-height: 1em;
+  }
+
   /* ---------- Count-up numbers ---------- */
   .ds-count {
     font-family: var(--t-font-display);
@@ -347,4 +358,399 @@
   to {
     transform: translateX(-4%);
   }
+}
+
+/* ==========================================================================
+ * Round 4: mouse-reactive backgrounds and five scroll styles.
+ * ========================================================================== */
+
+@layer components {
+  .ds-bg-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .ds-bg-aurora {
+    filter: blur(30px) saturate(1.2);
+  }
+  .ds-hero-copy {
+    position: relative;
+  }
+
+  /* Depth: floating chips that lean toward the pointer. --px and --py come from Depth.tsx. */
+  .ds-depth-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .ds-depth-chip {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    background: var(--t-chip-glass);
+    border: 2px solid var(--t-outline);
+    padding: 0.45rem 0.9rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--t-ink);
+    box-shadow: 0 16px 30px -20px var(--t-float-shadow);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+  .ds-depth-dot {
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 999px;
+    background: var(--t-accent);
+  }
+  .ds-depth-dot-warm {
+    background: var(--b-orange);
+  }
+  .ds-depth-orb {
+    position: absolute;
+    border-radius: 999px;
+    background: radial-gradient(circle at 35% 30%, var(--b-sky), var(--b-cloud-light) 60%, var(--b-cloud));
+    opacity: 0.55;
+  }
+  .ds-depth-heart {
+    position: absolute;
+    font-size: 2.5rem;
+    color: var(--b-cloud-light);
+  }
+  .ds-depth-1 {
+    top: 12%;
+    right: 4%;
+    --d: 34px;
+  }
+  .ds-depth-2 {
+    bottom: 9%;
+    left: 56%;
+    --d: 52px;
+  }
+  .ds-depth-3 {
+    top: 54%;
+    right: 1%;
+    --d: 22px;
+  }
+  .ds-depth-4 {
+    width: 7rem;
+    height: 7rem;
+    top: 8%;
+    left: 44%;
+    --d: 70px;
+  }
+  .ds-depth-5 {
+    width: 3.5rem;
+    height: 3.5rem;
+    bottom: 3%;
+    right: 6%;
+    --d: 90px;
+  }
+  .ds-depth-6 {
+    top: 30%;
+    left: 52%;
+    --d: 46px;
+  }
+  .ds-depth-layer > * {
+    translate: calc(var(--px, 0) * var(--d, 30px)) calc(var(--py, 0) * var(--d, 30px));
+  }
+  @media (max-width: 1023px) {
+    .ds-depth-layer > * {
+      display: none;
+    }
+  }
+  [data-scroll="story"] .ds-mouse-tilt,
+  .ds-hero:has(.ds-depth-layer) .ds-mouse-tilt {
+    transform: rotateY(calc(var(--px, 0) * 10deg)) rotateX(calc(var(--py, 0) * -8deg));
+    transform-style: preserve-3d;
+  }
+
+  /* Tools chips. */
+  .ds-tool {
+    border: 2px solid var(--t-outline);
+    background: var(--t-surface);
+  }
+
+  /* Story: on wide screens each service step is tall and the device sticks beside them. */
+  @media (min-width: 1024px) {
+    .ds-story {
+      timeline-scope: --s0, --s1, --s2, --s3;
+    }
+    .ds-story-step {
+      min-height: 46vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .ds-story-step-0 {
+      view-timeline-name: --s0;
+    }
+    .ds-story-step-1 {
+      view-timeline-name: --s1;
+    }
+    .ds-story-step-2 {
+      view-timeline-name: --s2;
+    }
+    .ds-story-step-3 {
+      view-timeline-name: --s3;
+    }
+    .ds-story-device {
+      position: sticky;
+      top: calc(50vh - 12rem);
+    }
+  }
+  .ds-story-screen {
+    opacity: 0;
+  }
+  .ds-story-screen-0 {
+    opacity: 1;
+  }
+
+  /* Pinned: on wide screens the work section holds still while the cards slide sideways. */
+  @media (min-width: 1024px) and (min-height: 700px) {
+    .ds-pinned {
+      height: 300vh;
+      view-timeline-name: --pinned;
+    }
+    .ds-pinned-sticky {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: clip;
+      display: flex;
+      flex-direction: column;
+    }
+    .ds-pinned-track {
+      display: flex;
+      gap: 2rem;
+      width: max-content;
+      padding-inline: max(2rem, calc((100vw - 72rem) / 2 + 2rem));
+    }
+    .ds-pinned-card {
+      width: min(36rem, 44vw);
+    }
+  }
+  @media not ((min-width: 1024px) and (min-height: 700px)) {
+    .ds-pinned-sticky {
+      padding-bottom: 3.5rem;
+    }
+    .ds-pinned-track {
+      display: grid;
+      gap: 2rem;
+      margin-inline: auto;
+      max-width: 72rem;
+      padding-inline: 1.25rem;
+    }
+  }
+
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* Cascade: headings and cards come in with more travel and a slight turn. */
+    [data-scroll="cascade"] .ds-reveal {
+      animation: ds-cascade linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+    [data-scroll="cascade"] .ds-h2 {
+      animation: ds-slide-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+
+    /* Stack: cards behind the top one shrink and dim a touch. */
+    [data-scroll="stack"] .ds-steps > li {
+      animation: ds-stack-back linear both;
+      animation-timeline: view();
+      animation-range: exit-crossing 0% exit-crossing 100%;
+    }
+
+    /* Pinned: the track's sideways slide follows the section's scroll. */
+    .ds-pinned-track {
+      animation: ds-track linear both;
+      animation-timeline: --pinned;
+      animation-range: contain 0% contain 100%;
+    }
+
+    /* Zoom: the hero sinks back while the page covers it; headings rise out of a mask. */
+    [data-scroll="zoom"] .ds-zoom-inner {
+      animation: ds-sink linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 90vh;
+    }
+    [data-scroll="zoom"] .ds-h2 {
+      animation: ds-mask-up linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 80%;
+    }
+
+    /* Story: each screen shows while its service is in the middle of the screen. */
+    .ds-story-screen {
+      animation: ds-screen linear both;
+    }
+    .ds-story-screen-0 {
+      animation-timeline: --s0;
+      animation-name: ds-screen-first;
+    }
+    .ds-story-screen-1 {
+      animation-timeline: --s1;
+    }
+    .ds-story-screen-2 {
+      animation-timeline: --s2;
+    }
+    .ds-story-screen-3 {
+      animation-timeline: --s3;
+      animation-name: ds-screen-last;
+    }
+  }
+}
+
+@keyframes ds-cascade {
+  from {
+    opacity: 0;
+    translate: 0 60px;
+    rotate: 2deg;
+  }
+}
+@keyframes ds-slide-in {
+  from {
+    translate: -40px 0;
+  }
+}
+@keyframes ds-stack-back {
+  to {
+    scale: 0.94;
+    filter: brightness(0.97);
+  }
+}
+@keyframes ds-track {
+  to {
+    translate: calc(-100% + 100vw) 0;
+  }
+}
+@keyframes ds-sink {
+  to {
+    scale: 0.92;
+    opacity: 0.45;
+    filter: blur(2px);
+  }
+}
+@keyframes ds-mask-up {
+  from {
+    clip-path: inset(0 0 100% 0);
+    translate: 0 0.5em;
+  }
+  to {
+    clip-path: inset(0 0 -20% 0);
+    translate: 0 0;
+  }
+}
+@keyframes ds-screen {
+  0%,
+  30% {
+    opacity: 0;
+  }
+  40%,
+  60% {
+    opacity: 1;
+  }
+  70%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes ds-screen-first {
+  0%,
+  60% {
+    opacity: 1;
+  }
+  70%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes ds-screen-last {
+  0%,
+  30% {
+    opacity: 0;
+  }
+  40%,
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Outside the layer on purpose: these must beat the Tailwind grid utilities on the steps list. */
+  /* Stack: How it works becomes full-width cards that pile up as you scroll. */
+@media (min-width: 1024px) {
+  [data-scroll="stack"] .ds-steps {
+    display: block;
+  }
+  [data-scroll="stack"] .ds-steps-line {
+    display: none;
+  }
+  [data-scroll="stack"] .ds-steps > li {
+    position: sticky;
+    min-height: 14rem;
+    margin-bottom: 16vh;
+    display: grid;
+    grid-template-columns: 4rem minmax(0, 1fr);
+    column-gap: 1.5rem;
+    align-content: center;
+    padding: 2.5rem;
+    box-shadow: 0 -12px 40px -24px var(--t-float-shadow);
+  }
+  [data-scroll="stack"] .ds-steps > li:last-child {
+    margin-bottom: 0;
+  }
+  [data-scroll="stack"] .ds-steps > li > :not(.ds-num) {
+    grid-column: 2;
+  }
+  [data-scroll="stack"] .ds-steps > li > .ds-num {
+    grid-row: span 2;
+    width: 3.5rem;
+    height: 3.5rem;
+    font-size: 1.4rem;
+  }
+  [data-scroll="stack"] .ds-steps > li h3 {
+    margin-top: 0;
+    font-size: 1.75rem;
+  }
+  [data-scroll="stack"] .ds-steps > li:nth-child(1) {
+    top: 5.5rem;
+  }
+  [data-scroll="stack"] .ds-steps > li:nth-child(2) {
+    top: 7rem;
+  }
+  [data-scroll="stack"] .ds-steps > li:nth-child(3) {
+    top: 8.5rem;
+  }
+  [data-scroll="stack"] .ds-steps > li:nth-child(4) {
+    top: 10rem;
+  }
+  [data-scroll="stack"] .ds-steps > li:nth-child(5) {
+    top: 11.5rem;
+  }
+}
+
+
+/* Also outside the layer: the hero's `relative` utility would otherwise win over sticky. */
+/* Zoom: the hero sits still and the rest of the page slides up over it. */
+[data-scroll="zoom"] .ds-zoom-hero {
+  position: sticky;
+  top: 0;
+  z-index: 0;
+}
+[data-scroll="zoom"] .ds-after-hero {
+  position: relative;
+  z-index: 1;
+  background: var(--t-canvas);
+  box-shadow: 0 -30px 60px -30px var(--t-float-shadow);
+  border-radius: 2rem 2rem 0 0;
 }

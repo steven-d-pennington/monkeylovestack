@@ -4,12 +4,11 @@ The one place that says where this project stands. Update the handoff block at t
 
 ## Handoff
 
-- **Stage:** 08 Launch (Gate 3). Steven picked Calling card (D-009); launch branch `claude/launch-calling-card` waits on his sign-off
-- **Current state:** This is an existing repo (live site on `main`, Feb 2026) adopted into the factory on 2026-11-29. The redesign lives on the long-lived `redesign` branch; `main` stays the live old site until Gate 3. Steven picked Clubhouse (D-005). It is now the home page at `/` with scroll-driven effects and a live 3D Stack; the other looks and `/review` are gone. Showcase screenshots of Nugget, Violytic and Grandma Cat are labeled placeholders.
-- **Last successful command:** `npm run check && npm run test:e2e` (48 passed, 2 skipped) on branch `claude/adopt-factory-mockups`
-- **Round 3 (2026-12-23):** four looks at `/directions` and the design system at `/design-system`, on branch `claude/home-mockups-r3`. When Steven picks, move that theme and hero onto `/` and retire the others.
-- **Next safe action:** Finish judge-reviewed polish of the home page (round 2), then turn the brief's features (F-001 to F-009 in `docs/brief.md`) into `docs/features.json` and build them one PR each (real form with Resend and Turnstile next).
-- **Blockers:** None
+- **Stage:** 08 Launch (Gate 3), paused for round 4. Steven picked Calling card (D-009) and then asked for five livelier versions of it (D-010).
+- **Current state:** Branch `claude/launch-calling-card` (contains PR 1 and the SEO branch; `main` is its ancestor). Five versions at `/directions/*`, chooser at `/directions`, design system at `/design-system`. `factory.json` has `launched: false` during this review, so the draft notice shows and the pre-launch pages exist.
+- **Last successful command:** `npm run check` and `npx playwright test` (96 passed, 2 skipped) on `claude/launch-calling-card`.
+- **Next safe action:** When Steven picks a version, set it on `/` in `src/app/page.tsx`, delete `src/app/directions/*` and `content/directions.json`, set `launched: true`, tick `docs/launch-checklist.md`, run the gate and ask him to approve the launch PR into `main`.
+- **Blockers:** Steven's pick, and his confirmation of the new claims about him (D-010).
 
 ## Addresses
 
@@ -28,10 +27,9 @@ The one place that says where this project stands. Update the handoff block at t
 
 | What | Why | Since |
 |---|---|---|
-| Ask Grandma Cat if her site can be shown, and how | Her showcase entry stays a placeholder until then | 2026-11-29 |
-| Confirm the showcase order (D-007): Grandma Cat third until her permission lands | Brief decision 9 had her first | 2026-11-29 |
 | A photo of Steven for the About section | Round placeholder in the About section | 2026-11-29 |
-| Years of experience for the About copy | `[years: Steven to supply]` in `content/site.json` | 2026-11-29 |
+| Pick one of the five round 4 versions | It becomes the launch home page | 2026-12-23 |
+| Confirm the new claims about him (D-010) | They come from his GitHub README; LinkedIn could not be read | 2026-12-23 |
 | Local search: name a city or region you serve, or stay remote-only (default) | A named area plus a Google Business Profile is the biggest lever for "near me" searches (D-006, `docs/seo.md`) | 2026-11-29 |
 | | |
 

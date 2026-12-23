@@ -75,3 +75,51 @@ export function ExampleBooking() {
     </figure>
   );
 }
+
+/** Four example screens for the sticky story: website, store, bookings, automations. */
+export function StoryScreen({ kind }: { kind: string }) {
+  if (kind === "site")
+    return (
+      <div className="grid gap-3 p-5">
+        <span className="ds-block ds-banner h-36" />
+        <span className="ds-block h-4 w-2/3 bg-[var(--b-navy)]" />
+        <span className="ds-block h-2.5 w-full" />
+        <span className="ds-block h-2.5 w-5/6" />
+        <span className="ds-block ds-block-accent mt-2 h-8 w-32 rounded-full" />
+      </div>
+    );
+  if (kind === "store")
+    return (
+      <div className="grid grid-cols-2 gap-3 p-5">
+        {[0, 1, 2, 3].map((tile) => (
+          <span key={tile} className="grid gap-1.5">
+            <span className={`ds-block ds-tile ds-tile-${tile % 3} aspect-square`} />
+            <span className="ds-block h-2 w-3/4" />
+            <span className="ds-block ds-block-accent h-2 w-1/3" />
+          </span>
+        ))}
+      </div>
+    );
+  if (kind === "calendar")
+    return (
+      <div className="grid gap-3 p-5">
+        <span className="ds-block h-4 w-1/2 bg-[var(--b-navy)]" />
+        <span className="grid grid-cols-7 gap-1.5">
+          {Array.from({ length: 28 }, (_, day) => (
+            <span key={day} className={`ds-block aspect-square ${day === 10 || day === 17 ? "ds-block-accent" : ""}`} />
+          ))}
+        </span>
+        <span className="ds-block ds-block-accent h-8 rounded-full" />
+      </div>
+    );
+  return (
+    <div className="grid gap-4 p-5">
+      {["New order arrives", "Customer gets an email", "Your sheet updates", "You get a daily summary"].map((step, index) => (
+        <span key={step} className="flex items-center gap-3">
+          <span className={`ds-num !size-8 shrink-0 text-sm ${index === 3 ? "!bg-[var(--b-orange)]" : ""}`}>{index + 1}</span>
+          <span className="ds-card flex-1 px-3 py-2 text-sm font-bold">{step}</span>
+        </span>
+      ))}
+    </div>
+  );
+}

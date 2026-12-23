@@ -11,7 +11,7 @@
     {
       "icon": "store",
       "title": "Online stores",
-      "body": "Sell your products with a checkout that just works. Shopify or custom, set up so you can add products yourself."
+      "body": "Sell your products with a checkout that just works, set up so you can add products and change prices yourself."
     },
     {
       "icon": "calendar",
@@ -20,13 +20,13 @@
     },
     {
       "icon": "app",
-      "title": "Web apps and AI help",
-      "body": "When a website isn't enough: accounts, payments, dashboards, and practical AI set up for you."
+      "title": "Web apps, AI and automations",
+      "body": "When a website isn't enough: accounts, payments and dashboards, plus AI helpers and automations that take the busywork off your plate."
     }
   ],
   "about": {
     "heading": "Hi, I'm Steven",
-    "body": "I've been building software for 30 years, for family businesses and for some very large companies. These days I work with a small crew of AI helpers, so a small business gets the kind of care a big company pays for. Stack is my mascot. He doesn't write code, but he keeps morale up."
+    "body": "I'm an AWS cloud architect and senior software engineer, and I've been building software for 30 years. My day job keeps healthcare software running for assisted living communities: cloud infrastructure, disaster recovery, and legacy systems that can't go down. I bring that same care to small businesses. These days I work with a crew of AI agents, so you get big-company habits at a small-business size: a working demo before anything is built, tests on every change, and someone who stays to keep it running. Stack is my mascot. He doesn't write code, but he keeps morale up."
   },
   "contact": {
     "heading": "Tell me about your project",
