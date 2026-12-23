@@ -5,7 +5,6 @@ import { DraftNotice } from "@/components/DraftNotice";
 import { Icon } from "@/components/system/Icon";
 import { Logo } from "@/components/system/Logo";
 import { launched } from "@/lib/site";
-import directions from "../../../content/directions.json";
 
 export const metadata: Metadata = { title: "Monkey LoveStack design system" };
 
@@ -22,6 +21,13 @@ const CORE = [
   ["Gold", "--b-gold", "Front porch accent"],
   ["Cream", "--b-cream", "Warm canvas"],
 ] as const;
+
+const THEMES = [
+  { id: "card", name: "Calling card (live)" },
+  { id: "sky", name: "Hello Stack" },
+  { id: "poster", name: "Poster" },
+  { id: "porch", name: "Front porch" },
+];
 
 const TYPE = [
   ["Display", "ds-display", "Websites that feel like you."],
@@ -103,7 +109,7 @@ export default function DesignSystem() {
           <h2 className="ds-h2">4. Four themes, same parts</h2>
           <p className="ds-lead mt-4 max-w-2xl">Each theme sets the same token names: canvas, surface, ink, muted, line, accent, hero and footer.</p>
           <div className="mt-8 grid gap-5 md:grid-cols-2">
-            {directions.map((direction) => (
+            {THEMES.map((direction) => (
               <div key={direction.id} data-theme={direction.id} className="ds-card overflow-hidden !bg-canvas">
                 <div className="ds-hero ds-on-hero p-6">
                   <p className="ds-eyebrow !text-current opacity-80">{direction.name}</p>

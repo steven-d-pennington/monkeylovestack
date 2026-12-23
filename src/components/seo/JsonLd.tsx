@@ -22,7 +22,7 @@ export function siteStructuredData() {
         image: absoluteUrl("/opengraph-image"),
         logo: absoluteUrl("/apple-icon"),
         founder: { "@id": person },
-        knowsAbout: ["Website design", "Web development", "App development", "AI automation for small businesses"],
+        knowsAbout: ["Website design", "Online stores", "Web development", "App development", "AI automation for small businesses"],
         hasOfferCatalog: {
           "@type": "OfferCatalog",
           name: "Services",

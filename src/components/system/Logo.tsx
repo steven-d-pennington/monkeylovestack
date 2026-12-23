@@ -19,7 +19,11 @@ export function Logo({
   const art = { sm: 40, md: 52, lg: 96 }[size];
   const text = { sm: "text-lg", md: "text-[1.4rem]", lg: "text-4xl" }[size];
   return (
-    <span className={`inline-flex items-center gap-2.5 ${className}`}>
+    <span
+      role={showName ? "img" : undefined}
+      aria-label={showName ? "Monkey LoveStack" : undefined}
+      className={`inline-flex items-center gap-2.5 ${className}`}
+    >
       {/* On dark backgrounds Stack's navy fur would vanish, so he sits on a light tile. */}
       <span className={light ? "ds-logo-tile" : "contents"}>
         <Image

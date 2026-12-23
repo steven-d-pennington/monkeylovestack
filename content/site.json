@@ -1,43 +1,38 @@
 {
   "name": "Monkey LoveStack",
-  "tagline": "I build websites and apps for small businesses.",
-  "taglineHighlight": "websites and apps",
-  "intro": "From a family shop's first website to an app with accounts and payments. I can help you put AI to work, too.",
-  "range": {
-    "text": "From the corner shop to really large companies, I build things that work and feel good to use.",
-    "marks": [
-      "corner shop",
-      "really large companies"
-    ]
-  },
+  "tagline": "Modern websites and online stores, built with care.",
+  "intro": "I'm Steven Pennington. With my team of AI helpers, I build websites, online stores and web apps for small businesses and large companies alike.",
   "offers": [
     {
+      "icon": "site",
       "title": "Websites",
-      "body": "A site that looks like you and works on every phone. Brochure sites, shop windows, booking pages."
+      "body": "A home online that looks like you: your story, your photos, your hours, and a clear way to reach you."
     },
     {
-      "title": "Apps",
-      "body": "When a website isn't enough: accounts, data, payments, and the tools your business runs on."
+      "icon": "store",
+      "title": "Online stores",
+      "body": "Sell your products with a checkout that just works. Shopify or custom, set up so you can add products yourself."
     },
     {
-      "title": "AI help",
-      "body": "Practical AI for your business. I can set the tools up for you, or run them as a service so you just get the results."
+      "icon": "calendar",
+      "title": "Bookings and forms",
+      "body": "Appointments, orders, quotes and sign-ups that land in your inbox instead of a phone tag."
+    },
+    {
+      "icon": "app",
+      "title": "Web apps and AI help",
+      "body": "When a website isn't enough: accounts, payments, dashboards, and practical AI set up for you."
     }
   ],
   "about": {
     "heading": "Hi, I'm Steven",
-    "body": "I've been building software for [years: Steven to supply] years, for family businesses and for some very large companies. These days I work with a small crew of AI agents, so a small business gets the kind of care a big company pays for. Every project is quoted after a chat, and for the right project I'm open to a trade."
+    "body": "I've been building software for a long time, for family businesses and for some very large companies. These days I work with a small crew of AI helpers, so a small business gets the kind of care a big company pays for. Stack is my mascot. He doesn't write code, but he keeps morale up."
   },
   "contact": {
     "heading": "Tell me about your project",
-    "body": "A couple of lines is plenty. I'll get back to you, and we'll work out what it takes.",
-    "callLabel": "Or book a call",
+    "body": "The quickest way to start is a short call. Tell me about your business and what you have in mind, and we'll work out what it takes. Every project is quoted after a chat, and I'm open to a trade for the right one.",
+    "callLabel": "Book a call",
     "callUrl": "https://calendly.com/steve-d-pennington",
     "callShort": "Book a call"
-  },
-  "heroKicker": {
-    "name": "Steven Pennington",
-    "role": "websites, apps and AI help"
-  },
-  "stackGreeting": "Hi! I'm Stack."
+  }
 }

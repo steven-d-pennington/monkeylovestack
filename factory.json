@@ -6,7 +6,7 @@
     "name": "Monkey LoveStack",
     "tier": "S"
   },
-  "launched": false,
+  "launched": true,
   "checks": {
     "gate": "npm run check",
     "e2e": "npm run test:e2e"

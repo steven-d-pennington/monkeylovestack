@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 import { About, Contact, Footer, Header, Process, Services, Work } from "./Sections";
 
-/** One mockup: a theme, its own hero, then the shared sections. */
-export function MockupPage({
+/** A themed page: a theme, its own hero, then the shared sections. */
+export function ThemedPage({
   theme,
   hero,
   servicesLayout = "grid",

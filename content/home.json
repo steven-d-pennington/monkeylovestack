@@ -1,0 +1,47 @@
+{
+  "kicker": "Steven Pennington · websites and online stores",
+  "primaryCta": "Tell me about your project",
+  "secondaryCta": "See my work",
+  "promises": [
+    {
+      "icon": "phone",
+      "text": "Works beautifully on every phone"
+    },
+    {
+      "icon": "search",
+      "text": "Built to be found on Google"
+    },
+    {
+      "icon": "pencil",
+      "text": "Easy for you to update"
+    },
+    {
+      "icon": "key",
+      "text": "Your domain stays yours"
+    }
+  ],
+  "servicesHeading": "What I build",
+  "servicesLead": "Pick one, or mix and match. Every project is quoted after a chat, and I'm open to a trade for the right one.",
+  "processHeading": "How it works",
+  "process": [
+    {
+      "title": "We chat",
+      "body": "Tell me about your business and what you need. A short call is plenty."
+    },
+    {
+      "title": "You try the mockups",
+      "body": "Before anything is built, you get a private link with a few designs. Click around on your phone and pick the one that feels right."
+    },
+    {
+      "title": "I build and launch",
+      "body": "I build it, test it on phones and computers, and put it live on your domain."
+    },
+    {
+      "title": "I keep it fresh",
+      "body": "I stay on to keep it fast, safe and up to date. Small changes are a message away."
+    }
+  ],
+  "workHeading": "Things I've built",
+  "workLead": "From a family business's first website to apps people pay for.",
+  "footerLine": "Engineering better stacks, from the ground to the clouds."
+}

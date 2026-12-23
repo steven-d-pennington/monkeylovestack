@@ -1,5 +1,16 @@
 [
   {
+    "slug": "grandma-cat",
+    "title": "Grandma Cat's Extracts and Canna Second",
+    "kind": "Family business website, shop and show",
+    "blurb": "Grandma Cat's online home: her extracts shop with order requests, her story, a science library she curates, and Canna Second, her cannabis news show and newsletter.",
+    "url": "https://www.grandmacatextracts.com/canna-second/",
+    "address": "grandmacatextracts.com",
+    "image": "/work/canna-second.webp",
+    "pending": "",
+    "alt": "The Canna Second opening screen: a clock face with Grandma Cat's drop logo, the title \"Canna Second with Grandma Cat\", \"Quick cannabis information in a rapidly changing world\" and a Step inside button."
+  },
+  {
     "slug": "nugget",
     "title": "Nugget",
     "kind": "App with accounts and payments",
@@ -20,17 +31,6 @@
     "image": "/work/violytic.webp",
     "pending": "",
     "alt": "Violytic's health calendar for November, each day colour-coded by how the person felt, beside one day's scores, meals and medication (made-up demo data)."
-  },
-  {
-    "slug": "family-shop",
-    "title": "[A family extracts business]",
-    "kind": "Small business website",
-    "blurb": "A family business's online home: the products, the story behind them, and an easy way to get in touch.",
-    "url": "",
-    "address": "[address pending]",
-    "image": "",
-    "pending": "Name and pictures wait for her permission.",
-    "alt": ""
   },
   {
     "slug": "arcade",

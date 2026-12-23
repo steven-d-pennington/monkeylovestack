@@ -8,6 +8,11 @@ Newest first. Who decided, when, in whose words, what changed, and what was deli
 
 ## Closed
 
+### D-009: Calling card is the home page; launch for the newsletter (2026-12-23)
+- **Decided by:** Steven, who chose "Calling card" on the question "Which look should become the monkeylovestack.com home page for launch?" (2026-12-23). He asked earlier that day to get the site up quickly because Grandma Cat's newsletter links to it.
+- **Decision:** `/` uses the `card` theme from design system v1. The other looks and `/design-system` are pre-launch only. The 3D Stack, Clubhouse styles and the circuit-heart mark stay in the code unused for now.
+- **For launch, by Claude (Steven can change any):** contact is "Book a call" through Calendly until the real form (F-003) is built; Grandma Cat is shown first in the work section (Steven, 2026-12-23: "Yes, cat is definitely okay being named as a client"; this settles D-007, and the brief's order applies), pictured by the Canna Second opening screen from a local build of her site; the About photo is left out and the years line reads "for a long time".
+
 ### D-008: Round 3 home page mockups on design system v1 (2026-12-23)
 - **Decided by:** Steven asked for it (the giant Stack is too big; go back towards the original logo; aim at websites and storefronts; 3 or 4 mockups; a real design system). Choices below by Claude.
 - **Decision:** Four looks, each carrying one Grandma Cat newsletter banner onto the site: Hello Stack (D), Poster (C), Calling card (E, Steven's newsletter pick), Front porch (A). All four use one token-based design system (`docs/design/design-system.md`). The logo is Steven's original art file (Stack hugging the circuit cloud) beside a stacked "Monkey / LoveStack" name; Stack appears at most once per screen at a modest size. The 3D Stack stays on the Clubhouse `/` until Steven picks.

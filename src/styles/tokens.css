@@ -16,6 +16,10 @@
   --t-heart-bottom: #2b68e0;
   --t-heart-line: #eaf4ff;
   --t-heart-shine: #ffffff;
+  /* The original logo's navy and blue, for generated share images (src/lib/tokens.ts reads this block). */
+  --t-logo-navy: #002d53;
+  --t-logo-blue: #0b62b8;
+  --t-logo-muted: #34506d;
 
   /* Clubhouse. */
   --t-canvas: #fff8ec;

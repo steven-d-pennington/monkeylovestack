@@ -14,11 +14,11 @@ export const brandName = factory.client.name;
 export const ownerName = "Steven Pennington";
 
 /** Under 60 characters so it is not cut off in results. */
-export const defaultTitle = `${brandName}: websites and apps for small businesses`;
+export const defaultTitle = `${brandName}: websites and online stores`;
 
 /** About 150 characters: what he does, who for, and the one thing that sets him apart. */
 export const defaultDescription =
-  "Steven Pennington builds websites and apps for small businesses and large companies, and helps them put AI to work. Every project quoted after a chat.";
+  "Steven Pennington builds modern websites, online stores and web apps for small businesses and large companies. Every project is quoted after a chat.";
 
 /** See src/lib/indexable.ts. */
 export { isIndexable };

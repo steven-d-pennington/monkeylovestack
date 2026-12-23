@@ -10,13 +10,10 @@ export async function loadFredoka(): Promise<ArrayBuffer> {
   return file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength) as ArrayBuffer;
 }
 
-/**
- * Stack with relaxed arms (never an arm straight out), as a data URL for generated images.
- * PNG copy of the arms-relaxed Stack render (formerly public/brand/stack-open.webp), 360x560: the image renderer cannot read webp.
- */
-export async function loadStackPng(): Promise<string> {
+/** Steven's original logo art (Stack hugging the circuit cloud), 400px, as a data URL for generated images. */
+export async function loadOriginalLogoPng(): Promise<string> {
   "use cache";
   cacheLife("max");
-  const file = await readFile(join(process.cwd(), "src/assets/stack-open.png"));
+  const file = await readFile(join(process.cwd(), "src/assets/stack-original.png"));
   return `data:image/png;base64,${file.toString("base64")}`;
 }
