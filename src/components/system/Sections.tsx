@@ -62,7 +62,9 @@ export function HeroButtons() {
 
 export function Promises({ className = "" }: { className?: string }) {
   return (
-    <ul className={`grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 ${className}`}>
+    <ul
+      className={`grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 ${className}`}
+    >
       {copy.promises.map((item) => (
         <li key={item.text} className="flex items-center gap-3 font-bold">
           <span className="ds-icon-tile size-10 shrink-0">
@@ -77,7 +79,11 @@ export function Promises({ className = "" }: { className?: string }) {
 
 const STORY_SCREENS = ["site", "store", "calendar", "flow"];
 
-export function Services({ layout = "grid" }: { layout?: "grid" | "rows" | "story" }) {
+export function Services({
+  layout = "grid",
+}: {
+  layout?: "grid" | "rows" | "story";
+}) {
   if (layout === "story") return <ServicesStory />;
   return (
     <section id="services" className="py-14 md:py-20">
@@ -90,7 +96,10 @@ export function Services({ layout = "grid" }: { layout?: "grid" | "rows" | "stor
         {layout === "grid" ? (
           <Spotlight className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {site.offers.map((service) => (
-              <li key={service.title} className="ds-card ds-card-lift ds-spot ds-reveal p-6">
+              <li
+                key={service.title}
+                className="ds-card ds-card-lift ds-spot ds-reveal p-6"
+              >
                 <span className="ds-icon-tile">
                   <Icon name={service.icon} />
                 </span>
@@ -106,7 +115,9 @@ export function Services({ layout = "grid" }: { layout?: "grid" | "rows" | "stor
                 key={service.title}
                 className="ds-reveal grid gap-3 border-b-2 border-line py-7 md:grid-cols-[4rem_minmax(0,1fr)_minmax(0,1.4fr)] md:items-baseline"
               >
-                <span className="font-display text-lg font-semibold text-muted">0{index + 1}</span>
+                <span className="font-display text-lg font-semibold text-muted">
+                  0{index + 1}
+                </span>
                 <h3 className="ds-h2 !text-3xl">{service.title}</h3>
                 <p className="ds-body text-lg">{service.body}</p>
               </li>
@@ -120,7 +131,10 @@ export function Services({ layout = "grid" }: { layout?: "grid" | "rows" | "stor
 
 export function Process({ tone = "sand" }: { tone?: "sand" | "plain" }) {
   return (
-    <section id="how" className={`py-14 md:py-20 ${tone === "sand" ? "bg-sand" : ""}`}>
+    <section
+      id="how"
+      className={`py-14 md:py-20 ${tone === "sand" ? "bg-sand" : ""}`}
+    >
       <div className="ds-container">
         <p className="ds-eyebrow">The process</p>
         <h2 className="ds-h2 mt-3">{copy.processHeading}</h2>
@@ -155,7 +169,9 @@ export function Work() {
             <li key={item.slug} className="ds-clip">
               <WorkShot item={item} />
               <div className="mt-4">
-                <p className="text-sm font-bold uppercase tracking-wide text-muted">{item.kind}</p>
+                <p className="text-sm font-bold uppercase tracking-wide text-muted">
+                  {item.kind}
+                </p>
                 <h3 className="ds-h3 mt-1">{item.title}</h3>
                 <p className="ds-body mt-1">{item.blurb}</p>
                 {item.url ? (
@@ -205,7 +221,10 @@ export function Contact() {
             <h2 className="ds-h2 mt-3">{site.contact.heading}</h2>
             <p className="ds-lead mt-4 max-w-2xl">{site.contact.body}</p>
           </div>
-          <a href={site.contact.callUrl} className="ds-btn ds-btn-primary w-full md:w-auto">
+          <a
+            href={site.contact.callUrl}
+            className="ds-btn ds-btn-primary w-full md:w-auto"
+          >
             {site.contact.callLabel}
           </a>
         </div>
@@ -247,7 +266,9 @@ export function Statement() {
               <span
                 key={index}
                 className="ds-word"
-                style={{ animationRange: `cover ${10 + index * span}% cover ${10 + (index + 1) * span + 6}%` }}
+                style={{
+                  animationRange: `cover ${10 + index * span}% cover ${10 + (index + 1) * span + 6}%`,
+                }}
               >
                 {word}{" "}
               </span>
@@ -259,7 +280,11 @@ export function Statement() {
             <li key={stat.label}>
               {"value" in stat && stat.value ? (
                 <>
-                  <span className="ds-count ds-count-up block" style={{ "--to": stat.value } as CSSProperties} aria-hidden="true" />
+                  <span
+                    className="ds-count ds-count-up block"
+                    style={{ "--to": stat.value } as CSSProperties}
+                    aria-hidden="true"
+                  />
                   <span className="sr-only">{stat.value} </span>
                 </>
               ) : (
@@ -287,7 +312,10 @@ function ServicesStory() {
         <div className="mt-8 grid gap-10 lg:grid-cols-2">
           <ol className="grid gap-5 lg:gap-0">
             {site.offers.map((service, index) => (
-              <li key={service.title} className={`ds-story-step ds-story-step-${index} ds-card p-6 lg:border-0 lg:!bg-transparent lg:!shadow-none`}>
+              <li
+                key={service.title}
+                className={`ds-story-step ds-story-step-${index} ds-card p-6 lg:border-0 lg:!bg-transparent lg:!shadow-none`}
+              >
                 <span className="ds-icon-tile">
                   <Icon name={service.icon} />
                 </span>
@@ -297,16 +325,24 @@ function ServicesStory() {
             ))}
           </ol>
           <div className="hidden lg:block">
-            <div className="ds-story-device ds-browser ds-card ds-shadow-float" aria-hidden="true">
+            <div
+              className="ds-story-device ds-browser ds-card ds-shadow-float"
+              aria-hidden="true"
+            >
               <div className="ds-browser-bar">
                 <span className="ds-browser-dot" />
                 <span className="ds-browser-dot" />
                 <span className="ds-browser-dot" />
-                <span className="ml-2 rounded-full bg-sand px-3 py-0.5 text-xs font-bold text-muted">yourbusiness.com</span>
+                <span className="ml-2 rounded-full bg-sand px-3 py-0.5 text-xs font-bold text-muted">
+                  yourbusiness.com
+                </span>
               </div>
               <div className="relative h-[22rem]">
                 {STORY_SCREENS.map((kind, index) => (
-                  <div key={kind} className={`ds-story-screen ds-story-screen-${index} absolute inset-0`}>
+                  <div
+                    key={kind}
+                    className={`ds-story-screen ds-story-screen-${index} absolute inset-0`}
+                  >
                     <StoryScreen kind={kind} />
                   </div>
                 ))}
@@ -326,7 +362,7 @@ export function Principles() {
       <div className="ds-container">
         <p className="ds-eyebrow">Principles</p>
         <h2 className="ds-h2 mt-3">{copy.principlesHeading}</h2>
-        <ul className="mt-8 grid gap-5 md:grid-cols-2">
+        <ul className="mt-8 grid gap-5 md:grid-cols-3">
           {copy.principles.map((item) => (
             <li key={item.title} className="ds-card ds-reveal flex gap-4 p-6">
               <span className="ds-icon-tile shrink-0">
@@ -348,6 +384,75 @@ export function Principles() {
               </li>
             ))}
           </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * "Thirty years of experience, multiplied" (Steven, 2026-12-23): how he builds with AI
+ * agents while staying in charge. The diagram shows him on top, the agents doing the
+ * work, and the project at the end; pulses run down the lines while motion is allowed.
+ */
+export function Multiplied() {
+  const m = copy.multiplied;
+  return (
+    <section
+      className="ds-multiplied py-14 md:py-20"
+      aria-labelledby="multiplied-heading"
+    >
+      <div className="ds-container grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+        <div className="ds-reveal">
+          <p className="ds-eyebrow ds-multiplied-eyebrow">{m.eyebrow}</p>
+          <h2
+            id="multiplied-heading"
+            className="ds-h2 ds-multiplied-heading mt-3"
+          >
+            {m.heading}
+          </h2>
+          <p className="ds-lead ds-multiplied-body mt-5">{m.body}</p>
+        </div>
+        <div className="ds-orchestra ds-reveal" aria-hidden="true">
+          <div className="ds-orchestra-lead">
+            <Image
+              src="/brand/stack-original-sm.webp"
+              alt=""
+              width={40}
+              height={49}
+            />
+            <span>
+              <strong>{m.lead.title}</strong>
+              <small>{m.lead.note}</small>
+            </span>
+          </div>
+          <div className="ds-orchestra-wires">
+            {m.agents.map((agent, index) => (
+              <span
+                key={agent.title}
+                className="ds-orchestra-wire"
+                style={{ "--i": index } as CSSProperties}
+              />
+            ))}
+          </div>
+          <ul className="ds-orchestra-agents">
+            {m.agents.map((agent, index) => (
+              <li key={agent.title} style={{ "--i": index } as CSSProperties}>
+                <strong>{agent.title}</strong>
+                <small>{agent.note}</small>
+              </li>
+            ))}
+          </ul>
+          <div className="ds-orchestra-wires ds-orchestra-wires-out">
+            {m.agents.map((agent, index) => (
+              <span
+                key={agent.title}
+                className="ds-orchestra-wire"
+                style={{ "--i": index + 2 } as CSSProperties}
+              />
+            ))}
+          </div>
+          <div className="ds-orchestra-result">{m.result}</div>
         </div>
       </div>
     </section>

@@ -591,3 +591,155 @@
     opacity: 1;
   }
 }
+
+/* ==========================================================================
+ * "Thirty years of experience, multiplied": the agents callout (D-012).
+ * ========================================================================== */
+
+@layer components {
+  .ds-multiplied {
+    background: var(--t-footer-bg);
+    color: var(--t-footer-ink);
+  }
+  .ds-multiplied-eyebrow {
+    color: var(--b-sky);
+  }
+  .ds-multiplied-heading {
+    color: var(--t-footer-ink);
+  }
+  .ds-multiplied-body {
+    color: var(--t-footer-muted);
+  }
+
+  .ds-orchestra {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .ds-orchestra-lead,
+  .ds-orchestra-result {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    border-radius: 999px;
+    border: 2px solid var(--b-sky);
+    background: var(--t-footer-ink);
+    color: var(--b-navy);
+    padding: 0.5rem 1.25rem 0.5rem 0.6rem;
+    box-shadow: 0 0 0 6px var(--t-wire);
+  }
+  .ds-orchestra-lead span,
+  .ds-orchestra-agents li {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+  }
+  .ds-orchestra-lead strong {
+    font-size: 1.1rem;
+  }
+  .ds-orchestra-lead small {
+    font-size: 0.8rem;
+    color: var(--t-muted);
+  }
+  .ds-orchestra-result {
+    padding: 0.7rem 1.5rem;
+    font-weight: 800;
+    background: var(--b-cloud-light);
+    border-color: var(--b-cloud-light);
+  }
+
+  .ds-orchestra-wires {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: 100%;
+    height: 2.75rem;
+  }
+  .ds-orchestra-wire {
+    position: relative;
+    justify-self: center;
+    width: 2px;
+    height: 100%;
+    background: var(--t-wire);
+    overflow: hidden;
+  }
+  .ds-orchestra-wire::after {
+    content: "";
+    position: absolute;
+    left: -2px;
+    top: -6px;
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--b-cloud-light);
+    opacity: 0;
+  }
+
+  .ds-orchestra-agents {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+    width: 100%;
+  }
+  .ds-orchestra-agents li {
+    align-items: center;
+    text-align: center;
+    gap: 0.25rem;
+    border-radius: 1rem;
+    border: 2px solid var(--t-node-line);
+    background: var(--t-node-glass);
+    padding: 1rem 0.5rem;
+  }
+  .ds-orchestra-agents strong {
+    font-size: 1.05rem;
+  }
+  .ds-orchestra-agents small {
+    font-size: 0.8rem;
+    color: var(--t-footer-muted);
+  }
+  @media (max-width: 479px) {
+    .ds-orchestra-agents {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .ds-orchestra-wires {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .ds-orchestra-wire:nth-child(n + 3) {
+      display: none;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ds-orchestra-wire::after {
+    animation: ds-pulse-down 2.4s ease-in infinite;
+    animation-delay: calc(var(--i, 0) * 0.3s);
+  }
+  .ds-orchestra-agents li {
+    animation: ds-agent-glow 2.4s ease-in-out infinite;
+    animation-delay: calc(var(--i, 0) * 0.3s + 0.7s);
+  }
+}
+
+@keyframes ds-pulse-down {
+  0% {
+    top: -6px;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  60%,
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+@keyframes ds-agent-glow {
+  0%,
+  100% {
+    border-color: var(--t-node-line);
+  }
+  20% {
+    border-color: var(--b-cloud-light);
+  }
+}

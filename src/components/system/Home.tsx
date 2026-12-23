@@ -7,6 +7,7 @@ import {
   About,
   Contact,
   Footer,
+  Multiplied,
   Header,
   HeroButtons,
   Principles,
@@ -69,6 +70,7 @@ export function HomeView() {
           <Services layout="story" />
           <Statement />
           <Work />
+          <Multiplied />
           <Process />
           <Principles />
           <About />

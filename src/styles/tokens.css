@@ -170,6 +170,9 @@
   --t-footer-giant: rgb(255 255 255 / 0.16);
   --t-float-shadow: rgb(0 45 83 / 0.18);
   --t-chip-glass: rgb(255 255 255 / 0.88);
+  --t-node-glass: rgb(255 255 255 / 0.07);
+  --t-node-line: rgb(255 255 255 / 0.22);
+  --t-wire: rgb(89 180 245 / 0.35);
 }
 
 /* 4. Front Porch: banner A. Forest green, warm cream, gold, a storybook serif. */

@@ -44,7 +44,7 @@
   "workHeading": "Things I've built",
   "workLead": "From a family business's first website to apps people pay for.",
   "footerLine": "Engineering better stacks, from the ground to the clouds.",
-  "statement": "Thirty years of building software that has to keep running, now aimed at small businesses: websites, stores and automations, built with a crew of AI agents and one person you can actually call.",
+  "statement": "Thirty years of building software that has to keep running, now aimed at small businesses: websites, stores and automations, with one person you can actually call.",
   "stats": [
     {
       "value": 30,
@@ -64,10 +64,6 @@
     {
       "title": "Real use beats pretty diagrams",
       "body": "I build the smallest thing that works, put it in front of you, and learn from how it's used."
-    },
-    {
-      "title": "AI makes it fast. Judgment keeps it right.",
-      "body": "My AI agents write, test and check the work. I make the calls, and I review everything before it ships."
     },
     {
       "title": "Old systems deserve respect",
@@ -93,5 +89,33 @@
     "Cloudflare",
     "Vercel",
     "AI agents"
-  ]
+  ],
+  "multiplied": {
+    "eyebrow": "How I build",
+    "heading": "Thirty years of experience, multiplied.",
+    "body": "I've spent 30 years learning how to build software that lasts, and I've taught my team of AI agents to work the way I do: my standards, my habits, my stubbornness about getting the details right. They bring the speed. I bring the judgment. I set the direction, guide every project and sign off on everything before it reaches you.",
+    "lead": {
+      "title": "Me",
+      "note": "Direction, judgment, sign-off"
+    },
+    "agents": [
+      {
+        "title": "Plan",
+        "note": "Turns your goals into steps"
+      },
+      {
+        "title": "Build",
+        "note": "Writes the code"
+      },
+      {
+        "title": "Test",
+        "note": "Checks every change"
+      },
+      {
+        "title": "Review",
+        "note": "A second set of eyes"
+      }
+    ],
+    "result": "Your project"
+  }
 }
