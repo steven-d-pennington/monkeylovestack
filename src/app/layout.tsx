@@ -3,7 +3,8 @@ import type { ReactNode } from "react";
 import { Fraunces, Fredoka, Nunito, Plus_Jakarta_Sans } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { launched, site } from "@/lib/site";
+import { JsonLd, siteStructuredData } from "@/components/seo/JsonLd";
+import { brandName, defaultDescription, defaultTitle, indexable, ownerName, siteUrl } from "@/lib/seo";
 import "./globals.css";
 
 // Clubhouse type: Fredoka for headings and the mark, Nunito for reading.
@@ -17,11 +18,22 @@ const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakart
 const onVercel = Boolean(process.env.VERCEL);
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.monkeylovestack.com"),
-  title: site.name,
-  description: site.tagline,
-  // Nothing is indexable until factory.json says the site is launched.
-  robots: launched ? { index: true, follow: true } : { index: false, follow: false },
+  metadataBase: new URL(siteUrl),
+  title: { default: defaultTitle, template: `%s | ${brandName}` },
+  description: defaultDescription,
+  applicationName: brandName,
+  authors: [{ name: ownerName, url: siteUrl }],
+  creator: ownerName,
+  openGraph: {
+    type: "website",
+    siteName: brandName,
+    locale: "en_US",
+    title: defaultTitle,
+    description: defaultDescription,
+  },
+  twitter: { card: "summary_large_image", title: defaultTitle, description: defaultDescription },
+  // Nothing is indexable until launch, and previews never are (src/lib/seo.ts).
+  robots: indexable ? { index: true, follow: true } : { index: false, follow: false },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -31,6 +43,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       className={`h-full antialiased ${fredoka.variable} ${nunito.variable} ${fraunces.variable} ${jakarta.variable}`}
     >
       <body className="flex min-h-full flex-col bg-canvas font-body text-ink">
+        <JsonLd data={siteStructuredData()} />
         {children}
         {onVercel ? (
           <>
