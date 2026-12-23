@@ -8,10 +8,15 @@ Newest first. Who decided, when, in whose words, what changed, and what was deli
 
 ## Closed
 
+### D-011: Launch home page is a combination from round 4 (2026-12-23)
+- **Decided by:** Steven: "I like the particle cloud effects, but I like the floating cards, the rest of it. ... So kind of a combination of those two."
+- **Decision:** `/` keeps the Floating cards page (floating chips that lean with the mouse, sticky services story) with the particle cloud behind the hero. The other four versions, `/directions` and the unused background and scroll code are removed.
+- **Day job wording:** Steven asked for no specifics about his day job and no industry, only "that in my day job, I handle and maintain infrastructure and code for, a SaaS company that is #2 in its field ... and handles millions and millions of requests every single day." The site names no industry and no employer.
+
 ### D-010: Round 4, five versions of the Calling card home page (2026-12-23)
 - **Asked by:** Steven, on the motion preview: the sideways services band "looks a little cheesy"; drop the "4 kinds of projects" numbers but keep the callout on how long he has done this and what he does; add automations; less white space in the middle; "a really nifty background that is reactive to my mouse"; "dial up the scroll effects"; "put together 5 more examples". Also: draw content from his GitHub and LinkedIn.
 - **Decision (Claude):** the five versions share one page (`src/components/system/Home.tsx`) and differ only in background and scroll style: particle cloud + cascade, circuit board + stacking cards, cloud glow + sideways work gallery, flowing lines + hero zoom, floating cards + sticky story. They live at `/directions/*` while `launched` is back to `false`; `/` shows version 1 until Steven picks. The canvas backgrounds read their colors from tokens at run time, pause off screen and draw one still frame for reduced motion.
-- **Content:** new About, statement and principles come from his public GitHub profile README (cloud architect, healthcare software for assisted living communities, disaster recovery, legacy systems, AI agents, demo first). LinkedIn refused automated reading. The README says "20+ years"; the site says 30, as Steven said. Steven to confirm the new claims.
+- **Content:** new About, statement and principles come from his public GitHub profile README (cloud architect, disaster recovery, legacy systems, AI agents, demo first). LinkedIn refused automated reading. The README says "20+ years"; the site says 30, as Steven said. Steven to confirm the new claims.
 
 ### D-009: Calling card is the home page; launch for the newsletter (2026-12-23)
 - **Decided by:** Steven, who chose "Calling card" on the question "Which look should become the monkeylovestack.com home page for launch?" (2026-12-23). He asked earlier that day to get the site up quickly because Grandma Cat's newsletter links to it.

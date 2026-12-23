@@ -17,7 +17,11 @@
       linear-gradient(var(--t-grid-line) 1px, transparent 1px),
       linear-gradient(90deg, var(--t-grid-line) 1px, transparent 1px);
     background-size: 44px 44px;
-    mask-image: radial-gradient(ellipse 70% 60% at 70% 40%, black 30%, transparent 75%);
+    mask-image: radial-gradient(
+      ellipse 70% 60% at 70% 40%,
+      black 30%,
+      transparent 75%
+    );
   }
   .ds-glow {
     position: absolute;
@@ -42,13 +46,24 @@
 
   /* ---------- Example store details ---------- */
   .ds-shadow-float {
-    box-shadow: 0 30px 60px -30px var(--t-float-shadow), 0 12px 24px -16px var(--t-float-shadow);
+    box-shadow:
+      0 30px 60px -30px var(--t-float-shadow),
+      0 12px 24px -16px var(--t-float-shadow);
   }
   .ds-banner {
-    background: linear-gradient(120deg, var(--b-sky), var(--b-sky-soft) 60%, var(--b-peach));
+    background: linear-gradient(
+      120deg,
+      var(--b-sky),
+      var(--b-sky-soft) 60%,
+      var(--b-peach)
+    );
   }
   .ds-tile-0 {
-    background: linear-gradient(160deg, var(--b-cloud-light), var(--b-cloud-deep));
+    background: linear-gradient(
+      160deg,
+      var(--b-cloud-light),
+      var(--b-cloud-deep)
+    );
   }
   .ds-tile-1 {
     background: linear-gradient(160deg, var(--b-peach), var(--b-orange));
@@ -162,7 +177,11 @@
     inset: 0;
     z-index: -1;
     border-radius: inherit;
-    background: radial-gradient(18rem circle at var(--mx, 50%) var(--my, -30%), var(--t-spot), transparent 60%);
+    background: radial-gradient(
+      18rem circle at var(--mx, 50%) var(--my, -30%),
+      var(--t-spot),
+      transparent 60%
+    );
     opacity: 0;
     transition: opacity var(--t-dur) ease;
   }
@@ -361,7 +380,7 @@
 }
 
 /* ==========================================================================
- * Round 4: mouse-reactive backgrounds and five scroll styles.
+ * Round 4 (D-011): the particle cloud, floating cards and the sticky services story.
  * ========================================================================== */
 
 @layer components {
@@ -371,9 +390,6 @@
     width: 100%;
     height: 100%;
     pointer-events: none;
-  }
-  .ds-bg-aurora {
-    filter: blur(30px) saturate(1.2);
   }
   .ds-hero-copy {
     position: relative;
@@ -414,7 +430,12 @@
   .ds-depth-orb {
     position: absolute;
     border-radius: 999px;
-    background: radial-gradient(circle at 35% 30%, var(--b-sky), var(--b-cloud-light) 60%, var(--b-cloud));
+    background: radial-gradient(
+      circle at 35% 30%,
+      var(--b-sky),
+      var(--b-cloud-light) 60%,
+      var(--b-cloud)
+    );
     opacity: 0.55;
   }
   .ds-depth-heart {
@@ -457,16 +478,17 @@
     --d: 46px;
   }
   .ds-depth-layer > * {
-    translate: calc(var(--px, 0) * var(--d, 30px)) calc(var(--py, 0) * var(--d, 30px));
+    translate: calc(var(--px, 0) * var(--d, 30px))
+      calc(var(--py, 0) * var(--d, 30px));
   }
   @media (max-width: 1023px) {
     .ds-depth-layer > * {
       display: none;
     }
   }
-  [data-scroll="story"] .ds-mouse-tilt,
   .ds-hero:has(.ds-depth-layer) .ds-mouse-tilt {
-    transform: rotateY(calc(var(--px, 0) * 10deg)) rotateX(calc(var(--py, 0) * -8deg));
+    transform: rotateY(calc(var(--px, 0) * 10deg))
+      rotateX(calc(var(--py, 0) * -8deg));
     transform-style: preserve-3d;
   }
 
@@ -510,86 +532,10 @@
   .ds-story-screen-0 {
     opacity: 1;
   }
-
-  /* Pinned: on wide screens the work section holds still while the cards slide sideways. */
-  @media (min-width: 1024px) and (min-height: 700px) {
-    .ds-pinned {
-      height: 300vh;
-      view-timeline-name: --pinned;
-    }
-    .ds-pinned-sticky {
-      position: sticky;
-      top: 0;
-      height: 100vh;
-      overflow: clip;
-      display: flex;
-      flex-direction: column;
-    }
-    .ds-pinned-track {
-      display: flex;
-      gap: 2rem;
-      width: max-content;
-      padding-inline: max(2rem, calc((100vw - 72rem) / 2 + 2rem));
-    }
-    .ds-pinned-card {
-      width: min(36rem, 44vw);
-    }
-  }
-  @media not ((min-width: 1024px) and (min-height: 700px)) {
-    .ds-pinned-sticky {
-      padding-bottom: 3.5rem;
-    }
-    .ds-pinned-track {
-      display: grid;
-      gap: 2rem;
-      margin-inline: auto;
-      max-width: 72rem;
-      padding-inline: 1.25rem;
-    }
-  }
-
 }
 
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    /* Cascade: headings and cards come in with more travel and a slight turn. */
-    [data-scroll="cascade"] .ds-reveal {
-      animation: ds-cascade linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 90%;
-    }
-    [data-scroll="cascade"] .ds-h2 {
-      animation: ds-slide-in linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 70%;
-    }
-
-    /* Stack: cards behind the top one shrink and dim a touch. */
-    [data-scroll="stack"] .ds-steps > li {
-      animation: ds-stack-back linear both;
-      animation-timeline: view();
-      animation-range: exit-crossing 0% exit-crossing 100%;
-    }
-
-    /* Pinned: the track's sideways slide follows the section's scroll. */
-    .ds-pinned-track {
-      animation: ds-track linear both;
-      animation-timeline: --pinned;
-      animation-range: contain 0% contain 100%;
-    }
-
-    /* Zoom: the hero sinks back while the page covers it; headings rise out of a mask. */
-    [data-scroll="zoom"] .ds-zoom-inner {
-      animation: ds-sink linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0 90vh;
-    }
-    [data-scroll="zoom"] .ds-h2 {
-      animation: ds-mask-up linear both;
-      animation-timeline: view();
-      animation-range: entry 10% entry 80%;
-    }
-
     /* Story: each screen shows while its service is in the middle of the screen. */
     .ds-story-screen {
       animation: ds-screen linear both;
@@ -611,46 +557,6 @@
   }
 }
 
-@keyframes ds-cascade {
-  from {
-    opacity: 0;
-    translate: 0 60px;
-    rotate: 2deg;
-  }
-}
-@keyframes ds-slide-in {
-  from {
-    translate: -40px 0;
-  }
-}
-@keyframes ds-stack-back {
-  to {
-    scale: 0.94;
-    filter: brightness(0.97);
-  }
-}
-@keyframes ds-track {
-  to {
-    translate: calc(-100% + 100vw) 0;
-  }
-}
-@keyframes ds-sink {
-  to {
-    scale: 0.92;
-    opacity: 0.45;
-    filter: blur(2px);
-  }
-}
-@keyframes ds-mask-up {
-  from {
-    clip-path: inset(0 0 100% 0);
-    translate: 0 0.5em;
-  }
-  to {
-    clip-path: inset(0 0 -20% 0);
-    translate: 0 0;
-  }
-}
 @keyframes ds-screen {
   0%,
   30% {
@@ -684,73 +590,4 @@
   100% {
     opacity: 1;
   }
-}
-
-/* Outside the layer on purpose: these must beat the Tailwind grid utilities on the steps list. */
-  /* Stack: How it works becomes full-width cards that pile up as you scroll. */
-@media (min-width: 1024px) {
-  [data-scroll="stack"] .ds-steps {
-    display: block;
-  }
-  [data-scroll="stack"] .ds-steps-line {
-    display: none;
-  }
-  [data-scroll="stack"] .ds-steps > li {
-    position: sticky;
-    min-height: 14rem;
-    margin-bottom: 16vh;
-    display: grid;
-    grid-template-columns: 4rem minmax(0, 1fr);
-    column-gap: 1.5rem;
-    align-content: center;
-    padding: 2.5rem;
-    box-shadow: 0 -12px 40px -24px var(--t-float-shadow);
-  }
-  [data-scroll="stack"] .ds-steps > li:last-child {
-    margin-bottom: 0;
-  }
-  [data-scroll="stack"] .ds-steps > li > :not(.ds-num) {
-    grid-column: 2;
-  }
-  [data-scroll="stack"] .ds-steps > li > .ds-num {
-    grid-row: span 2;
-    width: 3.5rem;
-    height: 3.5rem;
-    font-size: 1.4rem;
-  }
-  [data-scroll="stack"] .ds-steps > li h3 {
-    margin-top: 0;
-    font-size: 1.75rem;
-  }
-  [data-scroll="stack"] .ds-steps > li:nth-child(1) {
-    top: 5.5rem;
-  }
-  [data-scroll="stack"] .ds-steps > li:nth-child(2) {
-    top: 7rem;
-  }
-  [data-scroll="stack"] .ds-steps > li:nth-child(3) {
-    top: 8.5rem;
-  }
-  [data-scroll="stack"] .ds-steps > li:nth-child(4) {
-    top: 10rem;
-  }
-  [data-scroll="stack"] .ds-steps > li:nth-child(5) {
-    top: 11.5rem;
-  }
-}
-
-
-/* Also outside the layer: the hero's `relative` utility would otherwise win over sticky. */
-/* Zoom: the hero sits still and the rest of the page slides up over it. */
-[data-scroll="zoom"] .ds-zoom-hero {
-  position: sticky;
-  top: 0;
-  z-index: 0;
-}
-[data-scroll="zoom"] .ds-after-hero {
-  position: relative;
-  z-index: 1;
-  background: var(--t-canvas);
-  box-shadow: 0 -30px 60px -30px var(--t-float-shadow);
-  border-radius: 2rem 2rem 0 0;
 }

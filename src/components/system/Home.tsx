@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { site } from "@/lib/site";
-import { Background, type BackgroundMode } from "./Background";
+import { Background } from "./Background";
 import { Depth } from "./Depth";
 import { ExampleBooking, ExampleStore } from "./ExampleLayouts";
 import {
@@ -15,32 +15,22 @@ import {
   Services,
   Statement,
   Work,
-  WorkPinned,
 } from "./Sections";
 
-export type HomeVariant = {
-  /** The mouse-reactive hero background. */
-  background: BackgroundMode | "depth" | "none";
-  /** The scroll treatment, styled by [data-scroll] in motion.css. */
-  scroll: "cascade" | "stack" | "pinned" | "zoom" | "story";
-};
-
 /**
- * The Calling card home page (D-009). `/` and the five round 4 versions in
- * src/app/directions/ share it and differ only in background and scroll style.
+ * The Calling card home page (D-009) in its round 4 form (D-011): the particle cloud
+ * behind the hero, floating cards that lean with the mouse, and the sticky services story.
  */
-export function HomeView({ variant }: { variant: HomeVariant }) {
-  const { background, scroll } = variant;
+export function HomeView() {
   return (
-    <div data-theme="card" data-scroll={scroll} className="flex-1">
+    <div data-theme="card" className="flex-1">
       <Header />
       <main id="top">
-        <section className={`ds-hero relative overflow-clip ${scroll === "zoom" ? "ds-zoom-hero" : ""}`}>
-          {background === "none" ? <div className="ds-hero-backdrop" aria-hidden="true" /> : null}
-          {background === "depth" ? <Depth /> : null}
-          {background !== "none" && background !== "depth" ? <Background mode={background} /> : null}
+        <section className="ds-hero relative overflow-clip">
+          <Background />
+          <Depth />
           <div className="ds-glow ds-glow-a" aria-hidden="true" />
-          <div className="ds-container ds-zoom-inner relative grid items-center gap-12 py-14 md:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] md:py-24">
+          <div className="ds-container relative grid items-center gap-12 py-14 md:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] md:py-24">
             <div className="ds-hero-copy">
               <div className="ds-rise flex items-center gap-4" aria-hidden="true">
                 <Image src="/brand/stack-original-sm.webp" alt="" width={84} height={103} priority />
@@ -76,9 +66,9 @@ export function HomeView({ variant }: { variant: HomeVariant }) {
               <Promises />
             </div>
           </div>
-          <Services layout={scroll === "story" ? "story" : "grid"} />
+          <Services layout="story" />
           <Statement />
-          {scroll === "pinned" ? <WorkPinned /> : <Work />}
+          <Work />
           <Process />
           <Principles />
           <About />

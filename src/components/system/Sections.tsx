@@ -353,36 +353,3 @@ export function Principles() {
     </section>
   );
 }
-
-/** The work as a pinned gallery: the section holds still while the projects slide past sideways. */
-export function WorkPinned() {
-  return (
-    <section id="work" className="ds-pinned">
-      <div className="ds-pinned-sticky">
-        <div className="ds-container pt-14 md:pt-20">
-          <p className="ds-eyebrow">Work</p>
-          <h2 className="ds-h2 mt-3">{copy.workHeading}</h2>
-          <p className="ds-lead mt-4 max-w-2xl">{copy.workLead}</p>
-        </div>
-        <ul className="ds-pinned-track mt-8">
-          {work.map((item) => (
-            <li key={item.slug} className="ds-pinned-card">
-              <WorkShot item={item} />
-              <div className="mt-4">
-                <p className="text-sm font-bold uppercase tracking-wide text-muted">{item.kind}</p>
-                <h3 className="ds-h3 mt-1">{item.title}</h3>
-                <p className="ds-body mt-1">{item.blurb}</p>
-                {item.url ? (
-                  <a href={item.url} className="ds-link">
-                    Visit {item.address}
-                    <span className="sr-only"> ({item.title})</span>
-                  </a>
-                ) : null}
-              </div>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
-}

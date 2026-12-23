@@ -4,11 +4,11 @@ The one place that says where this project stands. Update the handoff block at t
 
 ## Handoff
 
-- **Stage:** 08 Launch (Gate 3), paused for round 4. Steven picked Calling card (D-009) and then asked for five livelier versions of it (D-010).
-- **Current state:** Branch `claude/launch-calling-card` (contains PR 1 and the SEO branch; `main` is its ancestor). Five versions at `/directions/*`, chooser at `/directions`, design system at `/design-system`. `factory.json` has `launched: false` during this review, so the draft notice shows and the pre-launch pages exist.
-- **Last successful command:** `npm run check` and `npx playwright test` (96 passed, 2 skipped) on `claude/launch-calling-card`.
-- **Next safe action:** When Steven picks a version, set it on `/` in `src/app/page.tsx`, delete `src/app/directions/*` and `content/directions.json`, set `launched: true`, tick `docs/launch-checklist.md`, run the gate and ask him to approve the launch PR into `main`.
-- **Blockers:** Steven's pick, and his confirmation of the new claims about him (D-010).
+- **Stage:** 08 Launch (Gate 3). Steven picked the launch page from round 4 (D-011): Floating cards with the particle cloud. Waiting on his sign-off to open the launch PR into `main`.
+- **Current state:** Branch `claude/launch-calling-card` (contains PR 1 and the SEO branch; `main` is its ancestor). `/` is the final page, `launched: true`, the round 4 versions are deleted. Contact is Calendly only.
+- **Last successful command:** typecheck, lint, vitest (12) and `npx playwright test` (40 passed, 2 skipped) on `claude/launch-calling-card`. `check:factory` fails only on the open sign-off items in `docs/launch-checklist.md`, by design.
+- **Next safe action:** After Steven approves, tick his items in `docs/launch-checklist.md`, commit, run `npm run evidence`, open the PR into `main`. After he merges, run `npm run verify:deploy` and the browser tests against www, then tick the after-merge items.
+- **Blockers:** Steven's launch sign-off.
 
 ## Addresses
 
@@ -28,8 +28,7 @@ The one place that says where this project stands. Update the handoff block at t
 | What | Why | Since |
 |---|---|---|
 | A photo of Steven for the About section | Round placeholder in the About section | 2026-11-29 |
-| Pick one of the five round 4 versions | It becomes the launch home page | 2026-12-23 |
-| Confirm the new claims about him (D-010) | They come from his GitHub README; LinkedIn could not be read | 2026-12-23 |
+| Launch sign-off on the final preview | Gate 3; `check:launch` stays red until then | 2026-12-23 |
 | Local search: name a city or region you serve, or stay remote-only (default) | A named area plus a Google Business Profile is the biggest lever for "near me" searches (D-006, `docs/seo.md`) | 2026-11-29 |
 | | |
 

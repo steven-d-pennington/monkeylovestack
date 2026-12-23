@@ -2,7 +2,7 @@
 
 Every session adds a row before it finishes. Dates in Pacific time. Mark estimates with `~`. This is what the next quote is estimated from.
 
-**Totals so far:** Steven ~0:20, agents ~9:00
+**Totals so far:** Steven ~0:20, agents ~9:30
 
 | Date | Who | Steven | Agent | What got done | Links |
 |---|---|---|---|---|---|
@@ -13,3 +13,4 @@ Every session adds a row before it finishes. Dates in Pacific time. Mark estimat
 | 2026-12-23 | Claude (Opus 5.5) | 0:00 | ~0:45 | Round 3: design system v1 and four home page mockups (`/directions`, `/design-system`) after the newsletter banners | branch `claude/home-mockups-r3` |
 | 2026-12-23 | Claude (Opus 5.5) | 0:00 | ~0:30 | Launch prep for Calling card: home page, launch flag, SEO merged, share image, checklist | branch `claude/launch-calling-card` |
 | 2026-12-23 | Claude (Opus 5.5) | 0:00 | ~1:15 | Motion layer, then round 4: five versions of the Calling card home page with mouse-reactive backgrounds and scroll styles, sourced copy | branch `claude/launch-calling-card` |
+| 2026-12-23 | Claude (Opus 5.5) | 0:00 | ~0:30 | Launch page from Steven's round 4 pick (particle cloud with Floating cards), other versions removed, day job wording per Steven | branch `claude/launch-calling-card` |
