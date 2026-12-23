@@ -12,6 +12,7 @@ Newest first. Who decided, when, in whose words, what changed, and what was deli
 - **Decided by:** Steven, on the card "Is this version ready to go live today?": "Yes, set it up to go live". This covers the preview at commit 2dadfe9, including the agents callout wording (D-012).
 - **Decision:** Open the launch pull request from `claude/launch-calling-card` into `main`, squash-merged by Steven.
 - **Same day, before the merge:** Steven asked that the Grandma Cat entry not mention order requests ("we don't really do order requests"). The entry now says what the site is about with no ordering or request wording.
+- **Also before the merge:** Steven found the arcade image "looks terrible" and asked for a collage of Angry Curds, Monkey LoveDrift, Monkey LoveSwing and Monkey LoveFly. `public/work/arcade-collage.webp` uses in-game shots from the arcade's own pages (`steven-game-arcade/public/assets/art`) plus a fresh LoveFly capture from a local run of the game. No shot shows Stack with an arm straight out.
 
 ### D-012: "Thirty years of experience, multiplied" callout (2026-12-23)
 - **Asked by:** Steven: he wants to call out how he builds with agents, "I've trained all my agents on all of my knowledge over the last 30 years of my career, and they work just like I do", while making clear he is always in the loop "guiding and orchestrating everything".
