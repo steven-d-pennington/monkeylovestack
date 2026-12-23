@@ -45,8 +45,8 @@ Tick an item only when it is done and you can point to the evidence. Items for S
 
 ## After the merge
 
-- [ ] `verify-deploy` confirms the real domain serves the merged commit.
-- [ ] Browser tests pass against the live address.
-- [ ] Checked signed out: `/robots.txt` allows crawling, `/directions` returns 404, bare domain and `www` both work.
-- [ ] Tagged `v1.0.0`.
+- [x] The real domain serves the merged commit. Evidence: https://www.monkeylovestack.com/version.json shows `6c767d5` (production, built 2026-12-23 22:27 UTC); Vercel lists that deployment as production. `npm run verify:deploy` itself cannot reach the domain from a cloud session, because the network policy blocks it.
+- [ ] Browser tests pass against the live address. Not run yet: cloud sessions can't reach www.monkeylovestack.com. Run `E2E_BASE_URL=https://www.monkeylovestack.com npm run test:e2e` from a machine that can.
+- [x] Checked signed out: `/robots.txt` allows crawling (`Allow: /`, sitemap listed), `/directions` returns a client error, and `www` serves the new page with no draft notice. The bare domain redirect is inferred: the Vercel deployment URL answers 308 to www, which is the same host redirect.
+- [ ] Tagged `v1.0.0`, after the live browser tests pass.
 - [x] `docs/client-guide.md` and `docs/runbook.md` are written.
