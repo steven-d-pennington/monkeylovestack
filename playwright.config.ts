@@ -4,7 +4,7 @@ import { defineConfig } from "@playwright/test";
 // Browser tests run against a real production build, so they catch what unit tests cannot.
 // Set E2E_BASE_URL to point the same tests at a Vercel preview or the live site instead.
 const PORT = 4317; // an owned port: 3000 is often taken by a dev server
-export const MOCK_RESEND_PORT = 4318; // e2e/mock-resend.mjs stands in for the email service
+export const MOCK_SMTP_PORT = 4325; // e2e/mock-smtp.mjs stands in for Gmail; its HTTP side is the next port
 const baseURL = process.env.E2E_BASE_URL || `http://127.0.0.1:${PORT}`;
 
 // Cloud agent sessions often ship one pre-installed Chromium. Use it when the
@@ -45,9 +45,9 @@ export default defineConfig({
     ? undefined
     : [
         {
-          command: "node e2e/mock-resend.mjs",
-          url: `http://127.0.0.1:${MOCK_RESEND_PORT}/health`,
-          env: { MOCK_RESEND_PORT: String(MOCK_RESEND_PORT) },
+          command: "node e2e/mock-smtp.mjs",
+          url: `http://127.0.0.1:${MOCK_SMTP_PORT + 1}/health`,
+          env: { MOCK_SMTP_PORT: String(MOCK_SMTP_PORT) },
           reuseExistingServer: !process.env.CI,
         },
         {
@@ -55,9 +55,12 @@ export default defineConfig({
           url: `http://127.0.0.1:${PORT}/version.json`,
           // The contact form sends to the mock, never to the real email service.
           env: {
-            RESEND_API_KEY: "test-key",
+            SMTP_USER: "site@example.com",
+            SMTP_PASSWORD: "test-app-password",
             CONTACT_TO: "steven@example.com",
-            RESEND_API_URL: `http://127.0.0.1:${MOCK_RESEND_PORT}/emails`,
+            SMTP_HOST: "127.0.0.1",
+            SMTP_PORT: String(MOCK_SMTP_PORT),
+            SMTP_PLAIN: "1",
           },
           reuseExistingServer: !process.env.CI,
           timeout: 180_000,

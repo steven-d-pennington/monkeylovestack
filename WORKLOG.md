@@ -2,7 +2,7 @@
 
 Every session adds a row before it finishes. Dates in Pacific time. Mark estimates with `~`. This is what the next quote is estimated from.
 
-**Totals so far:** Steven ~0:20, agents ~11:15
+**Totals so far:** Steven ~0:20, agents ~11:40
 
 | Date | Who | Steven | Agent | What got done | Links |
 |---|---|---|---|---|---|
@@ -17,3 +17,4 @@ Every session adds a row before it finishes. Dates in Pacific time. Mark estimat
 | 2026-12-23 | Claude (Opus 5.5) | 0:00 | ~0:20 | Agents callout "Thirty years of experience, multiplied" with an orchestration diagram; repeated copy trimmed | branch `claude/launch-calling-card` |
 | 2026-12-23 | Claude (Opus 5.5) | 0:00 | ~0:40 | Launch: sign-off recorded, Grandma Cat wording, arcade collage, client guide and runbook, PR 3 merged, live commit checked | PR 3 |
 | 2026-12-23 | Claude (Opus 5.5) | 0:00 | ~0:45 | Contact form through Resend replaces Calendly; unit and browser tests with a Resend stand-in | branch `claude/contact-form` |
+| 2026-12-23 | Claude (Opus 5.5) | 0:00 | ~0:25 | Contact form now sends through Gmail with an app password, like Grandma Cat's site; Resend dropped; local SMTP stand-in for tests | PR 5 |

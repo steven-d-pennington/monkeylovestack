@@ -1,8 +1,8 @@
 import { expect, test } from "@playwright/test";
-import { MOCK_RESEND_PORT } from "../playwright.config";
+import { MOCK_SMTP_PORT } from "../playwright.config";
 import { MIN_FILL_MS } from "../src/lib/contact";
 
-// Sending is tested only against the local build, where the form talks to e2e/mock-resend.mjs.
+// Sending is tested only against the local build, where the form talks to e2e/mock-smtp.mjs.
 // Against a deployed address it would send real email, so those tests skip.
 const local = !process.env.E2E_BASE_URL;
 
@@ -53,12 +53,18 @@ test.describe("contact form", () => {
     await expect(page.getByText(/Your message is on its way/)).toBeVisible();
 
     const last = await (
-      await request.get(`http://127.0.0.1:${MOCK_RESEND_PORT}/last`)
+      await request.get(`http://127.0.0.1:${MOCK_SMTP_PORT + 1}/last`)
     ).json();
     expect(last.to).toEqual(["steven@example.com"]);
-    expect(last.reply_to).toBe("pat@example.com");
+    expect(last.from).toBe("site@example.com");
+    expect(last.auth).toEqual({
+      user: "site@example.com",
+      pass: "test-app-password",
+    });
+    expect(last.replyTo).toBe("<pat@example.com>");
     expect(last.subject).toContain("An online store");
-    expect(last.authorization).toBe("Bearer test-key");
+    expect(last.subject).toContain(name);
+    expect(last.text).toContain("A shop for my candles");
   });
 
   test("keeps what was typed and says so when sending fails", async ({

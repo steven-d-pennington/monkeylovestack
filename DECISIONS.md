@@ -2,6 +2,12 @@
 
 Newest first. Who decided, when, in whose words, what changed, and what was deliberately not done. Never rewrite a closed decision: add a new one that supersedes it. Open questions for the client live in `STATUS.md`.
 
+## D-015 Contact form sends through Gmail, like Grandma Cat's site (2026-12-24)
+
+- **Steven, 2026-12-24:** "Can we set it up the same way we set up Grandma Cat's form? I don't think we're going to resend or anything for that."
+- **Decision (Claude):** Resend is dropped (this replaces D-014's sending choice and the factory default in `.factory/playbook/tools.md`). The form sends from Steven's own Gmail to itself over SMTP with a Google app password, the same small Node `tls` client Grandma Cat's site uses (`apps/site/api/_lib/smtp.js` there), ported to `src/lib/smtp.ts`. No email service and no new dependency. Vercel holds `SMTP_USER` and `SMTP_PASSWORD` (optionally `CONTACT_TO`); the repo never does. Replies go to the sender through `Reply-To`.
+- **Tests:** a local SMTP stand-in (`e2e/mock-smtp.mjs`) over plain TCP; the client refuses plain SMTP to any host but this machine.
+
 ## Open
 
 *None.*

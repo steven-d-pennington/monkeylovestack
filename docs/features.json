@@ -32,7 +32,7 @@
       "A test message arrives in Steven's inbox (checked by Steven).",
       "Spam protection is on."
     ],
-    "blockedBy": "Steven: a Resend account, RESEND_API_KEY and CONTACT_TO set in Vercel, then a test message checked in his inbox.",
+    "blockedBy": "Steven: a Google app password for his Gmail, SMTP_USER and SMTP_PASSWORD set in Vercel (D-015), then a test message checked in his inbox.",
     "e2e": "e2e/contact.spec.ts"
   },
   {
