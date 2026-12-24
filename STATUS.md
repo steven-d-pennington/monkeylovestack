@@ -4,18 +4,19 @@ The one place that says where this project stands. Update the handoff block at t
 
 ## Handoff
 
-- **Stage:** 08 Launch (Gate 3). Steven signed off on 2026-12-23 (D-013). The launch pull request from `claude/launch-calling-card` into `main` waits on his merge.
-- **Current state:** `/` is the Calling card page with the particle cloud, floating cards, sticky services story and the agents callout. `launched: true`. Contact is Calendly only.
-- **Last successful command:** typecheck, lint, vitest (12) and `npx playwright test` (40 passed, 2 skipped). `check:factory` fails only on the four after-merge items in `docs/launch-checklist.md`, which cannot be ticked before the merge.
-- **Next safe action:** After Steven merges: `npm run verify:deploy`, browser tests against www, signed-out checks, tag `v1.0.0`, tick the after-merge items in a follow-up pull request. Then F-003 (project form with Resend and Turnstile).
-- **Blockers:** Steven's merge.
+- **Stage:** 09 Live. Launched 2026-12-23: PR 3 squash-merged into `main` (`6c767d5`), and www.monkeylovestack.com serves it.
+- **Current state:** One page: Calling card with the particle cloud, floating cards, sticky services story, the agents callout, the work (Grandma Cat's CannaSecond, Nugget, Violytic, an arcade collage) and Calendly "Book a call".
+- **Last successful command:** typecheck, lint, vitest (12), `npx playwright test` (40 passed, 2 skipped) on the launch branch; live `/version.json` shows `6c767d5`.
+- **In progress:** contact form replacing Calendly (D-014) on branch `claude/contact-form`. It sends through Steven's Gmail with an app password, like Grandma Cat's site (D-015). It needs `SMTP_USER` and `SMTP_PASSWORD` in Vercel, then a test message.
+- **Next safe action:** Run the browser tests against www from a machine that can reach it, then tag `v1.0.0`. Then more use case examples (Steven, 2026-12-23: "We might want to think about putting some more use case examples").
+- **Blockers:** None. Cloud sessions can't reach the live domain (network policy), so the live browser tests need a local run.
 
 ## Addresses
 
 | What | Address |
 |---|---|
 | Review (not indexed; Vercel preview of the `redesign` branch, Vercel login needed) | https://monkeylovestack.spennington.dev |
-| Production (old site until Gate 3) | https://www.monkeylovestack.com |
+| Production (live since 2026-12-23) | https://www.monkeylovestack.com |
 
 ## Waiting on the client
 
@@ -27,8 +28,8 @@ The one place that says where this project stands. Update the handoff block at t
 
 | What | Why | Since |
 |---|---|---|
+| A Google app password, then `SMTP_USER` and `SMTP_PASSWORD` in Vercel (Production and Preview) | The contact form can't send without them (D-015) | 2026-12-23 |
 | A photo of Steven for the About section | Round placeholder in the About section | 2026-11-29 |
-| Merge the launch pull request | Production deploys from `main` | 2026-12-23 |
 | Local search: name a city or region you serve, or stay remote-only (default) | A named area plus a Google Business Profile is the biggest lever for "near me" searches (D-006, `docs/seo.md`) | 2026-11-29 |
 | | |
 

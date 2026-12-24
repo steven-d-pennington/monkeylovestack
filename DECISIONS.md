@@ -2,11 +2,23 @@
 
 Newest first. Who decided, when, in whose words, what changed, and what was deliberately not done. Never rewrite a closed decision: add a new one that supersedes it. Open questions for the client live in `STATUS.md`.
 
+## D-015 Contact form sends through Gmail, like Grandma Cat's site (2026-12-24)
+
+- **Steven, 2026-12-24:** "Can we set it up the same way we set up Grandma Cat's form? I don't think we're going to resend or anything for that."
+- **Decision (Claude):** Resend is dropped (this replaces D-014's sending choice and the factory default in `.factory/playbook/tools.md`). The form sends from Steven's own Gmail to itself over SMTP with a Google app password, the same small Node `tls` client Grandma Cat's site uses (`apps/site/api/_lib/smtp.js` there), ported to `src/lib/smtp.ts`. No email service and no new dependency. Vercel holds `SMTP_USER` and `SMTP_PASSWORD` (optionally `CONTACT_TO`); the repo never does. Replies go to the sender through `Reply-To`.
+- **2026-12-24, Steven:** reuse Grandma Cat's app password. He added it in Vercel as `ORDER_SMTP_USER` and `ORDER_SMTP_PASSWORD` (her names). The password is a Sensitive variable, which Vercel can't rename, so the site reads either name, `SMTP_*` first (`smtpSettings` in `src/lib/smtp.ts`). `CONTACT_TO` is set to Steven's Gmail so messages reach him whichever account sends.
+- **Tests:** a local SMTP stand-in (`e2e/mock-smtp.mjs`) over plain TCP; the client refuses plain SMTP to any host but this machine.
+
 ## Open
 
 *None.*
 
 ## Closed
+
+### D-014: A contact form that emails Steven replaces Calendly (2026-12-23)
+- **Asked by:** Steven, after launch: "I really want to take off that Calendly invite thing. It's outdated. Can we just put a contact me form up there that sends to my Gmail account?" He asked for the kind of project, a brief description if they want, and contact information.
+- **Decision (Claude):** Calendly is gone from the site, and F-004 (optional call) is cut. The form is a Next.js server action that sends through Resend's API with `fetch`, no new dependency. It uses Resend's shared sender `onboarding@resend.dev`, which may only send to the account owner's address. That's exactly this use, and it needs no DNS change. Steven's address and the key live in Vercel (`CONTACT_TO`, `RESEND_API_KEY`), never in the public repo. Spam protection is a hidden field plus a minimum fill time. Bots get a fake "sent" and nothing is emailed. Turnstile can come later if spam gets through.
+- **Tests:** browser tests send to a local stand-in for Resend (`e2e/mock-resend.mjs`), never to the real service, and skip sending when pointed at a deployed address.
 
 ### D-013: Gate 3, launch sign-off (2026-12-23)
 - **Decided by:** Steven, on the card "Is this version ready to go live today?": "Yes, set it up to go live". This covers the preview at commit 2dadfe9, including the agents callout wording (D-012).

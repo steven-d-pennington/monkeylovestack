@@ -10,10 +10,10 @@ For Steven, who is the client for his own site. Plain steps; no code needed.
 
 ## What the site does today
 
-- One page, www.monkeylovestack.com. Contact is the "Book a call" button, which opens your Calendly.
-- No form, no email sending and no stored data, so nothing to look after there.
+- One page, www.monkeylovestack.com. The contact form at the bottom emails you from your own Gmail, to your Gmail, the same way Grandma Cat's site does. Hit Reply to answer the person directly, when they gave an email.
+- Nothing is stored on the site. If messages stop arriving, the app password was probably revoked (changing your Google password does that): make a new one and update `SMTP_PASSWORD` in Vercel.
 - Vercel Analytics shows visits in the Vercel dashboard.
 
 ## Coming next (after launch)
 
-- The project form that emails you (needs a Resend account and a sending domain), pages for each project, and notes. See `docs/features.json`.
+- Pages for each project and notes. See `docs/features.json`.

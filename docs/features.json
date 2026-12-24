@@ -23,24 +23,27 @@
   },
   {
     "id": "F-003",
-    "title": "Project form",
-    "status": "todo",
+    "title": "Contact form",
+    "status": "blocked",
     "acceptance": [
-      "The form asks for a name, a way to reach them (email or phone) and a short description.",
+      "The form asks for a name, a way to reach them (email or phone), the kind of project and an optional description.",
       "Sending with a missing field shows which one.",
       "A sent form shows a confirmation only after the email service confirms.",
       "A test message arrives in Steven's inbox (checked by Steven).",
       "Spam protection is on."
-    ]
+    ],
+    "blockedBy": "Steven: a Google app password for his Gmail, SMTP_USER and SMTP_PASSWORD set in Vercel (D-015), then a test message checked in his inbox.",
+    "e2e": "e2e/contact.spec.ts"
   },
   {
     "id": "F-004",
     "title": "Optional call",
-    "status": "todo",
+    "status": "cut",
     "acceptance": [
       "After the form is sent, the confirmation offers a link to book a call.",
       "The link opens Steven's Calendly page."
-    ]
+    ],
+    "note": "Steven, 2026-12-23: take the Calendly invite off, it's outdated (D-014)."
   },
   {
     "id": "F-005",
