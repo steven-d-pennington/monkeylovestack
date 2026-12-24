@@ -6,7 +6,7 @@ import {
   type ContactData,
   type ContactField,
 } from "@/lib/contact";
-import { composeMail, sendMail } from "@/lib/smtp";
+import { composeMail, sendMail, smtpSettings } from "@/lib/smtp";
 
 export type ContactState = {
   status: "idle" | "sent" | "error";
@@ -40,25 +40,18 @@ export async function sendContact(
   // Quietly accept what looks like a bot, so it learns nothing, and send nothing.
   if (check.spam) return { status: "sent", name: check.data.name };
 
-  const user = process.env.SMTP_USER;
-  const pass = process.env.SMTP_PASSWORD;
-  if (!user || !pass) {
+  const smtp = smtpSettings(process.env);
+  if (!smtp) {
     console.error("contact form: SMTP_USER or SMTP_PASSWORD is not set");
     return { status: "error", values: check.data, message: FAILED };
   }
-  const to = process.env.CONTACT_TO || user;
-  const host = process.env.SMTP_HOST || "smtp.gmail.com";
+  const { user, to } = smtp;
 
   const email = contactEmail(check.data);
   try {
     await sendMail({
-      host,
-      port: Number(process.env.SMTP_PORT || 465),
-      plain: process.env.SMTP_PLAIN === "1",
-      user,
-      pass,
+      ...smtp,
       from: user,
-      to,
       message: composeMail({
         from: user,
         fromName: "Monkey LoveStack website",

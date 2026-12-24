@@ -6,6 +6,7 @@ Newest first. Who decided, when, in whose words, what changed, and what was deli
 
 - **Steven, 2026-12-24:** "Can we set it up the same way we set up Grandma Cat's form? I don't think we're going to resend or anything for that."
 - **Decision (Claude):** Resend is dropped (this replaces D-014's sending choice and the factory default in `.factory/playbook/tools.md`). The form sends from Steven's own Gmail to itself over SMTP with a Google app password, the same small Node `tls` client Grandma Cat's site uses (`apps/site/api/_lib/smtp.js` there), ported to `src/lib/smtp.ts`. No email service and no new dependency. Vercel holds `SMTP_USER` and `SMTP_PASSWORD` (optionally `CONTACT_TO`); the repo never does. Replies go to the sender through `Reply-To`.
+- **2026-12-24, Steven:** reuse Grandma Cat's app password. He added it in Vercel as `ORDER_SMTP_USER` and `ORDER_SMTP_PASSWORD` (her names). The password is a Sensitive variable, which Vercel can't rename, so the site reads either name, `SMTP_*` first (`smtpSettings` in `src/lib/smtp.ts`). `CONTACT_TO` is set to Steven's Gmail so messages reach him whichever account sends.
 - **Tests:** a local SMTP stand-in (`e2e/mock-smtp.mjs`) over plain TCP; the client refuses plain SMTP to any host but this machine.
 
 ## Open

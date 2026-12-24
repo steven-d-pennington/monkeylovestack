@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { composeMail, sendMail } from "../../src/lib/smtp";
+import { composeMail, sendMail, smtpSettings } from "../../src/lib/smtp";
 
 describe("composeMail", () => {
   const message = composeMail({
@@ -47,5 +47,46 @@ describe("sendMail", () => {
         message: "",
       }),
     ).rejects.toThrow(/only for a local test server/);
+  });
+});
+
+describe("smtpSettings", () => {
+  it("is off until both the account and the password are set", () => {
+    expect(smtpSettings({})).toBeNull();
+    expect(smtpSettings({ SMTP_USER: "a@example.com" })).toBeNull();
+  });
+
+  it("defaults to Gmail on 465 and sends to the account itself", () => {
+    expect(
+      smtpSettings({ SMTP_USER: "a@example.com", SMTP_PASSWORD: "x" }),
+    ).toEqual({
+      user: "a@example.com",
+      pass: "x",
+      to: "a@example.com",
+      host: "smtp.gmail.com",
+      port: 465,
+      plain: false,
+    });
+  });
+
+  it("accepts Grandma Cat's ORDER_SMTP_* names, and CONTACT_TO wins for the inbox", () => {
+    const smtp = smtpSettings({
+      ORDER_SMTP_USER: "sender@example.com",
+      ORDER_SMTP_PASSWORD: "x",
+      CONTACT_TO: "steven@example.com",
+    });
+    expect(smtp?.user).toBe("sender@example.com");
+    expect(smtp?.to).toBe("steven@example.com");
+  });
+
+  it("prefers the SMTP_* names when both are set", () => {
+    expect(
+      smtpSettings({
+        SMTP_USER: "new@example.com",
+        SMTP_PASSWORD: "new",
+        ORDER_SMTP_USER: "old@example.com",
+        ORDER_SMTP_PASSWORD: "old",
+      })?.pass,
+    ).toBe("new");
   });
 });

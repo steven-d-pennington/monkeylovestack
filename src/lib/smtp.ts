@@ -20,6 +20,25 @@ export type SmtpOptions = {
   timeout?: number;
 };
 
+/**
+ * Mail settings from the environment. The ORDER_SMTP_* names are Grandma Cat's; Steven
+ * reused that account here, and a Sensitive Vercel variable can't be renamed, so both
+ * names work (D-015).
+ */
+export function smtpSettings(env: Record<string, string | undefined>) {
+  const user = env.SMTP_USER || env.ORDER_SMTP_USER;
+  const pass = env.SMTP_PASSWORD || env.ORDER_SMTP_PASSWORD;
+  if (!user || !pass) return null;
+  return {
+    user,
+    pass,
+    to: env.CONTACT_TO || user,
+    host: env.SMTP_HOST || "smtp.gmail.com",
+    port: Number(env.SMTP_PORT || 465),
+    plain: env.SMTP_PLAIN === "1",
+  };
+}
+
 const LOCAL = new Set(["127.0.0.1", "localhost", "::1"]);
 
 export function sendMail({
