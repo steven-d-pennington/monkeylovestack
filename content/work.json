@@ -8,7 +8,23 @@
     "address": "grandmacatextracts.com",
     "image": "/work/canna-second.webp",
     "pending": "",
-    "alt": "The CannaSecond opening screen: a clock face with Grandma Cat's drop logo, the show's title with Grandma Cat, \"Quick cannabis information in a rapidly changing world\" and a Step inside button."
+    "alt": "The CannaSecond opening screen: a clock face with Grandma Cat's drop logo, the show's title with Grandma Cat, \"Quick cannabis information in a rapidly changing world\" and a Step inside button.",
+    "pageTitle": "Grandma Cat's Extracts and CannaSecond",
+    "summary": "How I built Grandma Cat's online home: her extracts, her story, a science library, CannaSecond's news show and newsletter, and a desk she runs herself.",
+    "story": [
+      "Grandma Cat runs a family extracts business, and she hosts CannaSecond, a short cannabis news show with a newsletter. She wanted one home online for all of it, one that feels like her rather than a template.",
+      "I built a site that tells her story, shows her extracts, keeps a science library she curates, and carries every CannaSecond episode. It works well on a phone, because that is where most of her visitors find her.",
+      "She doesn't have to call me to change things. She updates her own products, prices and pictures from a desk I built for her, and every morning an AI reads her news sources and emails her a short digest before breakfast."
+    ],
+    "built": [
+      "A warm, phone-first website for the business and its story",
+      "Show pages and a newsletter for CannaSecond",
+      "A science library she curates herself",
+      "A desk where she changes products, prices and pictures on her own",
+      "A morning news digest written by AI and emailed to her",
+      "A consultation request form that lands in her inbox"
+    ],
+    "tools": "A fast site on Vercel, a desk for her own updates, email through her own Gmail, and AI for the morning digest."
   },
   {
     "slug": "nugget",
@@ -19,7 +35,22 @@
     "address": "nuggetminer.com",
     "image": "/work/nugget.webp",
     "pending": "",
-    "alt": "Nugget's capture screen: the headline \"What's on your mind?\", a glowing gold Record button, and an example ramble turned into two ideas and a next step."
+    "alt": "Nugget's capture screen: the headline \"What's on your mind?\", a glowing gold Record button, and an example ramble turned into two ideas and a next step.",
+    "pageTitle": "Nugget: a voice idea capture app",
+    "summary": "Nugget is a voice capture app I built: talk through a ramble and it pulls out separate ideas and next steps you can review, search and export.",
+    "story": [
+      "Good ideas show up while you're walking, driving or between tasks, and they end up buried in long voice notes. Finding the actual projects and next steps in a ramble later is slow.",
+      "Nugget fixes that. You tap record and talk, or paste some text. Nugget transcribes it, uses AI to split it into separate ideas, and asks you to check them before anything is saved. Confirmed ideas are editable, searchable and exportable.",
+      "It installs on a phone like an app, keeps working offline, and stores your captures on your own device until you choose to process them."
+    ],
+    "built": [
+      "One-tap recording, with pasted text as a fallback",
+      "AI that turns one ramble into separate ideas and suggested next steps",
+      "A review step, so nothing lands in your library without your OK",
+      "Search, filters, tags and Markdown or JSON export",
+      "An installable phone app that works offline, with light and dark themes"
+    ],
+    "tools": "Next.js on Vercel, browser storage for captures, Whisper for transcription and a GPT model for organizing ideas."
   },
   {
     "slug": "violytic",
@@ -30,7 +61,23 @@
     "address": "violytic.app",
     "image": "/work/violytic.webp",
     "pending": "",
-    "alt": "Violytic's health calendar for November, each day colour-coded by how the person felt, beside one day's scores, meals and medication (made-up demo data)."
+    "alt": "Violytic's health calendar for November, each day colour-coded by how the person felt, beside one day's scores, meals and medication (made-up demo data).",
+    "pageTitle": "Violytic: a private health tracking app",
+    "summary": "Violytic is a private symptom tracker I built for people with chronic conditions. It works offline, on the web and on phones, and keeps records on the device.",
+    "story": [
+      "People living with a chronic skin condition need to track sensitive details, sometimes including photos, and share the patterns with their doctor. Most trackers send all of that to someone else's server.",
+      "Violytic keeps health records in the browser on the person's own device, encrypted. It works offline as an installable app on the web and on phones, so logging a bad day takes seconds wherever you are.",
+      "Over time it helps people spot what makes things better or worse, and it produces a report they can take to their appointment. The screenshot here uses made-up demo data."
+    ],
+    "built": [
+      "Quick daily check-ins and a body map for where symptoms are",
+      "Photo records encrypted on the device",
+      "Voice logging: speak naturally and it files the entry",
+      "Symptom, trigger and food tracking with pattern finding",
+      "PDF reports to share with a doctor",
+      "An offline-first app for web and phones"
+    ],
+    "tools": "Next.js and React, IndexedDB with on-device encryption, Supabase for sign-in, and optional AI for voice logging."
   },
   {
     "slug": "arcade",
@@ -41,6 +88,20 @@
     "address": "arcade.monkeylovestack.com",
     "image": "/work/arcade-collage.webp",
     "pending": "",
-    "alt": "Four Monkey Arcade games: Stack swinging through a jungle with the troop hanging on, Stack in a squirrel suit diving toward a ring above a river, a hover racer speeding through a neon city, and a cheese hero loaded in a slingshot beside a lake."
+    "alt": "Four Monkey Arcade games: Stack swinging through a jungle with the troop hanging on, Stack in a squirrel suit diving toward a ring above a river, a hover racer speeding through a neon city, and a cheese hero loaded in a slingshot beside a lake.",
+    "pageTitle": "Monkey Arcade: browser games starring Stack",
+    "summary": "Monkey Arcade is my own collection of free browser games starring Stack the monkey: LoveSwing, LoveFly, LoveDrift, Angry Curds and more. No download needed.",
+    "story": [
+      "Monkey Arcade is where I play. It's a home for the browser games I make, most of them starring Stack, the monkey in my logo, and his troop.",
+      "Every game runs right in the browser with nothing to install. The arcade itself is a light, fast page with a themed page for each game, its story and its controls.",
+      "It's also my test bench. 3D scenes, physics and game feel are good practice for the moments on a business site that need to feel alive."
+    ],
+    "built": [
+      "A responsive arcade home with a page for each game",
+      "Monkey LoveSwing, Monkey LoveFly, Monkey LoveDrift and Angry Curds",
+      "3D worlds and physics that run in the browser",
+      "Cookie-free visitor counts"
+    ],
+    "tools": "Plain HTML and JavaScript for the arcade, three.js for the 3D games, hosted on Vercel."
   }
 ]

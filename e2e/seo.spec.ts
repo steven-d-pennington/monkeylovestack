@@ -65,3 +65,24 @@ test("the retired /workflows page redirects permanently to the home page", async
   expect([301, 308]).toContain(response.status());
   expect(new URL(response.headers()["location"], "http://x").pathname).toBe("/");
 });
+
+test("every shown project has its own page, linked from the home page and the work page", async ({ page }) => {
+  const work: { slug: string; title: string; pending: string }[] = JSON.parse(
+    (await import("node:fs")).readFileSync("content/work.json", "utf8"),
+  );
+  const shown = work.filter((item) => !item.pending);
+  for (const from of ["/", "/work"]) {
+    await page.goto(from);
+    for (const item of shown) {
+      await expect(page.locator(`a[href="/work/${item.slug}"]`).first(), `${from} links to ${item.slug}`).toBeAttached();
+    }
+  }
+  for (const item of shown) {
+    await page.goto(`/work/${item.slug}`);
+    await expect(page.locator("h1")).toHaveText(item.title);
+    const types = await page
+      .locator('script[type="application/ld+json"]')
+      .evaluateAll((nodes) => nodes.map((node) => JSON.parse(node.textContent ?? "{}")["@type"]));
+    expect(types).toEqual(expect.arrayContaining(["CreativeWork", "BreadcrumbList"]));
+  }
+});

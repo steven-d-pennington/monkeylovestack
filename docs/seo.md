@@ -16,10 +16,13 @@ How this site gets found. Covers brief feature F-008 plus the light keyword and 
 | Per-page metadata | `pageMetadata({ path, title, description })` | Every page exports it. It sets the page's own canonical so no page points at another. |
 | Share image | `src/app/opengraph-image.tsx` | 1200x630, mark in Fredoka (bundled in `src/assets/fonts/`, no network at build), colors read from `tokens.css` `:root`. `pageMetadata()` names it on every page, because a page that sets its own `openGraph` stops inheriting it. |
 | Icons | `src/app/icon.tsx`, `src/app/apple-icon.tsx`, `src/app/favicon.ico` | The circuit heart (F-005). The .ico is for clients that ask for `/favicon.ico` directly. |
-| Structured data | `src/components/seo/JsonLd.tsx`, rendered in the layout | Organization + Person + WebSite. Not ProfessionalService: Google requires an address for LocalBusiness types. Never add an address, phone, rating or review Steven has not supplied (unit test). Add `sameAs` profile links once he confirms them. |
+| Structured data | `src/components/seo/JsonLd.tsx`, rendered in the layout | Organization + Person + WebSite. Services come from `content/site.json` offers. Person `sameAs` lists `ownerProfiles` in `src/lib/seo.ts` (GitHub; add LinkedIn when Steven gives the address). Not ProfessionalService: Google requires an address for LocalBusiness types. Never add an address, phone, rating or review Steven has not supplied (unit test). |
 | Sitemap | `src/app/sitemap.ts` from `sitePages` | Add every public page to `sitePages` and to `e2e/routes.ts` in the same PR. Google ignores changefreq and priority; give `lastModified` only when the date is real. |
 | Robots and noindex | `src/lib/indexable.ts`, used by `src/app/robots.ts`, the layout's `robots` and the `X-Robots-Tag` header in `next.config.ts` | Noindex until `factory.json` `launched` is true, and on every non-production Vercel deployment after (previews, the review address). Before launch robots.txt also disallows everything (factory contract). After launch, previews allow crawling so crawlers can see the noindex; a Disallow would hide it. Production `*.vercel.app` addresses redirect to www. |
 | `/workflows` | `next.config.ts` | 301 to `/` so the old page's links are kept. |
+| Project pages | `src/app/work/page.tsx`, `src/app/work/[slug]/page.tsx`, copy in `content/work.json` (`pageTitle`, `summary`, `story`, `built`, `tools`) | One page per shown project (not `pending`), each with CreativeWork and BreadcrumbList data, linked from the home page cards ("How I built it") and `/work`. Added to the sitemap and browser tests automatically. |
+| Search Console | Steven's Google account | Domain property verified by the `google-site-verification` TXT record in Cloudflare (since July 2025). Submit `/sitemap.xml` there once; Google re-reads it. |
+| Fonts | `src/app/layout.tsx` | Only fonts the live theme uses are preloaded (speed). |
 
 ## Checklist for every new page
 

@@ -1,5 +1,6 @@
 import factory from "../../factory.json";
 import { isIndexable } from "./indexable";
+import { publishedWork } from "./site";
 
 /**
  * Search and sharing basics in one place: the canonical address, the default
@@ -12,6 +13,9 @@ export const siteUrl = factory.deploy.production.replace(/\/$/, "");
 
 export const brandName = factory.client.name;
 export const ownerName = "Steven Pennington";
+
+/** Public profiles that are Steven's, for structured data (sameAs). Add LinkedIn once he gives the address. */
+export const ownerProfiles = ["https://github.com/steven-d-pennington"];
 
 /** Under 60 characters so it is not cut off in results. */
 export const defaultTitle = `${brandName}: websites and online stores`;
@@ -41,7 +45,11 @@ export type SitePage = {
  * Every public page the sitemap lists. Add each new page here when it is built
  * (and to e2e/routes.ts). Pre-launch pages (/review, /directions) never go here.
  */
-export const sitePages: SitePage[] = [{ path: "/" }];
+export const sitePages: SitePage[] = [
+  { path: "/" },
+  { path: "/work" },
+  ...publishedWork.map((item) => ({ path: `/work/${item.slug}` })),
+];
 
 /**
  * Metadata for one page: its own title, description and canonical address.

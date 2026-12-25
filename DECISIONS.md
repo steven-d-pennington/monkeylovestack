@@ -2,6 +2,12 @@
 
 Newest first. Who decided, when, in whose words, what changed, and what was deliberately not done. Never rewrite a closed decision: add a new one that supersedes it. Open questions for the client live in `STATUS.md`.
 
+## D-017 A page per project for search (2026-12-25)
+
+- **Decided by:** Claude, after Steven asked for SEO as the next piece of work ("SEO is the next thing, I think. For sure.").
+- **Decision:** The live site was one URL, so it could only ever rank for one thing. `/work` and `/work/<slug>` now give each shown project its own page with its own title, description and structured data, drafted in Steven's voice from each repo's README and the existing site copy (draft for his edits). Copy lives in `content/work.json`, not a `content/work/` folder as F-002 imagined, so F-002 stays `todo` until its wording is settled. Fraunces (unused Front porch font) dropped and Nunito no longer preloaded.
+- **Not done:** no claims beyond the READMEs and approved site copy; no medical claims for Violytic; no LinkedIn link until Steven gives the address; local search still waits on his answer.
+
 ## D-016 Use case examples as a tabbed Ideas section (2026-12-25)
 
 - **Steven, 2026-12-23:** "We might want to think about putting some more use case examples and stuff up there." On 2026-12-24 he said yes to drafting them.
