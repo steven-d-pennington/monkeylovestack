@@ -1,4 +1,5 @@
-import { absoluteUrl, brandName, defaultDescription, ownerName, siteUrl } from "@/lib/seo";
+import { absoluteUrl, brandName, defaultDescription, ownerName, ownerProfiles, siteUrl } from "@/lib/seo";
+import { site } from "@/lib/site";
 
 /**
  * Structured data for search engines: who the studio is, who runs it, and what
@@ -26,11 +27,11 @@ export function siteStructuredData() {
         hasOfferCatalog: {
           "@type": "OfferCatalog",
           name: "Services",
-          itemListElement: [
-            { "@type": "Offer", itemOffered: { "@type": "Service", name: "Websites for small businesses" } },
-            { "@type": "Offer", itemOffered: { "@type": "Service", name: "Custom web and mobile apps" } },
-            { "@type": "Offer", itemOffered: { "@type": "Service", name: "AI setup and AI as a service" } },
-          ],
+          // The services as the home page names them (content/site.json), so the two never drift.
+          itemListElement: site.offers.map((offer) => ({
+            "@type": "Offer",
+            itemOffered: { "@type": "Service", name: offer.title, description: offer.body },
+          })),
         },
       },
       {
@@ -40,6 +41,7 @@ export function siteStructuredData() {
         jobTitle: "Web and app developer",
         worksFor: { "@id": org },
         url: absoluteUrl("/"),
+        sameAs: ownerProfiles,
       },
       {
         "@type": "WebSite",

@@ -53,3 +53,22 @@ test("share image colors come from the token file", () => {
   expect(css).toContain(`--t-brand-navy: ${rootToken("brand-navy")};`);
   expect(() => rootToken("does-not-exist")).toThrow();
 });
+
+test("the sitemap lists the work page and one page per shown project", async () => {
+  const { publishedWork } = await import("@/lib/site");
+  const paths = sitePages.map((page) => page.path);
+  expect(paths).toContain("/work");
+  for (const item of publishedWork) expect(paths).toContain(`/work/${item.slug}`);
+});
+
+test("project pages have search-ready titles and descriptions, with no banned words", async () => {
+  const { publishedWork } = await import("@/lib/site");
+  for (const item of publishedWork) {
+    expect(`${item.pageTitle} | Monkey LoveStack`.length, item.slug).toBeLessThanOrEqual(65);
+    expect(item.summary.length, item.slug).toBeGreaterThanOrEqual(120);
+    expect(item.summary.length, item.slug).toBeLessThanOrEqual(160);
+    const text = JSON.stringify(item);
+    expect(text).not.toContain("\u2014");
+    expect(text.toLowerCase()).not.toContain("enterprise");
+  }
+});

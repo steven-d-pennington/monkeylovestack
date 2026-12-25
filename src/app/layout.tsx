@@ -1,17 +1,16 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Fraunces, Fredoka, Nunito, Plus_Jakarta_Sans } from "next/font/google";
+import { Fredoka, Nunito, Plus_Jakarta_Sans } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { JsonLd, siteStructuredData } from "@/components/seo/JsonLd";
 import { brandName, defaultDescription, defaultTitle, indexable, ownerName, siteUrl } from "@/lib/seo";
 import "./globals.css";
 
-// Clubhouse type: Fredoka for headings and the mark, Nunito for reading.
+// Fredoka draws the wordmark. Nunito is only the fallback body font outside a theme, so it is not preloaded.
+// Plus Jakarta Sans is the Calling card theme's type. (Fraunces, the unused Front porch font, was dropped for speed.)
 const fredoka = Fredoka({ subsets: ["latin"], variable: "--font-fredoka", display: "swap" });
-const nunito = Nunito({ subsets: ["latin"], variable: "--font-nunito", display: "swap" });
-// Design system v1 themes: Fraunces for Front porch headings, Plus Jakarta Sans for Calling card.
-const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", display: "swap" });
+const nunito = Nunito({ subsets: ["latin"], variable: "--font-nunito", display: "swap", preload: false });
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "swap" });
 
 // Vercel serves the analytics scripts; anywhere else (local builds, tests) they would 404.
@@ -40,7 +39,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
-      className={`h-full antialiased ${fredoka.variable} ${nunito.variable} ${fraunces.variable} ${jakarta.variable}`}
+      className={`h-full antialiased ${fredoka.variable} ${nunito.variable} ${jakarta.variable}`}
     >
       <body className="flex min-h-full flex-col bg-canvas font-body text-ink">
         <JsonLd data={siteStructuredData()} />

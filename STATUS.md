@@ -7,7 +7,7 @@ The one place that says where this project stands. Update the handoff block at t
 - **Stage:** 09 Live. Launched 2026-12-23: PR 3 squash-merged into `main` (`6c767d5`), and www.monkeylovestack.com serves it.
 - **Current state:** One page: Calling card with the particle cloud, floating cards, sticky services story, the agents callout, the work (Grandma Cat's CannaSecond, Nugget, Violytic, an arcade collage) and a contact form that emails Steven's Gmail (D-015, live 2026-12-24, test message confirmed).
 - **Last successful command:** typecheck, lint, vitest (12), `npx playwright test` (40 passed, 2 skipped) on the launch branch; live `/version.json` shows `6c767d5`.
-- **In progress:** use case examples (F-010, D-016), PR 6: approved by Steven, waiting on his merge.
+- **In progress:** SEO round 2 (D-017, branch `claude/seo-round-2`): a page per project at `/work/<slug>` and a `/work` page. Use case examples (PR 6) merged 2026-12-25.
 - **Next safe action:** Run the browser tests against www from a machine that can reach it, then tag `v1.0.0`.
 - **Blockers:** None. Cloud sessions can't reach the live domain (network policy), so the live browser tests need a local run.
 

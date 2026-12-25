@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { DraftNotice } from "@/components/DraftNotice";
 import { WorkShot } from "@/components/WorkShot";
 import { prelaunchOnly, site, work } from "@/lib/site";
@@ -25,25 +26,25 @@ export function Header() {
       <div className="ds-progress" aria-hidden="true" />
       <header className="ds-header">
         <div className="ds-container flex items-center justify-between gap-4 py-2.5">
-          <a href="#top" className="inline-flex min-h-11 items-center">
+          <Link href="/" className="inline-flex min-h-11 items-center">
             <Logo size="sm" />
-          </a>
+          </Link>
           <nav aria-label="Main" className="flex items-center gap-1">
-            <a href="#services" className="ds-nav-link hidden md:inline-flex">
+            <Link href="/#services" className="ds-nav-link hidden md:inline-flex">
               What I build
-            </a>
-            <a href="#ideas" className="ds-nav-link hidden md:inline-flex">
+            </Link>
+            <Link href="/#ideas" className="ds-nav-link hidden md:inline-flex">
               Ideas
-            </a>
-            <a href="#work" className="ds-nav-link hidden md:inline-flex">
+            </Link>
+            <Link href="/work" className="ds-nav-link hidden md:inline-flex">
               Work
-            </a>
-            <a href="#how" className="ds-nav-link hidden md:inline-flex">
+            </Link>
+            <Link href="/#how" className="ds-nav-link hidden md:inline-flex">
               How it works
-            </a>
-            <a href="#contact" className="ds-btn ds-btn-primary ds-btn-sm ml-2">
+            </Link>
+            <Link href="/#contact" className="ds-btn ds-btn-primary ds-btn-sm ml-2">
               Say hello
-            </a>
+            </Link>
           </nav>
         </div>
       </header>
@@ -178,12 +179,20 @@ export function Work() {
                 </p>
                 <h3 className="ds-h3 mt-1">{item.title}</h3>
                 <p className="ds-body mt-1">{item.blurb}</p>
-                {item.url ? (
-                  <a href={item.url} className="ds-link">
-                    Visit {item.address}
-                    <span className="sr-only"> ({item.title})</span>
-                  </a>
-                ) : null}
+                <div className="flex flex-wrap gap-x-6">
+                  {item.pending ? null : (
+                    <Link href={`/work/${item.slug}`} className="ds-link">
+                      How I built it
+                      <span className="sr-only"> ({item.title})</span>
+                    </Link>
+                  )}
+                  {item.url ? (
+                    <a href={item.url} className="ds-link">
+                      Visit {item.address}
+                      <span className="sr-only"> ({item.title})</span>
+                    </a>
+                  ) : null}
+                </div>
               </div>
             </li>
           ))}
@@ -241,7 +250,8 @@ export function Footer() {
           <p className="ds-footer-muted mt-3">{copy.footerLine}</p>
         </div>
         <div className="flex flex-wrap gap-x-6">
-          <a href="#contact">Contact</a>
+          <Link href="/#contact">Contact</Link>
+          <Link href="/work">Work</Link>
           <a href="https://arcade.monkeylovestack.com">Monkey Arcade</a>
         </div>
       </div>
