@@ -32,6 +32,9 @@ export function Header() {
             <a href="#services" className="ds-nav-link hidden md:inline-flex">
               What I build
             </a>
+            <a href="#ideas" className="ds-nav-link hidden md:inline-flex">
+              Ideas
+            </a>
             <a href="#work" className="ds-nav-link hidden md:inline-flex">
               Work
             </a>

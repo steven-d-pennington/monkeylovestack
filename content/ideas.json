@@ -1,0 +1,89 @@
+{
+  "eyebrow": "Ideas",
+  "heading": "What could this look like for you?",
+  "lead": "A few things I could build for businesses like yours. They're ideas to get you thinking, not past clients. If yours isn't here, tell me about it anyway.",
+  "note": "Example layouts, not real clients.",
+  "ideas": [
+    {
+      "id": "bakery",
+      "chip": "Bakery or café",
+      "icon": "cake",
+      "title": "The neighborhood bakery",
+      "problem": "Holiday preorders come in by phone, text and sticky note, and somebody's pie always gets missed.",
+      "build": [
+        "A menu you update yourself, sold-out items included",
+        "Preorders with a pickup day and time, paid online or at the counter",
+        "One list each morning of what to bake and who's coming"
+      ],
+      "kind": "An online store"
+    },
+    {
+      "id": "salon",
+      "chip": "Salon or studio",
+      "icon": "scissors",
+      "title": "The busy studio",
+      "problem": "You're with a client, not on the phone, so bookings go to voicemail and no-shows cost you.",
+      "build": [
+        "Online booking that only shows the hours you actually work",
+        "Reminders by text or email, so fewer people forget",
+        "An optional deposit for the big appointments"
+      ],
+      "kind": "Bookings or forms"
+    },
+    {
+      "id": "trades",
+      "chip": "Trades",
+      "icon": "hammer",
+      "title": "The contractor with a full truck",
+      "problem": "Quote requests show up without the details you need, and your evenings go to calling people back.",
+      "build": [
+        "A quote form that asks the right questions and takes photos of the job",
+        "Every request in your inbox with the address and photos attached",
+        "A gallery of past jobs that does the selling for you"
+      ],
+      "kind": "Bookings or forms"
+    },
+    {
+      "id": "maker",
+      "chip": "Maker",
+      "icon": "heart",
+      "title": "The maker leaving the marketplace",
+      "problem": "Marketplace fees keep climbing, and your shop looks like everybody else's.",
+      "build": [
+        "Your own store with your name on it and a checkout that just works",
+        "Products, prices, stock and pictures you change yourself",
+        "A mailing list so your regulars hear about new things first"
+      ],
+      "proof": "Grandma Cat changes her own products, prices and pictures from a desk I built her.",
+      "kind": "An online store"
+    },
+    {
+      "id": "community",
+      "chip": "Club or nonprofit",
+      "icon": "people",
+      "title": "The group run by volunteers",
+      "problem": "Events live in a group chat, sign-ups on paper, and the newsletter waits on whoever has time.",
+      "build": [
+        "An events page with sign-ups that count heads for you",
+        "Donations or dues online",
+        "A newsletter anyone on the team can send"
+      ],
+      "proof": "Grandma Cat's site carries CannaSecond, her news show and newsletter.",
+      "kind": "A website"
+    },
+    {
+      "id": "team",
+      "chip": "Growing team",
+      "icon": "spark",
+      "title": "The office buried in busywork",
+      "problem": "The same emails, spreadsheets and copy and paste eat hours every week, and an old system nobody wants to touch holds it all together.",
+      "build": [
+        "Automations that move information between the tools you already use",
+        "An AI helper that drafts replies and summaries for a person to check",
+        "Old systems moved to the cloud carefully, with backups and monitoring"
+      ],
+      "proof": "Every morning an AI reads Grandma Cat's news sources and emails her a short digest before breakfast.",
+      "kind": "A web app, AI or automation"
+    }
+  ]
+}

@@ -24,7 +24,7 @@
   {
     "id": "F-003",
     "title": "Contact form",
-    "status": "blocked",
+    "status": "passing",
     "acceptance": [
       "The form asks for a name, a way to reach them (email or phone), the kind of project and an optional description.",
       "Sending with a missing field shows which one.",
@@ -32,8 +32,8 @@
       "A test message arrives in Steven's inbox (checked by Steven).",
       "Spam protection is on."
     ],
-    "blockedBy": "Steven: a Google app password for his Gmail, SMTP_USER and SMTP_PASSWORD set in Vercel (D-015), then a test message checked in his inbox.",
-    "e2e": "e2e/contact.spec.ts"
+    "e2e": "e2e/contact.spec.ts",
+    "note": "Steven confirmed the test message reached his Gmail (2026-12-24)."
   },
   {
     "id": "F-004",
@@ -95,5 +95,19 @@
     "acceptance": [
       "A short section in Steven's voice: who he is, how he works, that he quotes every job after a chat, and that he is open to a trade for the right project (wording for his approval)."
     ]
+  },
+  {
+    "id": "F-010",
+    "title": "Use case examples",
+    "status": "passing",
+    "acceptance": [
+      "A section shows example projects by kind of business (bakery, salon, trades, maker, club or nonprofit, growing team): the headache, three things Steven would build and an example screen.",
+      "It says plainly that these are ideas, not past clients; any real example names only work Steven has done.",
+      "Visitors switch ideas with tabs that work by mouse, touch and keyboard.",
+      "\"Talk to me about this\" picks the matching kind of project in the contact form.",
+      "No prices."
+    ],
+    "e2e": "e2e/ideas.spec.ts",
+    "note": "Steven approved 2026-12-24 (Pacific): \"we did the examples. I like those, so I think PR6 is good to merge\" (D-016)."
   }
 ]

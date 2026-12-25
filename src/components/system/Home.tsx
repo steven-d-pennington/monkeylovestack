@@ -3,6 +3,7 @@ import { site } from "@/lib/site";
 import { Background } from "./Background";
 import { Depth } from "./Depth";
 import { ExampleBooking, ExampleStore } from "./ExampleLayouts";
+import { Ideas } from "./Ideas";
 import {
   About,
   Contact,
@@ -68,6 +69,7 @@ export function HomeView() {
             </div>
           </div>
           <Services layout="story" />
+          <Ideas />
           <Statement />
           <Work />
           <Multiplied />
