@@ -14,8 +14,11 @@ export const siteUrl = factory.deploy.production.replace(/\/$/, "");
 export const brandName = factory.client.name;
 export const ownerName = "Steven Pennington";
 
-/** Public profiles that are Steven's, for structured data (sameAs). Add LinkedIn once he gives the address. */
-export const ownerProfiles = ["https://github.com/steven-d-pennington"];
+/** Public profiles that are Steven's, for structured data (sameAs). */
+export const ownerProfiles = [
+  "https://github.com/steven-d-pennington",
+  "https://www.linkedin.com/in/steve-d-pennington",
+];
 
 /** Under 60 characters so it is not cut off in results. */
 export const defaultTitle = `${brandName}: websites and online stores`;
