@@ -24,8 +24,8 @@ export default function WorkIndex() {
             <p className="ds-eyebrow">Work</p>
             <h1 className="ds-h2 mt-3">Websites and apps I&apos;ve built</h1>
             <p className="ds-lead mt-4 max-w-2xl">
-              From a family business&apos;s first website to apps people sign up for. Each one has a short story of what it needed and
-              what I built.
+              From a family business&apos;s first website to apps and games. Each one has a short story of what it needed and what I
+              built.
             </p>
             <ul className="mt-10 grid gap-10 md:grid-cols-2">
               {publishedWork.map((item) => (

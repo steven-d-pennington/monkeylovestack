@@ -6,6 +6,7 @@ Newest first. Who decided, when, in whose words, what changed, and what was deli
 
 - **Decided by:** Claude, after Steven asked for SEO as the next piece of work ("SEO is the next thing, I think. For sure.").
 - **Decision:** The live site was one URL, so it could only ever rank for one thing. `/work` and `/work/<slug>` now give each shown project its own page with its own title, description and structured data, drafted in Steven's voice from each repo's README and the existing site copy (draft for his edits). Copy lives in `content/work.json`, not a `content/work/` folder as F-002 imagined, so F-002 stays `todo` until its wording is settled. Fraunces (unused Front porch font) dropped and Nunito no longer preloaded.
+- **Review:** an independent Opus review checked every claim against the READMEs; unsupported lines were cut, and Nugget is now described as a "voice capture app" (its README says no account or payment is needed).
 - **Not done:** no claims beyond the READMEs and approved site copy; no medical claims for Violytic; no LinkedIn link until Steven gives the address; local search still waits on his answer.
 
 ## D-016 Use case examples as a tabbed Ideas section (2026-12-25)

@@ -27,7 +27,8 @@ export function projectData(item: Work) {
     genre: item.kind,
     url: absoluteUrl(`/work/${item.slug}`),
     ...(item.image ? { image: absoluteUrl(item.image) } : {}),
-    ...(item.url ? { sameAs: item.url } : {}),
+    // The live project this case study is about (not sameAs: the write-up and the product are different things).
+    ...(item.url ? { about: { "@type": "WebSite", name: item.title, url: item.url } } : {}),
     creator: { "@id": `${siteUrl}/#steven` },
     publisher: { "@id": `${siteUrl}/#studio` },
   };

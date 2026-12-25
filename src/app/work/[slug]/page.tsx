@@ -15,7 +15,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const item = workBySlug(slug);
   if (!item) return {};
-  return pageMetadata({ path: `/work/${item.slug}`, title: item.pageTitle, description: item.summary });
+  return pageMetadata({
+    path: `/work/${item.slug}`,
+    title: item.pageTitle,
+    description: item.summary,
+  });
 }
 
 export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -38,6 +42,10 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <article className="py-14 md:py-20">
           <div className="ds-container">
             <nav aria-label="Breadcrumb" className="text-sm text-muted">
+              <Link href="/" className="inline-flex min-h-11 items-center hover:underline">
+                Home
+              </Link>
+              <span aria-hidden="true"> / </span>
               <Link href="/work" className="inline-flex min-h-11 items-center hover:underline">
                 Work
               </Link>

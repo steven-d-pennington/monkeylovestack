@@ -13,7 +13,7 @@
     "summary": "How I built Grandma Cat's online home: her extracts, her story, a science library, CannaSecond's news show and newsletter, and a desk she runs herself.",
     "story": [
       "Grandma Cat runs a family extracts business, and she hosts CannaSecond, a short cannabis news show with a newsletter. She wanted one home online for all of it, one that feels like her rather than a template.",
-      "I built a site that tells her story, shows her extracts, keeps a science library she curates, and carries every CannaSecond episode. It works well on a phone, because that is where most of her visitors find her.",
+      "I built a site that tells her story, shows her extracts, keeps a science library she curates, and carries CannaSecond. It's built to read well on a phone.",
       "She doesn't have to call me to change things. She updates her own products, prices and pictures from a desk I built for her, and every morning an AI reads her news sources and emails her a short digest before breakfast."
     ],
     "built": [
@@ -21,16 +21,15 @@
       "Show pages and a newsletter for CannaSecond",
       "A science library she curates herself",
       "A desk where she changes products, prices and pictures on her own",
-      "A morning news digest written by AI and emailed to her",
-      "A consultation request form that lands in her inbox"
+      "A morning news digest written by AI and emailed to her"
     ],
-    "tools": "A fast site on Vercel, a desk for her own updates, email through her own Gmail, and AI for the morning digest."
+    "tools": "A desk for her own updates, email through her own Gmail, and AI for the morning digest."
   },
   {
     "slug": "nugget",
     "title": "Nugget",
-    "kind": "App with accounts and payments",
-    "blurb": "Talk, and it keeps the good ideas. A voice-capture app people sign up for and pay for.",
+    "kind": "Voice capture app",
+    "blurb": "Talk, and it keeps the good ideas. A voice capture app that turns a ramble into ideas you can use.",
     "url": "https://nuggetminer.com",
     "address": "nuggetminer.com",
     "image": "/work/nugget.webp",
@@ -65,9 +64,9 @@
     "pageTitle": "Violytic: a private health tracking app",
     "summary": "Violytic is a private symptom tracker I built for people with chronic conditions. It works offline, on the web and on phones, and keeps records on the device.",
     "story": [
-      "People living with a chronic skin condition need to track sensitive details, sometimes including photos, and share the patterns with their doctor. Most trackers send all of that to someone else's server.",
+      "People living with a chronic skin condition need to track sensitive details, sometimes including photos, and share the patterns with their doctor.",
       "Violytic keeps health records in the browser on the person's own device, encrypted. It works offline as an installable app on the web and on phones, so logging a bad day takes seconds wherever you are.",
-      "Over time it helps people spot what makes things better or worse, and it produces a report they can take to their appointment. The screenshot here uses made-up demo data."
+      "Over time it helps people spot possible triggers, and it produces a report they can take to their appointment. The screenshot here uses made-up demo data."
     ],
     "built": [
       "Quick daily check-ins and a body map for where symptoms are",
@@ -90,7 +89,7 @@
     "pending": "",
     "alt": "Four Monkey Arcade games: Stack swinging through a jungle with the troop hanging on, Stack in a squirrel suit diving toward a ring above a river, a hover racer speeding through a neon city, and a cheese hero loaded in a slingshot beside a lake.",
     "pageTitle": "Monkey Arcade: browser games starring Stack",
-    "summary": "Monkey Arcade is my own collection of free browser games starring Stack the monkey: LoveSwing, LoveFly, LoveDrift, Angry Curds and more. No download needed.",
+    "summary": "Monkey Arcade is my own collection of browser games starring Stack the monkey: LoveSwing, LoveFly, LoveDrift, Angry Curds and more. No download needed.",
     "story": [
       "Monkey Arcade is where I play. It's a home for the browser games I make, most of them starring Stack, the monkey in my logo, and his troop.",
       "Every game runs right in the browser with nothing to install. The arcade itself is a light, fast page with a themed page for each game, its story and its controls.",
@@ -99,9 +98,9 @@
     "built": [
       "A responsive arcade home with a page for each game",
       "Monkey LoveSwing, Monkey LoveFly, Monkey LoveDrift and Angry Curds",
-      "3D worlds and physics that run in the browser",
+      "3D worlds that run right in the browser",
       "Cookie-free visitor counts"
     ],
-    "tools": "Plain HTML and JavaScript for the arcade, three.js for the 3D games, hosted on Vercel."
+    "tools": "Plain HTML and JavaScript for the arcade itself, with each game built for the browser and hosted on Vercel."
   }
 ]
