@@ -72,3 +72,12 @@ test("project pages have search-ready titles and descriptions, with no banned wo
     expect(text.toLowerCase()).not.toContain("enterprise");
   }
 });
+
+test("Person links to Steven's GitHub and LinkedIn profiles", () => {
+  const graph = siteStructuredData()["@graph"] as Array<Record<string, unknown>>;
+  const person = graph.find((node) => node["@type"] === "Person");
+  expect(person?.sameAs).toEqual([
+    "https://github.com/steven-d-pennington",
+    "https://www.linkedin.com/in/steve-d-pennington",
+  ]);
+});
