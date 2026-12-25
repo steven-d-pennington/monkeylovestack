@@ -584,6 +584,14 @@
       color var(--t-dur) var(--t-ease),
       transform var(--t-dur) var(--t-ease);
   }
+  /* Smaller on a phone, so the next tab peeks in and says the row scrolls. */
+  @media (max-width: 767px) {
+    .ds-idea-tab {
+      gap: 0.4rem;
+      padding: 0.35rem 0.85rem 0.35rem 0.7rem;
+      font-size: 0.92rem;
+    }
+  }
   .ds-idea-tab:hover {
     transform: translateY(-2px);
   }
