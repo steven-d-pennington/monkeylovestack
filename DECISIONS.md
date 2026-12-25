@@ -6,6 +6,7 @@ Newest first. Who decided, when, in whose words, what changed, and what was deli
 
 - **Steven, 2026-12-23:** "We might want to think about putting some more use case examples and stuff up there." On 2026-12-24 he said yes to drafting them.
 - **Decision (Claude):** one section, "What could this look like for you?", right after the services story: six kinds of business as tabs, each with the headache, three things Steven would build, an example screen drawn with blocks and generic labels, and a "Talk to me about this" button that picks the matching kind in the contact form. Tabs instead of six cards keep the page short (Steven found the middle too spread out). The lead and a note under each screen say these are ideas, not past clients. Three ideas carry a "Real example" line about Grandma Cat's site (her product desk, CannaSecond, the morning digest), for Steven to confirm. The copy is a draft for his approval.
+- **Approved by Steven, 2026-12-24 (Pacific):** "we did the examples. I like those, so I think PR6 is good to merge." Read as covering the copy and the three real examples, which were in the preview he judged.
 - **Screens build with movement only, no fade:** they contain text, and axe caught low contrast mid-fade once.
 
 ## D-015 Contact form sends through Gmail, like Grandma Cat's site (2026-12-24)

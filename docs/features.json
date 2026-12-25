@@ -99,7 +99,7 @@
   {
     "id": "F-010",
     "title": "Use case examples",
-    "status": "building",
+    "status": "passing",
     "acceptance": [
       "A section shows example projects by kind of business (bakery, salon, trades, maker, club or nonprofit, growing team): the headache, three things Steven would build and an example screen.",
       "It says plainly that these are ideas, not past clients; any real example names only work Steven has done.",
@@ -108,6 +108,6 @@
       "No prices."
     ],
     "e2e": "e2e/ideas.spec.ts",
-    "note": "Steven asked 2026-12-23 for more use case examples; draft copy for his approval (D-016)."
+    "note": "Steven approved 2026-12-24 (Pacific): \"we did the examples. I like those, so I think PR6 is good to merge\" (D-016)."
   }
 ]
