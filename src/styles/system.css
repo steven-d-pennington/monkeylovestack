@@ -538,3 +538,259 @@
     outline: none;
   }
 }
+
+/* ---------- Ideas: example projects by kind of business ---------- */
+@layer components {
+  /* One row that scrolls sideways on a phone, wrapping from tablet width up. */
+  .ds-idea-tabs {
+    display: flex;
+    gap: 0.6rem;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 1.25rem;
+    scrollbar-width: none;
+    margin-inline: -1.25rem;
+    padding: 0.25rem 1.25rem 0.5rem;
+  }
+  .ds-idea-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  @media (min-width: 768px) {
+    .ds-idea-tabs {
+      flex-wrap: wrap;
+      overflow: visible;
+      margin-inline: 0;
+      padding-inline: 0;
+    }
+  }
+  .ds-idea-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    border-radius: 999px;
+    border: var(--t-border) solid var(--t-outline);
+    background: var(--t-surface);
+    color: var(--t-ink);
+    padding: 0.45rem 1.1rem 0.45rem 0.85rem;
+    flex-shrink: 0;
+    scroll-snap-align: start;
+    white-space: nowrap;
+    font-family: var(--t-font-display);
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      background var(--t-dur) var(--t-ease),
+      color var(--t-dur) var(--t-ease),
+      transform var(--t-dur) var(--t-ease);
+  }
+  .ds-idea-tab:hover {
+    transform: translateY(-2px);
+  }
+  .ds-idea-tab[aria-selected="true"] {
+    background: var(--t-accent);
+    border-color: var(--t-accent);
+    color: var(--t-on-accent);
+  }
+  .ds-idea-tab:focus-visible {
+    outline: 3px solid var(--t-accent);
+    outline-offset: 3px;
+  }
+  .ds-idea-check {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-top: 0.1rem;
+    border-radius: 999px;
+    background: var(--t-accent);
+    color: var(--t-on-accent);
+  }
+  .ds-idea-proof {
+    border-left: 4px solid var(--t-warm);
+    padding-left: 0.9rem;
+    color: var(--t-muted);
+  }
+  .ds-idea-proof strong {
+    color: var(--t-ink);
+  }
+  .ds-idea-stage {
+    position: relative;
+    padding: 0 0.75rem 2.5rem 0;
+  }
+  .ds-idea-screen {
+    min-height: 15rem;
+    color: var(--t-ink);
+  }
+  .ds-idea-title {
+    font-family: var(--t-font-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+  .ds-idea-button {
+    display: inline-flex;
+    justify-content: center;
+    border-radius: 999px;
+    background: var(--t-accent);
+    color: var(--t-on-accent);
+    padding: 0.45rem 0.9rem;
+    font-size: 0.8rem;
+    font-weight: 800;
+  }
+  .ds-idea-button-warm {
+    background: var(--b-orange);
+    color: var(--b-navy);
+  }
+  .ds-idea-pill,
+  .ds-idea-tag,
+  .ds-idea-stepper {
+    border-radius: 999px;
+    padding: 0.2rem 0.65rem;
+    font-size: 0.72rem;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .ds-idea-pill {
+    background: var(--b-sky-soft);
+    color: var(--b-navy);
+  }
+  .ds-idea-tag {
+    background: var(--t-marker);
+    color: var(--b-navy);
+  }
+  .ds-idea-stepper {
+    border: 1px solid var(--t-line);
+    color: var(--t-muted);
+  }
+  .ds-idea-field {
+    border: 1px solid var(--t-line);
+    border-radius: var(--t-radius-sm);
+    padding: 0.55rem 0.75rem;
+    font-size: 0.78rem;
+    color: var(--t-muted);
+  }
+  .ds-idea-add {
+    display: grid;
+    place-items: center;
+    border: 2px dashed var(--t-line);
+    border-radius: 0.4rem;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--t-muted);
+  }
+  .ds-idea-day,
+  .ds-idea-slot {
+    display: grid;
+    place-items: center;
+    border-radius: 0.55rem;
+    background: var(--t-sand);
+    padding: 0.4rem 0;
+    font-size: 0.72rem;
+    font-weight: 800;
+  }
+  .ds-idea-day-on,
+  .ds-idea-slot-on {
+    background: var(--t-accent);
+    color: var(--t-on-accent);
+  }
+  .ds-idea-slot-gone {
+    color: var(--t-muted);
+    text-decoration: line-through;
+    opacity: 0.6;
+  }
+  .ds-idea-date {
+    display: grid;
+    width: 2.75rem;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: 0.55rem;
+    background: var(--b-navy);
+    color: var(--b-white);
+    padding: 0.25rem 0;
+    font-size: 0.65rem;
+    font-weight: 700;
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+  .ds-idea-date strong {
+    font-family: var(--t-font-display);
+    font-size: 1.05rem;
+  }
+  .ds-idea-chart {
+    display: flex;
+    height: 7.5rem;
+    align-items: flex-end;
+    gap: 0.6rem;
+    border-bottom: 2px solid var(--t-line);
+    padding: 0 0.25rem;
+  }
+  .ds-idea-bar {
+    flex: 1;
+    border-radius: 0.4rem 0.4rem 0 0;
+    background: var(--b-sky);
+    transform-origin: bottom;
+  }
+  .ds-idea-bar-on {
+    background: var(--t-accent);
+  }
+  .ds-idea-flow {
+    border-radius: 0.55rem;
+    background: var(--t-sand);
+    padding: 0.4rem 0;
+  }
+  .ds-idea-flow:not(:last-child) {
+    position: relative;
+  }
+  .ds-idea-flow:not(:last-child)::after {
+    content: "→";
+    position: absolute;
+    right: -0.55rem;
+    top: 50%;
+    translate: 0 -50%;
+    color: var(--t-muted);
+  }
+  /* A notification that sits over the screen's lower corner. */
+  .ds-idea-note {
+    position: absolute;
+    right: -0.75rem;
+    bottom: -2rem;
+    max-width: 16rem;
+    border-radius: var(--t-radius-card);
+    border: var(--t-border) solid var(--b-navy);
+    background: var(--t-surface);
+    padding: 0.6rem 0.85rem;
+    font-size: 0.82rem;
+    font-weight: 800;
+    box-shadow: 0 18px 30px -18px var(--t-shadow-strong);
+  }
+  .ds-idea-note::before {
+    content: "";
+    display: inline-block;
+    width: 0.55rem;
+    height: 0.55rem;
+    margin-right: 0.45rem;
+    border-radius: 999px;
+    background: var(--b-orange);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .ds-idea-copy {
+      animation: ds-rise 500ms var(--t-ease) both;
+    }
+  }
+}
+
+/* The idea screens carry text, so they build with movement only: no fade, so contrast
+   holds mid-animation (the same rule as the hero's rise). Unlayered, like the .ds-build
+   rule in motion.css that it overrides. */
+@media (prefers-reduced-motion: no-preference) {
+  .ds-idea-stage .ds-build {
+    animation-name: ds-idea-build;
+  }
+}
+@keyframes ds-idea-build {
+  from {
+    transform: translateY(12px) scale(0.9);
+  }
+}

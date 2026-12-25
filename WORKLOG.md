@@ -2,7 +2,7 @@
 
 Every session adds a row before it finishes. Dates in Pacific time. Mark estimates with `~`. This is what the next quote is estimated from.
 
-**Totals so far:** Steven ~0:20, agents ~11:55
+**Totals so far:** Steven ~0:20, agents ~12:55
 
 | Date | Who | Steven | Agent | What got done | Links |
 |---|---|---|---|---|---|
@@ -19,3 +19,4 @@ Every session adds a row before it finishes. Dates in Pacific time. Mark estimat
 | 2026-12-23 | Claude (Opus 5.5) | 0:00 | ~0:45 | Contact form through Resend replaces Calendly; unit and browser tests with a Resend stand-in | branch `claude/contact-form` |
 | 2026-12-23 | Claude (Opus 5.5) | 0:00 | ~0:25 | Contact form now sends through Gmail with an app password, like Grandma Cat's site; Resend dropped; local SMTP stand-in for tests | PR 5 |
 | 2026-12-24 | Claude (Opus 5.5) | 0:00 | ~0:15 | Reused Grandma Cat's Gmail app password: Vercel variables fixed up, site also reads her ORDER_SMTP_* names | PR 5 |
+| 2026-12-24 | Claude (Opus 5.5) | 0:00 | ~1:00 | Use case examples: tabbed Ideas section with six kinds of business, example screens and a link that preselects the contact form; unit and browser tests | branch `claude/use-case-examples` |
