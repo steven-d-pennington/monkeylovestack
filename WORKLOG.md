@@ -22,3 +22,4 @@ Every session adds a row before it finishes. Dates in Pacific time. Mark estimat
 | 2026-12-24 | Claude (Opus 5.5) | 0:00 | ~1:00 | Use case examples: tabbed Ideas section with six kinds of business, example screens and a link that preselects the contact form; unit and browser tests | branch `claude/use-case-examples` |
 | 2026-12-25 | Claude (Opus 5.5) | 0:00 | ~1:00 | SEO round 2: live audit, Search Console check, /work and a page per project with structured data, services schema from site copy, font trim | branch `claude/seo-round-2` |
 | 2026-12-25 | Claude (Opus 5.5) | 0:00 | ~0:10 | Link Steven's LinkedIn in the Person structured data; unit test | branch `claude/seo-linkedin` |
+| 2026-12-31 | Claude (Opus 5.5) | 0:00 | ~0:15 | Nugget copy says it takes payments (Steven, by voice call): paid plans label, blurb, summary, story and a built bullet | branch `claude/nugget-payments` |

@@ -28,26 +28,27 @@
   {
     "slug": "nugget",
     "title": "Nugget",
-    "kind": "Voice capture app",
-    "blurb": "Talk, and it keeps the good ideas. A voice capture app that turns a ramble into ideas you can use.",
+    "kind": "Voice capture app with paid plans",
+    "blurb": "Talk, and it keeps the good ideas. Anyone can use it, and paying gets you more.",
     "url": "https://nuggetminer.com",
     "address": "nuggetminer.com",
     "image": "/work/nugget.webp",
     "pending": "",
     "alt": "Nugget's capture screen: the headline \"What's on your mind?\", a glowing gold Record button, and an example ramble turned into two ideas and a next step.",
     "pageTitle": "Nugget: a voice idea capture app",
-    "summary": "Nugget is a voice capture app I built: talk through a ramble and it pulls out separate ideas and next steps you can review, search and export.",
+    "summary": "Nugget is a voice capture app I built: talk through a ramble and it pulls out ideas and next steps. Anyone can use it, and paying gets you more.",
     "story": [
       "Good ideas show up while you're walking, driving or between tasks, and they end up buried in long voice notes. Finding the actual projects and next steps in a ramble later is slow.",
       "Nugget fixes that. You tap record and talk, or paste some text. Nugget transcribes it, uses AI to split it into separate ideas, and asks you to check them before anything is saved. Confirmed ideas are editable, searchable and exportable.",
-      "It installs on a phone like an app, keeps working offline, and stores your captures on your own device until you choose to process them."
+      "It installs on a phone like an app, keeps working offline, and stores your captures on your own device until you choose to process them. Anyone can use it, and people who want more usage pay for it."
     ],
     "built": [
       "One-tap recording, with pasted text as a fallback",
       "AI that turns one ramble into separate ideas and suggested next steps",
       "A review step, so nothing lands in your library without your OK",
       "Search, filters, tags and Markdown or JSON export",
-      "An installable phone app that works offline, with light and dark themes"
+      "An installable phone app that works offline, with light and dark themes",
+      "Paid plans for people who want more usage"
     ],
     "tools": "Next.js on Vercel, browser storage for captures, Whisper for transcription and a GPT model for organizing ideas."
   },
